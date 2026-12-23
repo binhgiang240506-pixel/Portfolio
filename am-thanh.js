@@ -103,21 +103,27 @@
  try{const w=new Worker(document.currentScript.src);w.onmessage=e=>{ready[e.data[0]]=e.data[1]};w.onerror=e=>e.preventDefault()}catch{}
  // A sound card opened before the reader's own press stays stuck for seconds even after it, so that one is thrown away
  // and the press opens a new one. (A finger only counts as a press once it lifts.)
- let ran=false,born=false;const drop=()=>{ctx.onstatechange=null;ctx.close();ctx=null};
- const wake=()=>{const live=navigator.userActivation?.isActive??true;if(ctx&&!ran&&!born&&live)drop();if(!ctx){born=live;const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);ctx.onstatechange=()=>{if(ctx.state==='running')ran=true;tune();sync()}}if(ctx.state!=='running')ctx.resume()?.catch(()=>{});tune();return true};
+ let ran=false,born=false,stale=false;const drop=()=>{const old=ctx;old.onstatechange=null;if(bed){tune.at=(old.currentTime-bed.t)%LOOP;bed=null}line=null;ctx=null;ran=born=stale=false;old.close()?.catch(()=>{})};
+ // a reader who once asked for sound gets it on every visit, also with an iPhone's side switch on silent
+ const loudly=()=>{try{navigator.audioSession.type=on?'playback':'auto'}catch{}};try{if(localStorage.getItem(KEY)==='bat')loudly()}catch{}
+ const wake=()=>{const live=navigator.userActivation?.isActive??true;if(ctx&&live&&(stale||!ran&&!born))drop();if(!ctx){born=live;const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);ctx.onstatechange=()=>{if(ctx.state==='running')ran=true;tune();sync()}}if(ctx.state!=='running')ctx.resume()?.catch(()=>{});tune();return true};
  const buffer=(name,key='',arg)=>buffers[name+key]??=(()=>{const d=ready[name+key]||make[name](RATE,arg),b=ctx.createBuffer(1,d.length,RATE);b.copyToChannel(d,0);delete ready[name+key];return b})();
  // the finger coming down opens the sound card, so the tap that follows is already heard.
  // slept: this very press is what woke the sound, so a press on the loudspeaker must not switch it off again
- let slept=false;const asleep=()=>on&&!ran;
- for(const type of ['pointerdown','touchend','keydown'])addEventListener(type,()=>{if(type!=='touchend')slept=on&&ctx?.state!=='running';if(on)wake()},{capture:true,passive:true});
+ let slept=false;const asleep=()=>on&&(!ran||stale);
+ for(const type of ['pointerdown','touchend','keydown'])addEventListener(type,()=>{if(type!=='touchend')slept=on&&(stale||ctx?.state!=='running');if(on)wake()},{capture:true,passive:true});
  // a browser that already trusts this page lets it sound before any press; the others wait, and the page says so
  addEventListener('load',()=>{if(on&&navigator.userActivation&&!ctx){wake();setTimeout(()=>{if(ctx&&!ran&&!born)drop();sync()},1200)}sync()});
- document.addEventListener('visibilitychange',()=>{if(ctx&&document.hidden)ctx.suspend();else if(ctx&&on)ctx.resume()});
+ // Coming back to the page: a phone may have taken the sound card away and still call it "running". Only a clock that
+ // moves proves it plays; until then the page shows itself as silent, and the next press opens a new card.
+ const back=()=>{if(!ctx||!on||!ran)return;stale=true;const mine=ctx;mine.resume()?.catch(()=>{});let from=-1,tries=0;const look=()=>{if(ctx!==mine||!stale||document.hidden)return;const t=mine.currentTime;if(mine.state==='running'&&from>=0&&t>from){stale=false;tune();sync();return}from=mine.state==='running'?t:-1;if(++tries===3)sync();if(tries<50)setTimeout(look,200)};look()};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)back();else ctx?.suspend()?.catch(()=>{})});
+ addEventListener('pageshow',e=>{if(e.persisted)back()});
  // returns a function that fades the sound out, for a reader who skips the animation
  root.playSound=(name,{note=0,all,from=0,ended}={})=>{if(!on||!wake())return()=>{};
   const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=name==='khuy'?buffer(name,all?'all':note,all?make.scale:[make.scale[note]]):buffer(name);
   src.connect(g).connect(out);src.onended=()=>ended?.();src.start(0,from);
-  return(fade=.045)=>{g.gain.setTargetAtTime(0,ctx.currentTime,fade);src.stop(ctx.currentTime+fade*7)}};
+  const own=ctx;return(fade=.045)=>{if(own.state==='closed')return;g.gain.setTargetAtTime(0,own.currentTime,fade);src.stop(own.currentTime+fade*7)}};
  root.soundReady=()=>on&&ctx?.state==='running';
  root.soundOn=()=>on;
  // switched off, the card keeps running silently for a moment, so that switching it on again is instant
@@ -144,7 +150,6 @@
   const m=document.querySelector('.moi-nghe');if(m){const vi=(document.documentElement.lang||'vi')==='vi',loud=on&&!asleep();m.classList.toggle('is-loud',loud);m.removeAttribute('aria-label');m.lastElementChild.textContent=vi?(loud?'Đang có nhạc, nhấn để tắt':'Bật tiếng để trải nghiệm tốt nhất'):(loud?'Music is on, press to turn it off':'Turn the sound on for the best experience')}};
  root.soundButton=()=>{const b=document.createElement('button');b.type='button';b.className='sound';b.dataset.sound='';b.innerHTML=ICON;return b};root.syncSound=sync;
  document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;if(on&&slept){slept=false;wake();sync()}else root.setSound(!on);
-  // whoever asks for sound by hand gets it even with an iPhone's side switch on silent
-  try{navigator.audioSession.type=on?'playback':'auto'}catch{}if(on)root.playSound('khuy',{note:2})});
+  try{localStorage.setItem(KEY,on?'bat':'tat')}catch{}loudly();if(on)root.playSound('khuy',{note:2})});
  document.querySelector('#lua .lua-table').append(root.soundButton());document.querySelector('.moi-nghe').insertAdjacentHTML('afterbegin',ICON);sync();
 })(typeof window!=='undefined'?window:globalThis);
