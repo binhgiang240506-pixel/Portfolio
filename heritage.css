@@ -65,12 +65,12 @@ html{scrollbar-color:#a8793f #1c1310}
 /* ---- Every project on one ribbon ---- */
 .silk-heading{margin-bottom:26px}.silk-heading>p{max-width:430px}
 .silk-backdrop{background:radial-gradient(ellipse at 70% 30%,#3a1914,transparent 65%),#150c0a;transform:none;filter:none}
-.silk-band{position:absolute;z-index:-3;left:0;top:14%;width:172%;height:72%;background:url("assets/craft/ribbon-band.webp") center/100% auto no-repeat;opacity:0;will-change:transform;filter:brightness(.72)}
+.silk-band{position:absolute;z-index:-3;left:0;top:14%;width:172%;height:72%;background:url("assets/craft/ribbon-band.webp") center/100% auto no-repeat;opacity:0;will-change:transform}
 .silk-vignette{background:linear-gradient(90deg,#130b0bd9 0%,#130b0b9c 28%,transparent 56%),linear-gradient(0deg,#120a08f2 0%,transparent 20%)}
 .silk-controls{display:none}
 .silk-scene{padding-top:36px}
 .silk-overview.silk-scene{display:block;padding:14px 5vw 108px}
-.silk-overview:before,.related-work .ribbon-board:before{content:"";position:absolute;z-index:-1;background:url("assets/craft/ribbon-s.webp") center/100% 100% no-repeat;filter:brightness(.86)}
+.silk-overview:before,.related-work .ribbon-board:before{content:"";position:absolute;z-index:-1;background:url("assets/craft/ribbon-s.webp") center/100% 100% no-repeat}
 .silk-overview:before{inset:6px 0 100px}
 .ribbon-board{position:relative;height:100%;max-width:1560px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:14px clamp(18px,2.2vw,40px);align-items:center;padding-right:3vw}
 .hop-card{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:#fff3da;text-align:left;transform:translateY(var(--lift,0));transition:transform .5s var(--ease)}
@@ -87,8 +87,8 @@ html{scrollbar-color:#a8793f #1c1310}
 .hop-label>span{font-size:14px;line-height:1.35;color:#ffe2b4}
 .scene-chapter{font-size:clamp(28px,3vw,48px);line-height:1.12}
 .scene-chapter.in-script{font-family:var(--hand);font-weight:700;font-size:clamp(38px,4.4vw,70px);letter-spacing:0;color:#ffd1c9}
-.scene-copy{transform:none;opacity:var(--scene-alpha,1)}.scene-copy h3{letter-spacing:-.045em;font-size:clamp(40px,4.6vw,76px)}
-.scene-art{transform:none;opacity:var(--scene-alpha,1)}
+.scene-copy{transform:none;opacity:1;transition:none;text-shadow:none}.scene-copy h3{letter-spacing:-.045em;font-size:clamp(40px,4.6vw,76px)}
+.scene-art{transform:none;opacity:1}
 .scene-photo{padding:16px;border:0;border-radius:6px;background:linear-gradient(150deg,#ffe3b01f,#0000 40%,#0005),var(--raffia) 0 0/150px;box-shadow:0 26px 60px #000b,inset 0 0 0 1px #2b190c,inset 0 1px 0 #f4d29b80;overflow:visible;aspect-ratio:auto}
 .scene-photo img{aspect-ratio:16/9;height:auto;box-shadow:0 0 0 2px #0f0808,0 0 0 4px #a87c45}
 .silk-nav-button{font-size:13px;color:#dcc6a6;padding:7px 10px}
@@ -408,10 +408,13 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .scene-poem.is-short{font-size:clamp(24px,1.95vw,35px)}
 
 /* ---- What each box proves, in one woven label ---- */
-.hop-fact{font-style:normal;font-weight:700;color:#ffc96f}
-.hop-label .hop-fact{text-wrap:balance;margin-top:3px;font-size:14px;line-height:1.35}
-.scene-chapter .hop-fact{display:block;margin-top:5px;font-size:16px;letter-spacing:0;font-family:"Be Vietnam Pro",sans-serif}
-.has-ribbon .hop-label .hop-fact{font-size:14px}
+.hop-skill{font-style:normal;font-weight:700;color:#ffc96f}.hop-skill span{font-weight:500;color:#e9d3ae}.hop-skill i{display:inline-block;font-style:normal}.hop-skill i:not(:last-child):after{content:","}
+.hop-label .hop-skill{text-wrap:pretty;margin-top:3px;font-size:14px;line-height:1.35}
+.skill-tags{margin:0 0 20px}.skill-tags b{display:block;margin-bottom:7px;font-size:14px;font-weight:600;color:#e9d3ae}
+.skill-tags ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.skill-tags li{padding:4px 13px;border:1px solid #c9964f;border-radius:20px;background:#2a1712;color:#ffd995;font-size:14px;font-weight:600;line-height:1.5}
+.case-head .skill-tags{margin:18px 0 20px}
+.has-ribbon .hop-label .hop-skill{font-size:13.5px}
 
 /* ---- Embroidery and tools around the boxes ---- */
 .do-nghe{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -423,10 +426,6 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
  .do-nghe .theu-vang{width:clamp(66px,6.400vw,118px);left:86.500%;top:72%}
  .do-nghe .theu-hong{width:clamp(60px,5.600vw,104px);left:3.600%;top:69%}
  .do-nghe .theu-nga{width:clamp(48px,4.600vw,86px);left:92.500%;top:6%}
- .do-nghe .thuoc{width:23vw;left:9%;top:45.500%;rotate:-2.500deg}
- .do-nghe .chi{height:clamp(44px,8.200vh,76px);left:44%;top:41.500%;rotate:-9deg}
- .do-nghe .keo{width:11vw;left:56%;top:40%;rotate:9deg}
- .do-nghe .dong-xu{width:clamp(28px,2.700vw,46px);left:74.500%;top:43.500%;rotate:18deg}
 }
 @media(max-width:900px){
  .do-nghe [class^=theu]{display:none}
@@ -445,3 +444,27 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .so-do a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.so-do a:focus-visible{outline:2px solid #ffe7b8;outline-offset:6px}
 @media(max-width:1000px){.so-do ul{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.so-do ul{grid-template-columns:1fr;gap:14px}.so-do b{font-size:20px}}
+
+/* ---- Small things that were cut off or left alone on a line ---- */
+.about{gap:44px clamp(40px,6vw,120px)}
+.silk-heading h2,.about-lead,.side-copy,.section-top h2{text-wrap:balance}
+@media(min-width:1001px){.silk-heading>div{flex:none}.silk-heading h2{white-space:nowrap;font-size:clamp(43px,4.7vw,82px)}.silk-heading>p{flex:0 1 430px;min-width:0}}
+@media(max-width:1000px){footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}.case-content{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+
+/* ---- Lighter to scroll: nothing blurred behind the bar, no cloth to repaint ---- */
+header,.dialog-top{backdrop-filter:none}header{background:#17100c}
+#progress{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.silk-stage:after{display:none}
+.scene-photo{box-shadow:0 14px 26px #0009,inset 0 0 0 1px #2b190c,inset 0 1px 0 #f4d29b80}
+/* copy and picture fade as they pass; on layers of their own the fade costs nothing (it used to repaint the whole scene on every frame) */
+.silk-gallery.is-pinned :is(.scene-copy,.scene-art){will-change:opacity}
+@media(min-width:901px){.do-nghe :is(.thuoc,.chi,.keo,.dong-xu){display:none}}
+/* A laptop with a low screen: the copy gets more width and less height, so the button always stays above the names */
+@media(min-width:901px) and (max-height:830px){
+ .silk-gallery.is-pinned .silk-scene:not(.silk-overview){grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);padding-top:20px;padding-bottom:96px}
+ .is-pinned .scene-copy{max-width:none}.is-pinned .scene-copy h3{font-size:clamp(36px,6.4vh,54px);margin-bottom:12px}
+ .is-pinned .scene-chapter{margin-bottom:8px}.is-pinned .scene-poem{margin-bottom:12px}
+ .is-pinned .scene-intro{font-size:15px;line-height:1.55;margin-bottom:14px}
+ .is-pinned .skill-tags{margin-bottom:16px}.is-pinned .skill-tags b{display:none}.is-pinned .skill-tags li{font-size:13px;padding:3px 11px}
+ .is-pinned .hop-skill i+i,.is-pinned .hop-skill i:after{display:none}.is-pinned .hop-label{padding-right:34px}
+}

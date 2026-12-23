@@ -14,7 +14,7 @@
  // Between two boxes the silk swings from one side to the other; under a box it runs straight down
  function measure(){
   const board=stage.querySelector('.ribbon-board'),box=stage.getBoundingClientRect();if(!board)return;
-  w=stage.clientWidth;h=stage.clientHeight;wide=clamp(w*.40,120,250);dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(5.5e6/(w*(h+UP))));
+  w=stage.clientWidth;h=stage.clientHeight;wide=clamp(w*.40,120,250);dpr=Math.min(devicePixelRatio||1,1.6,Math.sqrt(5.5e6/(w*(h+UP))));
   c.width=Math.round(w*dpr);c.height=Math.round((h+UP)*dpr);c.style.height=h+UP+'px';c.style.top=-UP+'px';
   cards=[...board.querySelectorAll('.hop-card')].map(el=>{const r=el.querySelector('.hop-tray').getBoundingClientRect();return{el,x:r.left-box.left+r.width/2,y:el.offsetTop+board.offsetTop+(board.offsetParent===stage?0:board.offsetParent.offsetTop)+r.height/2}});
   const last=cards.at(-1),knots=[[w+wide*.95,w>600?14:-24],...cards.map(k=>[w/2+(k.x-w/2)*1.12,k.y]),[w*.5,Math.min(h-54,last.y+(h-54-last.y))]];

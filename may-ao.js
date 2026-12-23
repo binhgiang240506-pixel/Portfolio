@@ -5,8 +5,8 @@
 (()=>{
  const KEY='ao-ngu-than',say=(vi,en)=>lang==='vi'?vi:en;
  const silks=[['son','#a3212f','Đỏ son','Vermilion'],['ngoc','#1f7060','Xanh ngọc','Jade'],['nghe','#c0831d','Vàng nghệ','Turmeric'],['cham','#2f4688','Xanh chàm','Indigo'],['tim','#74407f','Tím Huế','Huế purple']];
- let state={opened:[],silk:'son'};try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)))}catch{}
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+ // every visit starts with bare chalk, so nothing is kept once the page is left (older visits did keep it)
+ let state={opened:[],silk:'son'};try{localStorage.removeItem(KEY)}catch{}
  // the five groups are read from the story section, so the two can never disagree
  const groups=[...document.querySelectorAll('#ngu-khuy li')].map(li=>({li,name:li.querySelector('h3'),ids:[...li.querySelectorAll('[data-id]')].map(b=>b.dataset.id)}));
  // loose: found in a box that has just been opened, not yet slipped through its loop
@@ -77,9 +77,9 @@
   else if(b.dataset.boxes!==undefined)panel.hidePopover();
   else if(b.dataset.fasten!==undefined)fasten();
   else if(b.dataset.open){panel.hidePopover();openCase(b.dataset.open,room.open?null:chip,true,true)}
-  else if(b.dataset.silk){state.silk=b.dataset.silk;save();panel.querySelectorAll('[data-silk]').forEach(s=>s.setAttribute('aria-pressed',s===b));panel.querySelector('.ao-silks b').textContent=b.title;window.playSound?.('khuy',{note:silks.findIndex(s=>s[0]===state.silk)});paint();card();seatKhuy()}
+  else if(b.dataset.silk){state.silk=b.dataset.silk;panel.querySelectorAll('[data-silk]').forEach(s=>s.setAttribute('aria-pressed',s===b));panel.querySelector('.ao-silks b').textContent=b.title;window.playSound?.('khuy',{note:silks.findIndex(s=>s[0]===state.silk)});paint();card();seatKhuy()}
   else if('go' in b.dataset){panel.hidePopover();if(room.open){e.preventDefault();$('#close').click();for(const ms of [500,1100])setTimeout(()=>document.querySelector('#contact').scrollIntoView({behavior:'instant'}),ms)}}
-  else if(b.matches('.ao-again')){music?.();state.opened=[];loose=[];state.seen=false;save();renderAo();panel.querySelector('[data-open]').focus()}
+  else if(b.matches('.ao-again')){music?.();state.opened=[];loose=[];state.seen=false;renderAo();panel.querySelector('[data-open]').focus()}
  });
 
  // Nobody has to fasten by hand: a button left loose is fastened when the reader leaves the project.
@@ -100,19 +100,19 @@
  // All five: the áo speaks up by itself, says thank you and plays. It sits beside the page, which stays free to scroll.
  const musicLabel=()=>{const b=panel.querySelector('[data-music]');if(b)b.textContent=music?say('Dừng khúc nhạc','Stop the piece'):say('Nghe khúc nhạc mừng','Play the piece');panel.classList.toggle('is-playing',!!music)};
  const play=()=>{if(music||!window.soundOn?.())return;let over=false;window.restMusic?.('ao',true);const free=()=>{if(music===quit){music=null;window.restMusic?.('ao',false);musicLabel()}},stop=window.playSound('nhac',{ended:()=>{over=true;free()}});function quit(){if(!over)stop(.25);free()}music=quit;musicLabel()};
- const finale=()=>{if(count()<5)return;state.seen=true;save();note.classList.remove('is-on');place();renderAo();if(!panel.matches(':popover-open'))panel.showPopover?.();panel.scrollTop=0;panel.classList.remove('is-born');void panel.offsetWidth;panel.classList.add('is-born');
+ const finale=()=>{if(count()<5)return;state.seen=true;note.classList.remove('is-on');place();renderAo();if(!panel.matches(':popover-open'))panel.showPopover?.();panel.scrollTop=0;panel.classList.remove('is-born');void panel.offsetWidth;panel.classList.add('is-born');
   if(!calm){const rain=document.createElement('div');rain.className='hoa-mung';rain.setAttribute('aria-hidden','true');rain.innerHTML=Array.from({length:18},(_,i)=>`<i style="--x:${(i*53+7)%100}%;--d:${3.4+(i*7)%5*.5}s;--w:${(i*31)%14/10}s;--s:${.7+(i*31%7)/10};--r:${(i*83)%360}deg"><b></b></i>`).join('');panel.append(rain);setTimeout(()=>rain.remove(),7600)}play()};
  document.addEventListener('play',()=>music?.(),true);
  panel.addEventListener('pointerdown',e=>{if(!e.target.matches('.thiep'))return;const i=window.thiepKhuy(e.target,e,spots);if(i>=0)window.playSound?.('khuy',{note:4-i})});
 
- window.sewButton=(id,boxed)=>{leave();note.classList.remove('is-on');music?.();place();current=id;loose=[];if(!state.opened.includes(id)){const g=groups.find(g=>g.ids.includes(id));if(g&&!fastened(g))loose.push(g);state.opened.push(id);save()}
+ window.sewButton=(id,boxed)=>{leave();note.classList.remove('is-on');music?.();place();current=id;loose=[];if(!state.opened.includes(id)){const g=groups.find(g=>g.ids.includes(id));if(g&&!fastened(g))loose.push(g);state.opened.push(id)}
   renderAo();chip.classList.toggle('is-waiting',loose.length>0)};
- panel.addEventListener('toggle',e=>{if(e.newState==='open'){note.classList.remove('is-on');if(count()===5){state.seen=true;save()}}});
+ panel.addEventListener('toggle',e=>{if(e.newState==='open'){note.classList.remove('is-on');if(count()===5){state.seen=true}}});
  // back among the boxes: a button still in hand is fastened now, so nothing is ever lost
  window.showSewn=()=>{current=null;window.restMusic?.('film',false);note.classList.remove('is-on');place();setTimeout(()=>{if(room.open)return;if(loose.length)fasten();else if(count()===5&&!state.seen)finale()},650)};
 
  // A first-time reader is told what the little áo is for, once
- function leave(){if(!invite.classList.contains('is-on'))return;invite.classList.remove('is-on');chip.classList.remove('is-calling');state.met=true;save()}
+ function leave(){if(!invite.classList.contains('is-on'))return;invite.classList.remove('is-on');chip.classList.remove('is-calling');state.met=true}
  window.afterOpening=()=>{if(state.met||count())return;setTimeout(()=>{if(room.open||lua.hidden===false||scrollY>innerHeight*.6)return;invite.classList.add('is-on');chip.classList.add('is-calling')},1300)};
  invite.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;leave();if(b.dataset.start!==undefined)panel.showPopover?.()});chip.addEventListener('click',leave);
  addEventListener('scroll',()=>{if(scrollY>innerHeight*.8)leave()},{passive:true});

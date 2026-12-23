@@ -31,7 +31,10 @@
  open.onclick=unroll;
  document.addEventListener('keydown',e=>{if(lua.hidden)return;if(e.key==='Escape')unroll();else if(e.key==='Tab'){e.preventDefault();const s=lua.querySelector('.sound');(document.activeElement===open&&s?s:open).focus()}});
  addEventListener('resize',()=>{if(!lua.hidden&&!busy)measure()});
- // a reload is a fresh visit: the silk always unrolls onto the top of the page
- if(!location.hash.startsWith('#project-')&&performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'instant'})}
+ // coming back in any way (reload, back button) is a fresh visit: the silk always unrolls onto the top of the page.
+ // Only a link someone was sent, straight to a project, opens that project
+ history.scrollRestoration='manual';
+ if(performance.getEntriesByType('navigation')[0]?.type!=='navigate'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'instant'})}
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  if(still||location.hash.startsWith('#project-'))lua.hidden=true;else window.showOpening();
 })();

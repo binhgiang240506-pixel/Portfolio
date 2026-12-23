@@ -31,7 +31,7 @@ Trước khi đẩy lên, chạy `node phien-ban.mjs` để gắn mã phiên b�
 | File | Vai trò |
 | --- | --- |
 | `index.html` | Khung trang, mặc định tiếng Việt. Chữ song ngữ nằm trong `data-en` / `data-vi` |
-| `data.js` | Nội dung 11 dự án, big idea (`messages`), slide chọn cho phần câu chuyện (`storySlides`), ảnh nơi chốn kèm nguồn (`places`), phần Giang làm (`roles`) |
+| `data.js` | Nội dung 11 dự án, big idea (`messages`), slide chọn cho phần câu chuyện (`storySlides`), ảnh nơi chốn kèm nguồn (`places`), phần Giang làm (`roles`), kỹ năng áp dụng (`skills`) |
 | `app.js` | Dựng danh sách dự án, trang dự án, trình xem slide, đổi ngôn ngữ |
 | `silk-motion.js` | Dải lụa cuộn theo tay người xem. Đi hết một lượt hoặc quay lại "Tất cả dự án" thì phần này thu về một màn hình, lướt tiếp là xuống phần dưới |
 | `lua.js` | Màn mở đầu: trải cuộn lụa trên bàn thợ may |
@@ -50,7 +50,7 @@ Trước khi đẩy lên, chạy `node phien-ban.mjs` để gắn mã phiên b�
 ## Thêm dự án mới
 
 1. Xuất slide thành `assets/decks/<id>/01.webp`, `02.webp`, ...
-2. Thêm dự án vào `projects`, `details`, `storySlides`, `poems`, `kinds` trong `data.js`, và ảnh nền `assets/craft/nen-<id>.webp`.
+2. Thêm dự án vào `projects`, `details`, `storySlides`, `poems`, `keyMessages`, `kinds`, `skills` trong `data.js`, và ảnh nền `assets/craft/nen-<id>.webp`.
 3. Thêm `<id>` vào `order` và `caseQuestions` trong `app.js`.
 
 ## Nguồn ảnh Karlsruhe
