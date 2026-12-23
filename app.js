@@ -1,8 +1,8 @@
 let lang=localStorage.getItem('portfolio-lang')==='vi'?'vi':'en',filter='all',active=null,opener=null,slideIndex=1;
 const $=s=>document.querySelector(s), caseDialog=$('#case'),imageDialog=$('#image-dialog');
 const tr={
-en:{all:'All work',brand:'Brand & IMC',digital:'Digital experience',research:'Research & analytics',creative:'Creative',innovation:'Innovation',case:'Project',problem:'The challenge',researchTitle:'Research & insight',idea:'Strategic idea',output:'Deliverables',view:'Explore project',deck:'Original presentation',deckDesc:'Swipe or use the controls to explore every slide from the submitted presentation',selected:'Selected deliverables',full:'View full presentation',expand:'Full screen',slide:'Slide',previous:'Previous',next:'Next',video:'Watch the original video',videoHint:'If the linked video cannot play here, open it on its original platform',watch:'Play video',platform:'Open original video',credit:'Academic or competition work unless otherwise stated. Plans and concepts are proposals, not claimed commercial outcomes. Team credits are preserved in the original slides',code:'Explore Guardian prototype',individual:'Individual academic project',team:'Academic / competition project',return:'Back to projects',nextProject:'Next project',prevProject:'Previous project',summary:'Project overview',show:'Go to slide'},
- vi:{all:'Tất cả',case:'Dự án',problem:'Điều trăn trở',view:'Mở hộp',deck:'Trọn bộ bài trình bày',deckDesc:'Vuốt hoặc bấm nút để lần xem từng trang của bài gốc',selected:'Những trang đáng xem',full:'Xem trọn bài',expand:'Xem lớn',slide:'Trang',previous:'Trước',next:'Sau',watch:'Xem phim',platform:'Mở phim gốc',credit:'Đây là bài học hoặc bài dự thi, trừ khi ghi khác. Các kế hoạch và ý tưởng là đề xuất, chưa phải kết quả kinh doanh thật. Tên thành viên nhóm được giữ nguyên trong bài gốc',code:'Bấm thử trang Guardian mẫu',return:'Về dải lụa',nextProject:'Dự án sau',prevProject:'Dự án trước',show:'Đến trang'}
+en:{all:'All work',brand:'Brand & IMC',digital:'Digital experience',research:'Research & analytics',creative:'Creative',innovation:'Innovation',case:'Project',problem:'The challenge',researchTitle:'Research & insight',idea:'Strategic idea',output:'Deliverables',view:'Explore project',deck:'Original presentation',deckDesc:'Swipe or use the controls to explore every slide from the submitted presentation',selected:'Selected deliverables',full:'View full presentation',expand:'Full screen',slide:'Slide',previous:'Previous',next:'Next',video:'Watch the original video',videoHint:'If the linked video cannot play here, open it on its original platform',watch:'Play video',platform:'Open original video',kind:{team:'Coursework, done in a team',solo:'Individual coursework',contest:'Competition entry, done in a team'},code:'Explore Guardian prototype',individual:'Individual academic project',team:'Academic / competition project',return:'All projects',nextProject:'Next project',prevProject:'Previous project',summary:'Project overview',show:'Go to slide'},
+ vi:{all:'Tất cả',case:'Dự án',problem:'Nỗi trăn trở',view:'Mở hộp',deck:'Trọn bộ bài trình bày',deckDesc:'Vuốt hoặc bấm nút để lần xem từng trang của bài gốc',selected:'Những trang đáng xem',full:'Xem trọn bài',expand:'Xem lớn',slide:'Trang',previous:'Trước',next:'Sau',watch:'Xem phim',platform:'Mở phim gốc',kind:{team:'Dự án môn học, làm theo nhóm',solo:'Dự án môn học, làm cá nhân',contest:'Dự án dự thi, làm theo nhóm'},code:'Bấm thử trang Guardian mẫu',return:'Tất cả dự án',nextProject:'Dự án sau',prevProject:'Dự án trước',show:'Đến trang'}
 };
 const t=()=>tr[lang];
 const deckSrc=(p,i)=>`assets/decks/${p.id}/${String(i).padStart(2,'0')}.webp`;
@@ -10,42 +10,31 @@ const order=['puppet','yobae','cgv','nivea','morning','omo','loreal','comfort','
 const portfolio=order.map(id=>projects.find(p=>p.id===id));
 const icon={prev:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>',next:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>',play:'<svg class="ic ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>'};
 const caseQuestions={
- puppet:{en:'How can a thousand-year-old art become a weekend plan for young people?',vi:'Làm sao để nghề rối ngàn năm thành chỗ hẹn cuối tuần của người trẻ?'},
- guardian:{en:'What if buying skincare felt as reassuring online as in a store?',vi:'Mua mỹ phẩm từ xa, làm sao vẫn yên lòng như có người chỉ dẫn bên cạnh?'},
- morning:{en:'Can a busy morning become a new occasion for Mộc Châu?',vi:'Sớm mai vội vã, Mộc Châu có thể góp gì cho bữa ăn đầu ngày?'},
- comfort:{en:'Can the scent of fresh laundry bring back the people and memories we love?',vi:'Một mùi hương quen có đưa ta về được với người mình thương?'},
- omo:{en:'What if a small load of laundry became the last move of an active day?',vi:'Nếu mẻ giặt nhỏ trở thành nếp quen khép lại một ngày thì sao?'},
- loreal:{en:'Why should one perfume have to fit every mood?',vi:'Lòng người đổi từng lúc, sao mùi hương phải đứng yên?'},
- yobae:{en:'How can a creator grow without depending on the next viral controversy?',vi:'Làm sao để người xem ở lại khi chuyện ồn ào đã qua?'},
- hotel:{en:'Why should a wedding end when the formal reception finishes?',vi:'Sao ngày cưới phải khép lại khi tiệc chính vừa tan?'},
- nivea:{en:'Who gets to define beauty for a global brand?',vi:'Ai có quyền nói với cả thế giới thế nào là đẹp?'},
- cgv:{en:'What really brings Gen Z back to the cinema?',vi:'Điều gì thật sự khiến người trẻ quay lại rạp phim?'}
+ puppet:{en:'How can a thousand-year-old art become a weekend plan for young people?',vi:'Rối nước của làng mình, sao người làng lại vắng?'},
+ guardian:{en:'What if buying skincare felt as reassuring online as in a store?',vi:'Mua hũ kem từ xa, biết hỏi ai bây giờ?'},
+ morning:{en:'Can a busy morning become a new occasion for Mộc Châu?',vi:'Sáng nào cũng tất tả, ai lo cho mình bữa ăn tử tế?'},
+ comfort:{en:'Can the scent of fresh laundry bring back the people and memories we love?',vi:'Mùi hương nào khiến ta đang đi bỗng đứng lại vì nhớ?'},
+ omo:{en:'What if a small load of laundry became the last move of an active day?',vi:'Mười giờ đêm, áo còn đẫm mồ hôi, giặt luôn hay để đến mai?'},
+ loreal:{en:'Why should one perfume have to fit every mood?',vi:'Lòng người sáng nắng chiều mưa, sao mùi hương cứ mãi một bề?'},
+ yobae:{en:'How can a creator grow without depending on the next viral controversy?',vi:'Chợ tan rồi, ai còn nán lại nghe mình kể?'},
+ hotel:{en:'Why should a wedding end when the formal reception finishes?',vi:'Tiệc vừa tan, lòng còn vui, về sao đành?'},
+ nivea:{en:'Who gets to define beauty for a global brand?',vi:'Người ta đẹp theo cách của họ, ai cho mình quyền sửa?'},
+ cgv:{en:'What really brings Gen Z back to the cinema?',vi:'Rạp nào cũng màn to ghế êm, sao chân cứ quen lối cũ?'}
 };
 const comfortDrive='https://drive.google.com/file/d/1WatJD0641uy4I_mofpZbV7ATXer5mva0';
 const comfortThumbnailPDF='https://drive.google.com/file/d/1wjpXnaJwSycIRUb7EExJvXcMg4c3SIiS/view';
-const mediaAsset=p=>p.id==='yobae'?'assets/yobae-poster.jpg':p.id==='comfort'?(p.poster||'assets/comfort-thumbnail.webp'):deckSrc(p,p.cover);
+const poem=(p,cls='')=>`<p class="hand luc-bat ${cls}"><span>${poems[p.id][lang][0]}</span><span>${poems[p.id][lang][1]}</span></p>`;
+const mediaAsset=p=>p.id==='comfort'?(p.poster||'assets/comfort-thumbnail.webp'):deckSrc(p,p.cover);
 const hasNativeVideo=p=>p.id==='yobae'||p.id==='comfort';
 const isVideoCase=p=>p.id==='yobae'||p.id==='comfort';
 const mediaFor=p=>p.id==='yobae'?'assets/yobae-intro.mp4':'assets/comfort-tvc.mp4';
 function imageForCase(p){return isVideoCase(p)?mediaAsset(p):deckSrc(p,p.feature)}
 function videoLabel(p){return p.id==='yobae'?(lang==='vi'?'Phim mở đầu bài trình bày':'Original presentation intro'):(lang==='vi'?'Phim quảng cáo Hương xưa, tình mãi':'Original TVC')}
-const projectHooks={
- puppet:{vi:'Người trẻ Hà Nội tự hào về múa rối nước, vậy vì sao họ chỉ xem một lần?',en:'Young Hanoians are proud of water puppetry, so why do they only see it once?'},
- yobae:{vi:'Người xem quay lại vì chuyện ồn ào, hay vì tài kể chuyện?',en:'Do viewers return for controversy or a creator’s storytelling?'},
- cgv:{vi:'Phim hay chưa chắc đã đủ, vậy lấy gì giữ chân người trẻ?',en:'What brings Gen Z back when a great movie is not enough?'},
- nivea:{vi:'Một thương hiệu có thể thay cả thế giới định nghĩa cái đẹp?',en:'Can one global brand define beauty for every culture?'},
- morning:{vi:'Buổi sớm vội vã cũng cần một bữa ăn cho tử tế',en:'Turn rushed mornings into a new opportunity for a dairy brand'},
- omo:{vi:'Tìm một nếp nhỏ để việc giặt giũ nhẹ nhàng hơn',en:'Find a small ritual that changes how people do laundry'},
- loreal:{vi:'Mùi hương có thể đổi theo lòng người mang nó không?',en:'Can fragrance change with the wearer’s mood?'},
- comfort:{vi:'Khi mùi hương gọi ký ức về, ta kể câu chuyện gì?',en:'What story can a brand tell when a scent awakens a memory?'},
- guardian:{vi:'Mang sự tận tình ở cửa hàng đến với người mua từ xa',en:'Bring the reassurance of in-store advice to digital shopping'},
- hotel:{vi:'Tiệc đã tan mà lòng còn vui, sao không ngồi lại thêm một chút?',en:'When a wedding reception ends, could the experience just be beginning?'}
-};
 // One tray in the row of jewellery boxes laid along the silk
 const boxCard=(p,attr)=>`<button class="hop-card" ${attr}="${p.id}" style="--accent:${p.tone}" aria-label="${t().view} ${p.name}: ${p[lang].title}"><span class="hop-tray"><img loading="lazy" src="${mediaAsset(p)}" alt="">${isVideoCase(p)?'<span class="hop-play">'+icon.play+'</span>':''}<span class="hop-tua" aria-hidden="true"></span></span><span class="hop-label"><b>${p.name}</b><span>${p[lang].title}</span></span></button>`;
 const ribbonBoard=(list,attr)=>`<div class="ribbon-board">${list.map(p=>boxCard(p,attr)).join('')}</div>`;
 function projectScene(p,i){return `<article class="silk-scene" data-scene="${p.id}" style="--accent:${p.tone}">
- <div class="scene-copy"><p class="scene-chapter${messages[p.id]?.face==='script'?' in-script':''}">${p[lang].title}</p><h3>${p.name}</h3><p class="scene-hook">${projectHooks[p.id][lang]}</p><p class="scene-intro">${p[lang].intro}</p><button class="scene-open cta" data-id="${p.id}">${lang==='vi'?'Mở hộp':'Open the box'}</button></div>
+ <div class="scene-copy"><p class="scene-chapter">${p.name}</p><h3${p.id==='comfort'?' class="in-script"':''}>${p[lang].title}</h3>${poem(p,"scene-poem")}<p class="scene-intro">${p[lang].intro}</p><button class="scene-open cta" data-id="${p.id}">${lang==='vi'?'Mở hộp':'Open the box'}</button></div>
  <button class="scene-art" data-id="${p.id}" aria-label="${t().view} ${p.name}"><div class="scene-photo"><img loading="lazy" src="${mediaAsset(p)}" alt="${p.name}">${isVideoCase(p)?'<span class="scene-play" aria-hidden="true">'+icon.play+'</span>':''}</div></button>
  </article>`}
 function render(){
@@ -66,20 +55,20 @@ function renderCase(p,reset=true){
  const narrative=[[lang==='vi'?'Tìm hiểu':'Discover',d.research],[lang==='vi'?'Định hướng':'Shape the idea',d.idea],[lang==='vi'?'Thành hình':'Bring it to life',d.output]];
  const related=portfolio.filter(q=>q.id!==p.id),msg=messages[p.id],said=msg?.[lang],shown=storySlides[p.id];
  const message=said?`<section class="case-message${msg.face==='script'?' in-script':''}" aria-label="Big idea, key message"><h3>${said.line}</h3><div class="case-message-parts">${said.parts.map(m=>`<p><b>${m[0]}</b>${m[1]}</p>`).join('')}</div></section>`:'';
- $('#case-body').innerHTML=`<div class="case-theme" style="--accent:${p.tone};--cover:url('${mediaAsset(p)}')">
- <section class="case-hero"><div class="case-hero-bg"></div><div class="case-head"><div><p class="kicker">${d.tag||p.tag}</p><h2 class="case-h" id="case-title">${p.name}</h2><p class="case-idea">${d.title}</p><p class="case-intro">${d.intro}</p><a class="cta" href="#deck" id="jump-deck">${x.full}</a></div>${primary}</div></section>
+ $('#case-body').innerHTML=`<div class="case-theme" style="--accent:${p.tone};--mat:url('assets/craft/nen-${p.id}.webp')">
+ <section class="case-hero"><div class="case-hero-bg"></div><div class="case-head"><div><p class="kicker">${d.tag||p.tag}</p><p class="case-name">${p.name}</p><h2 class="case-h${p.id==='comfort'?' in-script':''}" id="case-title">${d.title}</h2><p class="case-intro">${d.intro}</p><p class="case-kind">${x.kind[kinds[p.id]]}</p><a class="cta" href="#deck" id="jump-deck">${x.full}</a></div>${primary}</div></section>
  ${message}
  <div class="case-content">
- <section class="case-summary story-summary"><div class="story-question"><p class="kicker">${x.problem}</p><h3>${caseQuestions[p.id][lang]}</h3><p>${d.problem}</p></div><div class="story-thread">${narrative.map((entry,i)=>`<article class="story-stage"><div class="story-stage-text"><div class="story-knot" aria-hidden="true"></div><h4>${entry[0]}</h4>${i===1&&said?`<p class="stage-message${msg.face==='script'?' in-script':''}">${said.line}</p>`:''}<p>${entry[1]}</p></div><button class="story-art" data-slide-target="${shown[i]}" aria-label="${x.show} ${shown[i]}"><img loading="lazy" src="${deckSrc(p,shown[i])}" alt="${p.name} ${x.slide} ${shown[i]}"></button></article>`).join('')}</div><p class="case-disclaimer">${x.credit}</p></section>
+ <section class="case-summary story-summary"><div class="story-question"><p class="kicker">${x.problem}</p><h3>${caseQuestions[p.id][lang]}</h3><p>${d.problem}</p>${poem(p)}</div><div class="story-thread">${narrative.map((entry,i)=>`<article class="story-stage"><div class="story-stage-text"><div class="story-knot" aria-hidden="true"></div><h4>${entry[0]}</h4>${i===1&&said?`<p class="stage-message${msg.face==='script'?' in-script':''}">${said.line}</p>`:''}<p>${entry[1]}</p></div><button class="story-art" data-slide-target="${shown[i]}" aria-label="${x.show} ${shown[i]}"><img loading="lazy" src="${deckSrc(p,shown[i])}" alt="${p.name} ${x.slide} ${shown[i]}"></button></article>`).join('')}</div></section>
  ${video}
  ${p.id==='guardian'?'<a class="cta case-link" href="https://github.com/phandat13/guardian-web" target="_blank" rel="noopener">'+x.code+'</a>':''}
  <section class="selected-output"><h3>${x.selected}</h3><div class="selected-grid">${p.highlight.map(n=>`<button class="output-item" data-slide-target="${n}" aria-label="${x.show} ${n}"><img loading="lazy" src="${deckSrc(p,n)}" alt="${p.name} ${x.slide} ${n}"></button>`).join('')}</div></section>
  <section id="deck" class="deck"><div class="deck-header"><div><h3>${x.deck}</h3><p>${x.deckDesc}</p></div><button class="cta outline" id="expand">${x.expand}</button></div>
- <div class="slide-stage" id="slide-stage"><button class="slide-arrow prev" id="slide-prev" aria-label="${x.previous}">${icon.prev}</button><img id="slide-current" src="${deckSrc(p,slideIndex)}" alt="${p.name} ${x.slide} ${slideIndex}">${p.id==='yobae'?'<video id="slide-video" controls playsinline preload="metadata" poster="assets/yobae-poster.jpg" src="assets/yobae-intro.mp4" aria-label="Yo Bae original video" hidden></video>':''}<button class="slide-arrow next" id="slide-next" aria-label="${x.next}">${icon.next}</button></div>
+ <div class="slide-stage" id="slide-stage"><button class="slide-arrow prev" id="slide-prev" aria-label="${x.previous}">${icon.prev}</button><img id="slide-current" src="${deckSrc(p,slideIndex)}" alt="${p.name} ${x.slide} ${slideIndex}">${p.id==='yobae'?'<video id="slide-video" controls playsinline preload="metadata" poster="assets/decks/yobae/02.webp" src="assets/yobae-intro.mp4" aria-label="Yo Bae original video" hidden></video>':''}<button class="slide-arrow next" id="slide-next" aria-label="${x.next}">${icon.next}</button></div>
  <div class="slide-controls"><button id="prev-small">${x.previous}</button><span id="slide-count" aria-live="polite"></span><button id="next-small">${x.next}</button></div>
  <div class="thumb-rail" id="thumb-rail" aria-label="${x.deck}">${Array.from({length:p.count},(_,i)=>`<button data-thumb="${i+1}" aria-label="${x.show} ${i+1}"><img loading="lazy" src="${deckSrc(p,i+1)}" alt=""><span>${i+1}</span></button>`).join('')}</div></section>
  <div class="project-bottom"><button id="prev-bottom" class="cta outline">${x.prevProject}</button><button id="next-bottom" class="cta">${x.nextProject}</button></div>
- <section class="related-work"><h3>${lang==='vi'?'Dệt tiếp câu chuyện':'Follow another thread'}</h3>${ribbonBoard(related,'data-related')}</section>
+ <section class="related-work"><h3>${lang==='vi'?'Mở thêm hộp khác':'Open another box'}</h3>${ribbonBoard(related,'data-related')}</section>
  </div></div>`;
  $('#jump-deck').onclick=e=>{e.preventDefault();$('#deck').scrollIntoView({behavior:'smooth',block:'start'})};
  const b=$('#play-video'),q=$('#play-poster');if(b)b.onclick=()=>showVideo(p);if(q)q.onclick=()=>showVideo(p);
@@ -127,8 +116,4 @@ if(matchMedia('(pointer:fine)').matches)document.querySelectorAll('.light-surfac
  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--lx',(e.clientX-r.left)+'px');s.style.setProperty('--ly',(e.clientY-r.top)+'px')});
  s.addEventListener('pointerleave',()=>{s.style.removeProperty('--lx');s.style.removeProperty('--ly')})});
 render();scrollProgress();if(location.hash.startsWith('#project-'))openCase(location.hash.slice(9),null,false);
-const curtain=$('#curtain');let introTimer,closeTimer;
-function openCurtains(){clearTimeout(introTimer);if(curtain.hidden||curtain.classList.contains('open'))return;curtain.classList.add('open');closeTimer=setTimeout(()=>{curtain.hidden=true},1480)}
-function startCurtains(){clearTimeout(introTimer);clearTimeout(closeTimer);if(motion){curtain.hidden=true;return}curtain.hidden=false;curtain.classList.remove('open');introTimer=setTimeout(openCurtains,600)}
-$('#skip-intro').onclick=openCurtains;$('#replay').onclick=()=>{window.scrollTo({top:0,behavior:'instant'});startCurtains()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!curtain.hidden)openCurtains()});
-if(location.hash.startsWith('#project-')||motion)curtain.hidden=true;else startCurtains();
+$('#replay').onclick=()=>{window.scrollTo({top:0,behavior:'instant'});window.closeAo?.()};

@@ -86,7 +86,7 @@ html{scrollbar-color:#a8793f #1c1310}
 .hop-label b{color:#fff6e2;font-size:clamp(16px,1.15vw,20px);line-height:1.25;font-weight:700}
 .hop-label>span{font-size:14px;line-height:1.35;color:#ffe2b4}
 .scene-chapter{font-size:clamp(28px,3vw,48px);line-height:1.12}
-.scene-chapter.in-script{font-family:"Dancing Script",var(--hand);font-weight:700;font-size:clamp(38px,4.4vw,70px);letter-spacing:0;color:#ffd1c9}
+.scene-chapter.in-script{font-family:var(--hand);font-weight:700;font-size:clamp(38px,4.4vw,70px);letter-spacing:0;color:#ffd1c9}
 .scene-copy{transform:none;opacity:var(--scene-alpha,1)}.scene-copy h3{letter-spacing:-.045em;font-size:clamp(40px,4.6vw,76px)}
 .scene-art{transform:none;opacity:var(--scene-alpha,1)}
 .scene-photo{padding:16px;border:0;border-radius:6px;background:linear-gradient(150deg,#ffe3b01f,#0000 40%,#0005),var(--raffia) 0 0/150px;box-shadow:0 26px 60px #000b,inset 0 0 0 1px #2b190c,inset 0 1px 0 #f4d29b80;overflow:visible;aspect-ratio:auto}
@@ -100,14 +100,14 @@ html{scrollbar-color:#a8793f #1c1310}
 
 /* ---- Project page: the idea takes the stage ---- */
 .case-message{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8vw,118px) 5vw;text-align:center;color:#fff8ea}
-.case-message:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1b0c0b80,#1b0c0b26 50%,#1b0c0b80),url("assets/silk.webp") center 42%/cover,color-mix(in srgb,var(--accent) 88%,#000);background-blend-mode:normal,luminosity,normal}
+.case-message:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 75% at 50% 50%,#150a08bd 0%,#150a0870 60%,#150a081f 100%),var(--mat) center/cover}
 .case-message h3{margin:0 auto;max-width:15ch;font-family:var(--serif);font-weight:600;font-size:clamp(42px,7vw,112px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance;text-shadow:0 3px 24px #2a0b0a80}
-.case-message.in-script h3{max-width:none;font-family:"Dancing Script",var(--hand);font-weight:700;font-size:clamp(54px,10.5vw,176px);line-height:1.1;letter-spacing:-.01em}
+.case-message.in-script h3{max-width:none;font-family:var(--hand);font-weight:700;font-size:clamp(54px,10.5vw,176px);line-height:1.1;letter-spacing:-.01em}
 .case-message-parts{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(30px,6vw,100px);max-width:980px;margin:clamp(26px,3.4vw,52px) auto 0;text-align:left}
 .case-message-parts p{margin:0;font-size:17px;line-height:1.65;text-shadow:0 1px 10px #2a0b0a}
 .case-message-parts b{display:block;font-family:var(--serif);font-size:clamp(20px,1.8vw,27px);line-height:1.35;font-weight:600;margin-bottom:8px;color:#ffe6bd}
 .story-stage-text .stage-message{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.1vw,50px);line-height:1.2;letter-spacing:-.03em;color:#fff3dc;margin:0 0 16px;text-wrap:balance}
-.story-stage-text .stage-message.in-script{font-family:"Dancing Script",var(--hand);font-weight:700;font-size:clamp(46px,5.4vw,88px);line-height:1.12;letter-spacing:0;color:#ffc4bd}
+.story-stage-text .stage-message.in-script{font-family:var(--hand);font-weight:700;font-size:clamp(46px,5.4vw,88px);line-height:1.12;letter-spacing:0;color:#ffc4bd}
 .related-work .ribbon-board{height:auto;grid-template-rows:auto;gap:52px clamp(18px,2.2vw,36px);padding:44px 4vw 70px 0;margin-top:10px}
 .related-work .ribbon-board:before{inset:0 calc(50% - 50vw)}
 .case-theme{overflow-x:clip}.related-work{scroll-margin-top:90px}
@@ -177,3 +177,101 @@ html{scrollbar-color:#a8793f #1c1310}
 .ngu-khuy .khuy-line{font-family:var(--serif);font-size:clamp(18px,1.35vw,21px);line-height:1.4;color:#fff0d2;margin-bottom:8px;text-wrap:balance}
 .khuy-why{font-size:15px;line-height:1.55;color:#e0d8c3;margin-bottom:16px;padding-right:6px}
 @media(max-width:900px){#ngu-khuy button:is(:hover,:focus-visible) .khuy-knot{transform:rotate(90deg)}.khuy-why{margin-bottom:9px}}
+
+/* ---- Lettering: Old Standard, cut after early printed quốc ngữ books, for headings; Charm, a brush hand, for verse ---- */
+h1,h2,h3,.case-h,.hero h1 .hero-name{font-weight:700}
+h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{letter-spacing:-.022em;line-height:1.1}
+.hand,.thread-hand,.craft-hand,.contact-hand,.brand span{letter-spacing:0;line-height:1.42}
+.brand span{font-weight:700;font-size:37px;line-height:1.1}
+.hero h1{letter-spacing:-.025em}
+.hero h1 .hero-tagline{letter-spacing:0;transform:none;font-size:clamp(25px,2.36vw,42px);line-height:1.4;margin:6px 0 16px;font-weight:700}
+.hero h1 .hero-tagline span:nth-child(2),.luc-bat span+span,.thread-hand span+span,.craft-hand span+span,.contact-hand span+span{padding-left:1.1em;margin-left:0}
+.hero h1 .hero-tagline span{display:block}
+:is(.luc-bat,.thread-hand,.craft-hand,.contact-hand) span{display:block;text-wrap:balance}
+.luc-bat{color:#f6cb88;font-size:clamp(23px,2vw,34px);line-height:1.5;margin:0}
+.ca-dao{font-size:clamp(21px,1.8vw,28px)}
+.thread-intro .thread-hand{font-size:clamp(25px,2.3vw,37px);margin-top:28px;font-weight:700}
+.thread-intro .thread-copy h2{font-size:clamp(42px,5.2vw,82px)}
+.craft-hand{font-size:clamp(25px,2.7vw,44px);transform:none;margin:14px 0 20px;font-weight:700}
+.craft-copy h2{font-size:clamp(38px,4.3vw,70px)}
+.contact-hand{font-size:clamp(25px,2.7vw,44px);transform:none;margin:14px 0 18px;font-weight:700}
+.contact h2{font-size:clamp(44px,5vw,78px)}
+.contact-note{max-width:560px;margin:0;font-size:17px;line-height:1.7;color:#eadcc4}
+.scene-copy h3,.case-content h3,.case-message h3,.story-question h3,.story-stage-text .stage-message{letter-spacing:-.018em}
+.case-message.in-script h3{font-size:clamp(46px,9vw,150px);letter-spacing:0;line-height:1.3}
+.story-stage-text .stage-message.in-script{font-size:clamp(38px,4.2vw,68px);line-height:1.3}
+
+/* ---- Five buttons, two projects each ---- */
+#ngu-khuy li{position:relative;padding:66px 26px 0 0;display:flex;flex-direction:column}
+#ngu-khuy h3{font-family:var(--serif);font-size:clamp(34px,3.1vw,50px);line-height:1.1;letter-spacing:-.01em;color:#fff1d5;margin:0 0 8px}
+.ngu-khuy #ngu-khuy .khuy-line{margin:0 0 20px;min-height:2.8em}
+#ngu-khuy button{height:auto;padding:14px 0 16px;border-top:1px solid #f3dcae38;gap:5px}
+.khuy-project,.khuy-why{margin:0}.khuy-project{font-size:16px}
+#ngu-khuy li:is(:hover,:focus-within) .khuy-knot{transform:translateX(16px) rotate(90deg)}
+
+/* ---- Project pages: each one rests on its own Vietnamese material ---- */
+#case{background:#130d0a}
+.case-theme{position:relative;isolation:isolate}
+.case-theme:before{content:"";display:block;position:sticky;z-index:-2;top:0;height:100vh;margin-bottom:-100vh;background:linear-gradient(#120b08d1,#120b08de),var(--mat) center/cover}
+.case-hero{background:none}
+.case-hero-bg{inset:0;transform:none;filter:none;background:linear-gradient(98deg,#130b08f0 0%,#130b08cf 34%,#130b0869 62%,#130b0829 100%),linear-gradient(0deg,#130b0899,transparent 30%),var(--mat) center/cover}
+.case-name{margin:0;font-weight:700;font-size:clamp(17px,1.35vw,21px);color:#ffe9c8}
+.case-head .kicker{margin-bottom:14px}
+.case-head h2{font-size:clamp(38px,4.3vw,70px);line-height:1.12;letter-spacing:-.02em;margin:8px 0 18px;text-wrap:balance;text-shadow:0 2px 18px #0e0705}
+.case-head h2.in-script{font-family:var(--hand);font-size:clamp(46px,5vw,84px);letter-spacing:0;line-height:1.28}
+.case-kind{display:inline-block;margin:0 0 22px;padding:6px 0;border-top:1px solid #f3cf9250;border-bottom:1px solid #f3cf9250;font-size:15px;font-weight:600;color:#ffdca6}
+.case-head .cta{display:flex;width:max-content}
+.case-cover-image,.case-primary-media video{border:12px solid transparent;border-radius:5px;background:linear-gradient(#17100c,#17100c) padding-box,var(--raffia) 0 0/130px border-box;box-shadow:0 26px 54px #0009}
+.story-question{max-width:980px;margin-bottom:64px}
+.story-question h3{text-wrap:balance;line-height:1.2}
+.story-question>p:not(.kicker):not(.luc-bat){font-size:18px;line-height:1.75;color:#efe1cb;max-width:760px;margin:0 auto 28px;text-wrap:pretty}
+.story-question .luc-bat{display:inline-block;text-align:left;font-size:clamp(23px,2.2vw,36px);max-width:none;margin:0}
+.case-message h3{text-wrap:balance;max-width:17ch}
+.deck{background:#1b120df0}
+
+/* Ribbon scenes: the question leads, the couplet follows */
+.scene-copy h3{font-size:clamp(36px,3.9vw,64px);line-height:1.12;text-wrap:balance}
+.scene-copy h3.in-script{font-family:var(--hand);font-size:clamp(44px,4.8vw,80px);letter-spacing:0;line-height:1.3}
+.scene-chapter{font-family:var(--font);font-size:clamp(17px,1.35vw,21px);font-weight:700;letter-spacing:0;color:#ffe2b4;margin-bottom:10px}
+.scene-poem{margin:0 0 16px}
+.hop-label>span{text-wrap:balance}
+
+/* ---- Opening: the front of an áo dài ---- */
+.ao-on{overflow:hidden}
+.ao{position:fixed;inset:0;z-index:100;overflow:hidden}.ao[hidden]{display:none}
+.ao-under,.ao-flap{position:absolute;inset:0;will-change:transform}
+.ao-under{transform-origin:0 100%;filter:drop-shadow(12px 0 22px #0009)}.ao-flap{transform-origin:100% 0;filter:drop-shadow(-9px 5px 13px #06100fb0)}
+.ao-lining{position:absolute;inset:0;background:linear-gradient(90deg,#2a07098c,#5c0f1530 45%,#2a07098c),url("assets/silk.webp") center/cover}
+.ao-side{position:absolute;inset:0;background:linear-gradient(90deg,#081716b0,#0c201d59 34%,transparent 42%),url("assets/craft/ao-gam.webp") center/cover}
+.ao-cloth{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 58% 45%,transparent,#0716148f),url("assets/craft/ao-gam.webp") 40% 60%/cover}
+.ao-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.ao-neck{fill:#1b0c0a}.ao-collar{stroke:#2f625e}.ao-collar-pipe,.ao-pipe{stroke:#f0d29a;stroke-width:4.500}.ao-stitch{stroke:#e9d7ae90;stroke-width:1.500;stroke-dasharray:9 7}
+.ao-point{position:absolute;width:0;height:0}.ao-khuy .ao-point,.ao-khuyet .ao-point{transform:rotate(var(--turn,0))}
+.ao-point i{position:absolute;display:block}
+.ao-khuy i,.ao-khuyet em{position:absolute;width:38px;height:38px;left:-34px;top:-19px;background:url("assets/craft/khuy-do.svg") center/contain no-repeat;filter:drop-shadow(0 4px 4px #0008)}
+.ao-khuyet i{width:84px;height:46px;left:-44px;top:-23px;background:url("assets/craft/khuyet-vang.svg") center/contain no-repeat;transform:scaleX(-1);filter:drop-shadow(0 3px 3px #0007)}
+.ao-point b{position:absolute;right:78px;top:-24px;font:700 32px/1.5 var(--hand);color:#ffe3ab;opacity:0;white-space:nowrap;text-shadow:0 2px 8px #0a0404;transform:rotate(calc(-1*var(--turn,0deg)));transform-origin:100% 50%}
+.ao-point:first-child b{display:none}
+.ao-title{position:absolute;left:50%;top:57%;width:min(80vw,620px);transform:translate(-46%,-50%);text-align:center;color:#fff3da}
+.ao-name{font:700 clamp(50px,6.6vw,108px)/1.1 var(--serif);letter-spacing:-.02em;margin:0;text-shadow:0 3px 20px #06161499}
+.ao-sub{margin:8px 0 30px;font-size:clamp(15px,1.200vw,18px);font-weight:600;color:#f3e6c7}
+.ao-title .cta:focus-visible{outline:2px solid #ffe7b8;outline-offset:5px}
+
+@media(max-width:900px){
+ #ngu-khuy li{padding:2px 0 0 72px}.ngu-khuy #ngu-khuy .khuy-line{min-height:0;margin-bottom:12px}#ngu-khuy button{padding:12px 0}
+ #ngu-khuy li:is(:hover,:focus-within) .khuy-knot{transform:rotate(90deg)}
+ .ao-point b{display:none}.ao-title{width:76vw;transform:translate(-42%,-50%)}.ao-khuy i,.ao-khuyet em{width:32px;height:32px;left:-29px;top:-16px}.ao-khuyet i{width:70px;height:38px;left:-37px;top:-19px}
+ .hero h1 .hero-tagline{font-size:clamp(20px,3.100vw,30px)}
+}
+@media(max-width:900px) and (max-aspect-ratio:4/5){.hero h1 .hero-tagline{font-size:clamp(20px,5.300vw,38px)}}
+@media(max-width:680px){.case-head h2{font-size:36px}.case-head h2.in-script{font-size:44px}.case-hero-bg{background:linear-gradient(0deg,#130b08d9,#130b089c),var(--mat) center/cover}.case-cover-image,.case-primary-media video{border-width:8px}.contact-hand span+span,.craft-hand span+span,.thread-hand span+span,.luc-bat span+span{padding-left:.6em}.luc-bat,.story-question .luc-bat,.thread-intro .thread-hand,.craft-hand,.contact-hand{font-size:22px}.brand span{font-size:30px}}
+.hero:before{background:linear-gradient(90deg,#120a08f7 0%,#140b09e3 28%,#160d0bab 44%,transparent 60%),linear-gradient(0deg,#140c09c4,transparent 34%),linear-gradient(180deg,#100b07a8,transparent 22%)}
+.hero h1 .hero-tagline,.luc-bat{text-shadow:0 1px 2px #120806,0 2px 14px #120806}
+.story-question>p.luc-bat:last-child{display:inline-block;width:auto;max-width:none;margin:4px auto 0;font-size:clamp(23px,2.2vw,36px);line-height:1.5;color:#f6cb88}
+.case-message-parts p{text-wrap:pretty}
+.scene-poem{font-size:clamp(20px,1.6vw,29px)}.scene-poem span{text-wrap:nowrap}
+/* A lục bát line only keeps its beat when it stays on one line */
+:lang(vi) :is(.luc-bat,.thread-hand,.craft-hand,.contact-hand,.ca-dao) span{white-space:nowrap}
+.contact h2,.thread-copy h2,.craft-copy h2{text-wrap:balance}
+@media(max-width:680px){:is(.luc-bat,.story-question>p.luc-bat:last-child,.thread-intro .thread-hand,.craft-hand,.contact-hand){font-size:clamp(15px,5.100vw,26px)}.ca-dao{font-size:clamp(16px,5vw,24px)}.contact h2{font-size:42px}}
+@media(min-width:681px) and (max-width:1100px){.thread-intro .thread-hand,.craft-hand{font-size:clamp(20px,2.500vw,27px)}.ca-dao{font-size:clamp(17px,2.200vw,24px)}}
