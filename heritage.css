@@ -275,3 +275,62 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .contact h2,.thread-copy h2,.craft-copy h2{text-wrap:balance}
 @media(max-width:680px){:is(.luc-bat,.story-question>p.luc-bat:last-child,.thread-intro .thread-hand,.craft-hand,.contact-hand){font-size:clamp(15px,5.100vw,26px)}.ca-dao{font-size:clamp(16px,5vw,24px)}.contact h2{font-size:42px}}
 @media(min-width:681px) and (max-width:1100px){.thread-intro .thread-hand,.craft-hand{font-size:clamp(20px,2.500vw,27px)}.ca-dao{font-size:clamp(17px,2.200vw,24px)}}
+
+/* ---- Bona Nova: a softer, pen-drawn serif for headings, close to the brush hand used for verse ---- */
+h1,h2,h3,.case-h{letter-spacing:-.012em}
+.hero h1{letter-spacing:-.015em}
+
+/* Lục bát: the two lines are centred on each other wherever they appear */
+:is(.hero h1 .hero-tagline,.luc-bat,.scene-poem,.thread-intro .thread-hand,.craft-hand,.contact-hand,.ca-dao){width:max-content;max-width:100%;text-align:center;align-items:center}
+.hero h1 .hero-tagline span:nth-child(2),:is(.luc-bat,.thread-hand,.craft-hand,.contact-hand,.ca-dao) span+span{padding-left:0;margin-left:0}
+.story-question>p.luc-bat:last-child,.story-question .luc-bat{display:block;text-align:center;margin:8px auto 0}
+.luc-bat,.story-question>p.luc-bat:last-child,.thread-intro .thread-hand,.craft-hand,.contact-hand{font-weight:700;color:#ffd48f}
+
+/* Light under the pointer: a single composited layer */
+.light-spot{position:absolute;left:-130px;top:-130px;width:260px;height:260px;border-radius:50%;z-index:-1;pointer-events:none;opacity:0;will-change:transform;transition:opacity .25s;background:radial-gradient(circle closest-side,#f9cf8c52,#f6c27b20 52%,transparent)}
+.craft-feature .light-spot{background:radial-gradient(circle closest-side,#fff0b85c,#fff0b824 52%,transparent)}
+.material:after{background:repeating-linear-gradient(0deg,transparent 0 3px,#f0b48008 3px 4px),repeating-linear-gradient(90deg,transparent 0 3px,#fff5ce05 3px 4px)}
+.craft-glow{display:none}
+
+/* Project pages: one unbroken cloth behind everything. Sections only deepen the shade, and fade in and out softly */
+.case-theme:before{background:linear-gradient(#120b0899,#120b0899),var(--mat) center/cover}
+.case-hero-bg{background:linear-gradient(98deg,#130b08eb 0%,#130b08c7 36%,#130b0852 66%,#130b081a 100%);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.case-message{overflow:visible}
+.case-message:before{background:radial-gradient(ellipse 50% 50% at 50% 50%,#120806db 0%,#120806b5 52%,transparent 100%)}
+.case-message h3{color:#fffaf0;text-shadow:0 2px 3px #120806cc,0 4px 30px #120806}
+.case-message-parts p{font-size:18px;font-weight:500;color:#fff6e6;text-shadow:0 1px 2px #120806,0 0 16px #120806}
+.case-message-parts b{color:#ffd890;font-size:clamp(22px,1.95vw,30px);font-weight:700}
+.case-content{position:relative}
+.case-content:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(transparent,#120b08a8 260px,#120b08a8 calc(100% - 200px),transparent)}
+.story-question h3,.case-content h3{text-shadow:0 2px 3px #120806b0,0 3px 22px #120806}
+.story-question>p:not(.kicker):not(.luc-bat){color:#fbf0dd;font-weight:500;text-shadow:0 1px 2px #120806}
+.story-stage-text p{font-size:17px;color:#fbf0dd;text-shadow:0 1px 2px #120806}
+.case-hero .case-intro{color:#fff4e2;text-shadow:0 1px 2px #120806,0 0 14px #120806}
+.case-primary-media{margin:0}.case-primary-media figcaption,.places-grid small{font-size:13px;line-height:1.5;color:#e4d5bb}
+.case-primary-media figcaption{margin-top:10px}.case-primary-media figcaption a,.places-grid a{color:inherit;text-underline-offset:3px}
+
+/* Photographs of the place */
+.case-places{margin:20px 0 70px}
+.places-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:26px}
+.places-grid figure{margin:0;display:flex;flex-direction:column}
+.places-grid figure:first-child{grid-column:1/-1}
+.places-grid img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border:10px solid transparent;border-radius:5px;background:linear-gradient(#17100c,#17100c) padding-box,var(--raffia) 0 0/130px border-box;box-shadow:0 20px 44px #0008}
+.places-grid figure:first-child img{aspect-ratio:21/9}.places-grid{grid-template-columns:1fr 1fr}
+.places-grid figcaption{padding:12px 4px 0;font-size:16px;font-weight:600;color:#fff1d8}.places-grid small{display:block;font-weight:400}
+
+/* Eleven boxes: six on the upper fold of the ribbon, five centred on the lower one */
+@media(min-width:901px){
+ .silk-overview .ribbon-board{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(8px,.95vw,18px);max-width:1680px}
+ .silk-overview .hop-card{grid-column:span 2}.silk-overview .hop-card:nth-child(7){grid-column:2/span 2}
+ .silk-overview .hop-card{--lift:0px}.silk-overview .hop-card:nth-child(odd){--lift:8px}.silk-overview .hop-card:nth-child(even){--lift:-6px}
+ .silk-overview .hop-label{padding-right:34px}
+}
+.silk-navigation{flex-wrap:nowrap}
+@media(min-width:901px){.silk-nav-button{font-size:clamp(11px,.86vw,14px);padding:7px .5vw;white-space:nowrap}.silk-nav-button[aria-current=true]{padding-left:23px}.silk-nav-button[aria-current=true]:before{left:3px}}
+@media(max-width:680px){
+ .case-hero-bg{background:linear-gradient(0deg,#130b08b8,#130b0894)}
+ .case-message:before{background:linear-gradient(transparent,#120806c4 18%,#120806c4 82%,transparent)}
+ .places-grid{grid-template-columns:1fr}.places-grid figure:first-child img{aspect-ratio:3/2}
+}
+.silk-band{-webkit-mask:linear-gradient(transparent,#000 14%,#000 78%,transparent);mask:linear-gradient(transparent,#000 14%,#000 78%,transparent)}
+.case-theme[style*="nen-morning"]:before{background:linear-gradient(#10200a66,#10200a80),var(--mat) center/cover}

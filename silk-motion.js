@@ -5,7 +5,7 @@
  if(!gallery||!stage||!track)return;
  const mq=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const portrait=$('.thread-portrait'),craft=$('.craft-feature'),meter=$('#silk-meter-fill'),nav=$('#silk-navigation'),previous=$('#silk-prev'),next=$('#silk-next');
- let scenes=[],pinned=false,step=320,top=76,width=0,height=0,pos=0,target=0,selected=-1,visible=false,raf=0,snapTimer=0,heading=null;
+ let scenes=[],pinned=false,step=320,top=76,height=0,pos=0,target=0,selected=-1,visible=false,raf=0,snapTimer=0,heading=null;
  function setSelected(i){
   i=clamp(i,0,scenes.length-1);if(i===selected)return;selected=i;
   nav.querySelectorAll('[data-scene-index]').forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
@@ -18,7 +18,7 @@
   pinned=innerWidth>900&&innerHeight>620&&!mq.matches;
   top=$('header').getBoundingClientRect().height;
   stage.style.top=pinned?top+'px':'';gallery.classList.toggle('is-pinned',pinned);
-  width=stage.clientWidth;height=stage.clientHeight;step=clamp(height*.42,280,380);
+  height=stage.clientHeight;step=clamp(height*.42,280,380);
   gallery.style.height=pinned?(height+step*(scenes.length-1))+'px':'auto';
   selected=-1;
   if(pinned){updateTarget();pos=target;setSelected(Math.round(pos));applyTrack()}
@@ -28,7 +28,8 @@
  function updateTarget(){if(pinned)target=clamp((top-gallery.getBoundingClientRect().top)/step,0,scenes.length-1)}
  function applyTrack(){
   const base=Math.floor(pos),soft=clamp((pos-base-.12)/.76,0,1),display=base+soft*soft*(3-2*soft);
-  track.style.transform=`translate3d(${-display*width}px,0,0)`;
+  // in % of the track itself, so a scrollbar that comes or goes can never push the scenes off centre
+  track.style.transform=`translate3d(${-display*100}%,0,0)`;
   meter.style.transform=`scaleX(${(display+1)/scenes.length})`;
   // the ribbon drifts far slower than the projects, so the eye stays on the work
   band.style.transform=`translate3d(${-display/(scenes.length-1)*42}%,0,0)`;band.style.opacity=clamp(display*1.6-.5,0,1);
@@ -47,7 +48,7 @@
   const r=gallery.getBoundingClientRect();if(r.top>top||r.bottom<top+height)return;
   const i=Math.round(target);if(Math.abs(target-i)>.06)jump(i);
  }
- addEventListener('scroll',()=>{updateTarget();request();clearTimeout(snapTimer);if(heading!==null&&Math.abs(target-heading)<.02)heading=null;if(heading===null)snapTimer=setTimeout(settle,650)},{passive:true});
+ addEventListener('scroll',()=>{updateTarget();request();clearTimeout(snapTimer);if(heading!==null&&Math.abs(target-heading)<.02)heading=null;if(heading===null)snapTimer=setTimeout(settle,320)},{passive:true});
  // a jump in progress always wins over snapping, until the reader takes the scroll back
  for(const type of ['wheel','touchstart','keydown'])addEventListener(type,()=>{heading=null},{passive:true});
  addEventListener('resize',layout,{passive:true});mq.addEventListener?.('change',layout);
