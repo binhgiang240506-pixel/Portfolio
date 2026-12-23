@@ -12,9 +12,9 @@
 .ao-chalk{fill:none;stroke:#f6ecd6;stroke-width:9;stroke-linejoin:round;stroke-dasharray:26 17}
 .is-done .ao-chalk{stroke:#fbe0a8;stroke-dasharray:none}
 .ao-fold{fill:none;stroke:#fff;stroke-opacity:.17;stroke-width:9;stroke-linecap:round}
-.ao-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 9px;border:1px solid #f3e0bc55;border-radius:24px;background:#2a1712;color:#ffe9c4;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ao-dock .ao-chip.ao-chip{width:auto;height:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 9px;border:1px solid #f3e0bc55;border-radius:24px;background:#2a1712;color:#ffe9c4;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .ao-chip .ao{width:29px;height:36px}.ao-chip .ao-chalk{stroke-width:26;stroke-dasharray:none}
-.ao-chip:hover{border-color:#ffd48f;background:#3a2018}
+.ao-dock .ao-chip.ao-chip:hover{border-color:#ffd48f;background:#3a2018}
 .ao-chip.is-sewing .ao{animation:ao-sew .9s var(--ease)}
 @keyframes ao-sew{0%{transform:none}35%{transform:scale(1.28) rotate(-5deg)}100%{transform:none}}
 .ao-note{position:fixed;z-index:30;top:88px;right:max(4.5vw,calc((100vw - 1320px)/2));max-width:min(340px,calc(100vw - 32px));margin:0;padding:12px 18px;border-radius:6px;background:#fff1d5;color:#3a1712;font-size:15px;font-weight:600;line-height:1.5;box-shadow:0 10px 28px #0009;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s}
@@ -51,9 +51,29 @@
 .contact-note{text-wrap:pretty}
 
 @media(max-width:1000px){
- .ao-chip{position:fixed;z-index:15;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:52px;border-color:#ffd48f88;box-shadow:0 8px 22px #000a}
  .ao-note{top:auto;right:14px;bottom:calc(78px + env(safe-area-inset-bottom))}
  #ao-panel{inset:auto 16px calc(16px + env(safe-area-inset-bottom)) auto;max-height:calc(100dvh - 96px)}
 }
 @media(max-width:560px){#ao-panel{padding:20px}#ao-panel:popover-open{grid-template-columns:1fr;gap:10px}.ao-figure{width:104px;margin:0 auto}#ao-panel h2{font-size:35px;text-align:center}#ao-panel .ao-tho{margin-inline:auto;font-size:clamp(17px,5vw,21px)}#ao-panel.is-done .ao-figure{width:150px}}
 @media(prefers-reduced-motion:reduce){.ao-silk,.ao-khuy image,.ao-note{transition:none}.ao-chip.is-sewing .ao,#ao-panel:popover-open{animation:none}}
+
+/* ---- Sound switch, the áo inside a project, and the invitation ---- */
+.ao-dock{display:flex;align-items:center;gap:8px}.dialog-top .ao-dock{margin-left:auto;margin-right:14px}
+.lua-table .sound,.ao-dock .sound.sound{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #f3e0bc55;border-radius:50%;background:#2a1712;color:#ffe9c4;font-size:21px}
+.lua-table .sound:hover,.ao-dock .sound.sound:hover{border-color:#ffd48f;background:#3a2018}.sound:focus-visible{outline:2px solid #ffe7b8;outline-offset:3px}
+.sound .ic{fill:none}.sound[aria-pressed=true] .mute,.sound[aria-pressed=false] .wave{display:none}.ao-dock .sound.sound[aria-pressed=false]{color:#c9b594}
+.lua-table .sound{position:absolute;right:22px;bottom:22px;background:#13231fcc}
+.ao-chip em{display:none;font-style:normal}@media(min-width:1200px){.ao-chip em{display:inline}}
+.ao-dock .ao-chip.is-calling{border-color:#ffd48f;animation:ao-call 1.5s 3 ease-out}
+@keyframes ao-call{from{box-shadow:0 0 0 0 #ffd48fb0}to{box-shadow:0 0 0 16px #ffd48f00}}
+.ao-invite{position:fixed;z-index:19;top:92px;right:max(4.5vw,calc((100vw - 1320px)/2));width:min(350px,calc(100vw - 28px));padding:20px 22px;border:1px solid #d7b58a80;border-radius:10px;background:#1b2f2b;color:#f8ecd6;box-shadow:0 20px 50px #000a;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s,transform .5s var(--ease),visibility 0s .35s}
+.ao-invite.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ao-invite h2{margin:0 0 4px;font-size:33px;color:#fff1d5}.ao-invite p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#f0e2c8}
+.ao-invite div{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.ao-invite button{min-height:44px;padding:0 4px;border:0;background:none;color:#e6d9c0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.ao-invite{top:auto;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.ao-chip.is-calling{animation:none}.ao-invite{transition:none}}
+@media(max-width:1000px){
+ .ao-dock{position:fixed;z-index:15;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ .ao-dock .sound.sound{width:52px;height:52px;box-shadow:0 8px 22px #000a}.ao-dock .ao-chip.ao-chip{min-height:52px;border-color:#ffd48f88;box-shadow:0 8px 22px #000a}
+}

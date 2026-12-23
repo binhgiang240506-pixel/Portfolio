@@ -10,8 +10,8 @@
   <i class="hop-tassel"></i></div></div><img class="hop-fly" alt="">`;
  document.body.append(box);
  const q=s=>box.querySelector(s),dim=q('.hop-dim'),stage=q('.hop-stage'),body=q('.hop-body'),lid=q('.hop-lid'),cover=q('.hop-cover'),tassel=q('.hop-tassel'),fly=q('.hop-fly');
- const out='cubic-bezier(.16,1,.3,1)',swing='cubic-bezier(.3,0,.15,1)';let playing=0;
- const stop=()=>{playing++;box.getAnimations({subtree:true}).forEach(a=>a.cancel());if(box.open)box.close()};
+ const out='cubic-bezier(.16,1,.3,1)',swing='cubic-bezier(.3,0,.15,1)';let playing=0,hush=null;
+ const stop=()=>{playing++;hush?.();hush=null;box.getAnimations({subtree:true}).forEach(a=>a.cancel());if(box.open)box.close()};
  box.addEventListener('cancel',e=>{e.preventDefault();stop()});box.addEventListener('click',stop);
  box.addEventListener('keydown',e=>{e.preventDefault();stop()});
  window.openHop=async({cover:src,target})=>{
@@ -19,6 +19,7 @@
   stop();const run=playing,live=()=>run===playing;
   cover.src=fly.src=src;box.showModal();
   await Promise.race([cover.decode().catch(()=>{}),new Promise(r=>setTimeout(r,500))]);if(!live())return;
+  hush=window.playSound?.('hop');
   const h=body.offsetHeight,go=(el,frames,duration,delay=0,easing=out)=>el.animate(frames,{duration,delay,easing,fill:'both'});
   go(stage,[{opacity:0,transform:'translateY(34px) scale(.94)'},{opacity:1,transform:'none'}],420);
   go(body,[{transform:'rotateX(-27deg) rotateY(-27deg)'},{transform:'rotateX(-24deg) rotateY(0deg)'}],1150,120,swing);
@@ -33,6 +34,6 @@
   if(seen){Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
    last=go(fly,[{opacity:1,transform:'none'},{opacity:1,transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`,offset:.86},{opacity:0,transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`}],640)}
   else last=go(fly,[{opacity:0},{opacity:0}],480);
-  await last.finished.catch(()=>{});if(live())stop();
+  await last.finished.catch(()=>{});if(live()){hush=null;stop()}
  };
 })();

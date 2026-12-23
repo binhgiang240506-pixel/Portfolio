@@ -20,8 +20,8 @@
  function done(){cancelAnimationFrame(raf);untied?.cancel();untied=null;lua.hidden=true;busy=false;document.documentElement.classList.remove('lua-on')}
  const inOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out=k=>1-Math.pow(1-k,2.4);
  function unroll(){
-  if(busy||lua.hidden)return;busy=true;const started=y>y0+4;untie();
-  setTimeout(()=>run(end,started?1500:2300,started?out:inOut,done),started?0:260);
+  if(busy||lua.hidden)return;busy=true;const started=y>y0+4;untie();window.playSound?.('lua',{from:started?.95:0});
+  setTimeout(()=>run(end,started?1500:2300,started?out:inOut,()=>{done();window.afterOpening?.()}),started?0:260);
  }
  roll.addEventListener('pointerdown',e=>{if(busy||e.button)return;grab={at:e.clientY,moved:0};roll.setPointerCapture(e.pointerId);cancelAnimationFrame(raf)});
  roll.addEventListener('pointermove',e=>{if(!grab)return;grab.moved=Math.max(0,e.clientY-grab.at);if(grab.moved>4)untie();draw(y0+grab.moved)});
@@ -29,7 +29,7 @@
  roll.addEventListener('pointerup',release);roll.addEventListener('pointercancel',release);
  window.showOpening=()=>{if(still)return;done();lua.hidden=false;document.documentElement.classList.add('lua-on');measure();open.focus({preventScroll:true})};
  open.onclick=unroll;
- document.addEventListener('keydown',e=>{if(lua.hidden)return;if(e.key==='Escape')unroll();else if(e.key==='Tab'){e.preventDefault();open.focus()}});
+ document.addEventListener('keydown',e=>{if(lua.hidden)return;if(e.key==='Escape')unroll();else if(e.key==='Tab'){e.preventDefault();const s=lua.querySelector('.sound');(document.activeElement===open&&s?s:open).focus()}});
  addEventListener('resize',()=>{if(!lua.hidden&&!busy)measure()});
  // a reload is a fresh visit: the silk always unrolls onto the top of the page
  if(!location.hash.startsWith('#project-')&&performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'instant'})}

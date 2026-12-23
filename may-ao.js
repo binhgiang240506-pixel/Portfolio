@@ -13,16 +13,20 @@
  const collar='M-40 62C-34 22 34 22 40 62L46 88C20 108-20 108-46 88Z';
  const drawAo=big=>`<svg class="ao" viewBox="-410 20 820 1020" aria-hidden="true"><g class="ao-silk"><path d="${body}"/><path d="${collar}"/>${big?'<path class="ao-fold" d="M-60 560C-76 700-88 860-96 1016M10 540C8 700 4 860 0 1022M74 560C88 700 100 860 108 1014M-250 330C-226 306-196 280-166 244M250 330C226 306 196 280 166 244"/>':''}</g><g class="ao-chalk"><path d="${body}"/><path d="${collar}"/><path d="M0 103C-4 160-70 208-122 272"/></g>${big?spots.map(([x,y],i)=>`<g class="ao-khuy" data-khuy="${i}"><circle cx="${x}" cy="${y}" r="21"/><image href="assets/craft/khuy-${i%2?'ngoc':'do'}.svg" x="${x-28}" y="${y-28}" width="56" height="56"/></g>`).join(''):''}</svg>`;
 
- const chip=document.createElement('button');chip.className='ao-chip';chip.type='button';chip.setAttribute('popovertarget','ao-panel');chip.innerHTML=drawAo(false)+'<span></span>';
+ const chip=document.createElement('button');chip.className='ao-chip';chip.type='button';chip.setAttribute('popovertarget','ao-panel');chip.innerHTML=drawAo(false)+'<em></em><span></span>';
+ const dock=document.createElement('div');dock.className='ao-dock';if(window.soundButton)dock.append(soundButton());dock.append(chip);
  const panel=document.createElement('section');panel.id='ao-panel';panel.setAttribute('popover','');panel.setAttribute('aria-labelledby','ao-title');
  const note=document.createElement('p');note.className='ao-note';note.setAttribute('role','status');
- document.body.append(panel,note);
- // in the top bar on a wide screen, by the thumb on a narrow one
- const wide=matchMedia('(min-width:1001px)'),place=()=>wide.matches?document.querySelector('.head-actions').prepend(chip):document.body.append(chip);place();wide.addEventListener('change',place);
+ const invite=document.createElement('section');invite.className='ao-invite';invite.setAttribute('aria-labelledby','ao-invite-title');
+ const room=document.querySelector('#case'),lua=document.querySelector('#lua');
+ // in the top bar on a wide screen, by the thumb on a narrow one, and inside a project while one is open
+ const wide=matchMedia('(min-width:1001px)'),place=()=>{const host=room.open?room:document.body;if(panel.parentElement!==host)host.append(panel,note);
+  const home=!wide.matches?host:room.open?room.querySelector('.dialog-top'):document.querySelector('.head-actions');
+  if(dock.parentElement===home)return;if(home===host)home.append(dock);else home.insertBefore(dock,room.open?home.querySelector('.case-project-controls'):home.firstChild)};document.body.append(invite);place();wide.addEventListener('change',place);
 
  const paint=()=>{const n=count(),silk=silks.find(s=>s[0]===state.silk)||silks[0];
   for(const el of [chip,panel]){el.style.setProperty('--silk',silk[1]);el.style.setProperty('--left',100-n*20+'%');el.classList.toggle('is-done',n===5)}
-  chip.querySelector('span').textContent=`${n}/5`;chip.setAttribute('aria-label',say(`Tấm áo đang may, đã cài ${n} trên 5 khuy`,`The áo in progress, ${n} of 5 buttons fastened`));
+  chip.querySelector('span').textContent=`${n}/5`;chip.querySelector('em').textContent=say('May áo','Sew');chip.setAttribute('aria-label',say(`Tấm áo đang may, đã cài ${n} trên 5 khuy`,`The áo in progress, ${n} of 5 buttons fastened`));
   panel.querySelectorAll('.ao-khuy').forEach((k,i)=>k.classList.toggle('is-on',fastened(groups[i])));
   groups.forEach(g=>g.li.classList.toggle('is-fastened',fastened(g)));
   document.querySelectorAll('.hop-card').forEach(c=>c.classList.toggle('is-opened',state.opened.includes(c.dataset.id||c.dataset.related)));
@@ -34,27 +38,39 @@
    ${done?`<p class="ao-five">${say('Nhân, Nghĩa, Lễ, Trí, Tín đều đã cài. Tấm áo này giữ màu lụa của người may.','All five virtues are fastened. This áo keeps the silk its maker chose.')}</p>`:`<ul class="ao-list">${groups.map((g,i)=>{const on=fastened(g),next=g.ids.find(id=>!state.opened.includes(id));return `<li class="${on?'is-on':''}"><img src="assets/craft/khuy-${i%2?'ngoc':'do'}.svg" alt=""><b>${g.name.dataset[lang]}</b>${on?`<span>${say('đã cài','fastened')}</span>`:`<button type="button" data-open="${next}">${say('Mở','Open')} ${named(next)}</button>`}</li>`}).join('')}</ul>`}
    <div class="ao-silks" role="group" aria-label="${say('Chọn màu lụa','Choose the silk')}"><span>${say('Chọn màu lụa','Choose the silk')}</span>${silks.map(s=>`<button type="button" data-silk="${s[0]}" style="--c:${s[1]}" aria-label="${say(s[2],s[3])}" title="${say(s[2],s[3])}" aria-pressed="${s[0]===state.silk}"></button>`).join('')}</div>
    ${done?`<div class="ao-end"><a class="cta" href="#contact" data-go>${say('Đến phần liên hệ','Get in touch')}</a><button type="button" class="ao-again">${say('May lại từ đầu','Start again')}</button></div>`:''}</div>`;
+  invite.innerHTML=`<h2 id="ao-invite-title">${say('Mời cùng may tấm áo','Come sew an áo with me')}</h2><p>${say('Mỗi hộp dự án giữ một chiếc khuy. Mở một hộp là cài được một khuy, đủ năm khuy thì áo thành.','Every project box holds a button. Open one and its button fastens. Five buttons, and the áo is done.')}</p><div><a class="cta" href="#work">${say('Xem các hộp','See the boxes')}</a><button type="button">${say('Để sau','Later')}</button></div>`;
   paint()};
  panel.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
-  if(b.dataset.open){panel.hidePopover();openCase(b.dataset.open,chip,true,true)}
+  if(b.dataset.open){panel.hidePopover();openCase(b.dataset.open,room.open?null:chip,true,true)}
   else if(b.dataset.silk){state.silk=b.dataset.silk;save();panel.querySelectorAll('[data-silk]').forEach(s=>s.setAttribute('aria-pressed',s===b));paint()}
-  else if('go' in b.dataset)panel.hidePopover();
-  else if(b.matches('.ao-again')){state.opened=[];save();renderAo();panel.querySelector('[data-open]').focus()}
+  else if('go' in b.dataset){panel.hidePopover();if(room.open){e.preventDefault();$('#close').click();for(const ms of [500,1100])setTimeout(()=>document.querySelector('#contact').scrollIntoView({behavior:'instant'}),ms)}}
+  else if(b.matches('.ao-again')){state.opened=[];state.seen=false;save();renderAo();panel.querySelector('[data-open]').focus()}
  });
 
- let fresh=[],timer=0;
- window.sewButton=id=>{if(state.opened.includes(id))return;const g=groups.find(g=>g.ids.includes(id));if(g&&!fastened(g))fresh.push(g);state.opened.push(id);save()};
- // the new button is fastened once the reader is back among the boxes and can see it happen
- window.showSewn=()=>{const now=fresh;fresh=[];setTimeout(()=>{
-  renderAo();if(!now.length)return;
+ // The button is fastened once the box has opened and the page is in view, one string of the đàn tranh for each
+ let fresh=[],timer=0,waiting=0;
+ const tell=(text,ms)=>{note.textContent=text;note.classList.add('is-on');clearTimeout(timer);timer=setTimeout(()=>note.classList.remove('is-on'),ms)};
+ const fasten=()=>{const now=fresh;fresh=[];renderAo();if(!now.length)return;const left=5-count();
   chip.classList.remove('is-sewing');void chip.offsetWidth;chip.classList.add('is-sewing');
-  const left=5-count();if(!left){panel.showPopover?.();return}
+  window.playSound?.('khuy',left?{note:4-left}:{all:true});
   const names=now.map(g=>g.name.dataset[lang]).join(', ');
-  note.textContent=say(`Đã cài khuy ${names}, còn ${left} khuy nữa là xong áo`,`${names} fastened, ${left} more to finish the áo`);
-  note.classList.add('is-on');clearTimeout(timer);timer=setTimeout(()=>note.classList.remove('is-on'),4200)},650)};
+  if(left)tell(say(`Đã cài khuy ${names}, còn ${left} khuy nữa là xong áo`,`${names} fastened, ${left} more to finish the áo`),4600);
+  else tell(say('Đủ năm khuy, áo đã thành. Bấm vào tấm áo để xem','Five buttons, the áo is done. Press it to have a look'),7000)};
+ window.sewButton=(id,boxed)=>{leave();place();if(!state.opened.includes(id)){const g=groups.find(g=>g.ids.includes(id));if(g&&!fastened(g))fresh.push(g);state.opened.push(id);save()}
+  clearTimeout(waiting);waiting=setTimeout(fasten,boxed&&!matchMedia('(prefers-reduced-motion: reduce)').matches?2500:600)};
+ panel.addEventListener('toggle',e=>{if(e.newState==='open'){note.classList.remove('is-on');if(count()===5){state.seen=true;save()}}});
+ // back among the boxes: the finished áo shows itself once
+ window.showSewn=()=>{clearTimeout(waiting);note.classList.remove('is-on');place();setTimeout(()=>{fasten();if(count()===5&&!state.seen&&!room.open)panel.showPopover?.()},650)};
+
+ // A first-time reader is told what the little áo is for, once
+ function leave(){if(!invite.classList.contains('is-on'))return;invite.classList.remove('is-on');chip.classList.remove('is-calling');state.met=true;save()}
+ window.afterOpening=()=>{if(state.met||count())return;setTimeout(()=>{if(room.open||lua.hidden===false||scrollY>innerHeight*.6)return;invite.classList.add('is-on');chip.classList.add('is-calling')},1300)};
+ invite.addEventListener('click',e=>{if(e.target.closest('a,button'))leave()});chip.addEventListener('click',leave);
+ addEventListener('scroll',()=>{if(scrollY>innerHeight*.8)leave()},{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
 
  // On the opening table the chalk really writes; the line is dusted off after a moment
- const table=document.querySelector('.lua-table'),lua=document.querySelector('#lua');
+ const table=document.querySelector('.lua-table');
  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const c=document.createElement('canvas');c.className='lua-dust';c.setAttribute('aria-hidden','true');table.querySelector('.lua-title').before(c);
   const x=c.getContext('2d'),LIFE=2400;let pts=[],on=false;
@@ -67,4 +83,5 @@
   lua.addEventListener('pointermove',e=>{if(e.buttons)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])pts.push({x:q.clientX,y:q.clientY,t:performance.now(),g:Array.from({length:3},()=>[Math.random()*12-6,Math.random()*12-6])});
    if(!on){on=true;size();requestAnimationFrame(frame)}});
  }
+ if(lua.hidden&&!location.hash.startsWith('#project-'))addEventListener('load',()=>window.afterOpening());
 })();
