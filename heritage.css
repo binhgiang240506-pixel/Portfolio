@@ -353,3 +353,12 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .lua-title .cta{font-size:clamp(15px,1.15vw,20px)}
 .lua-line{text-wrap:balance}
 @media(min-width:1001px){.case-head h2{font-size:clamp(38px,3.95vw,68px)}}
+
+/* ---- Style Script for the large titles. One weight only, and a low x-height, so the size is matched by x-height ---- */
+:root{--title:"Style Script","Charm",cursive}
+:is(h1>span:first-child,h2,.lua-name,.scene-copy h3,.case-head h2,.case-message h3,.story-question h3,.story-stage-text .stage-message,#ngu-khuy h3):not(.in-script){font-family:var(--title);font-weight:400;font-size-adjust:.5;letter-spacing:.005em;line-height:1.3}
+:is(.hero h1>span:first-child,.lua-name){font-size-adjust:.56}
+.scene-chapter:not(.in-script){margin-bottom:16px}
+@media(max-width:680px){:is(h2,.case-head h2,.case-message h3,.story-question h3,.story-stage-text .stage-message):not(.in-script){font-size-adjust:.48}}
+/* The bar of the capital T hides an accent right behind it (Từ, Tín), so that T stands taller */
+:is(#ngu-khuy li:nth-child(n+4) h3,.case-theme[style*="nen-morning"] .case-message h3,.case-theme[style*="nen-morning"] .stage-message)::first-letter{font-size:1.32em;line-height:.8}
