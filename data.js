@@ -72,7 +72,7 @@ const kinds={cpro:'abroad',puppet:'course',guardian:'course',morning:'course',co
 
 // What Giang did, as written in the CV. Add a line here for any other project.
 const roles={
- comfort:{en:'Led the creative work: turned consumer research into the storyboard and directed the film',vi:'Phụ trách sáng tạo: từ nghiên cứu người mua dựng bản vẽ phân cảnh, rồi chỉ đạo làm phim'},
+ comfort:{en:'Led the creative work: turned consumer research into the script and storyboard, then directed the film',vi:'Phụ trách sáng tạo: từ nghiên cứu người mua viết kịch bản, dựng bản vẽ phân cảnh, rồi chỉ đạo làm phim'},
  cpro:{en:'Built the engagement framework, researched and screened companies on ESG, designed the collaboration formats',vi:'Lập khung kết nối, nghiên cứu và sàng lọc doanh nghiệp theo tiêu chí bền vững, thiết kế cách hợp tác'},
  nivea:{en:'Individual work: the analysis, the framework and the proposal are my own',vi:'Bài làm cá nhân: tự phân tích, dựng khung lý thuyết và viết đề xuất'},
  loreal:{en:'Co-created the cap concept, surveyed 100 people and shaped the circular business model',vi:'Cùng lên ý tưởng nắp hương, khảo sát 100 người và dựng mô hình kinh doanh tuần hoàn'}
@@ -80,7 +80,7 @@ const roles={
 
 // The skills each project called for, the strongest first. Boxes show the first two, the project itself shows all of them
 const skills={
- comfort:{vi:['Thấu hiểu người mua','Chỉ đạo sáng tạo','Dựng bản vẽ phân cảnh'],en:['Consumer insight','Creative direction','Storyboarding']},
+ comfort:{vi:['Thấu hiểu người mua','Viết kịch bản','Dựng bản vẽ phân cảnh','Chỉ đạo sáng tạo'],en:['Consumer insight','Scriptwriting','Storyboarding','Creative direction']},
  cpro:{vi:['Hợp tác B2B','Chấm điểm đối tác','Sàng lọc theo ESG'],en:['B2B partnerships','Partner scoring','ESG screening']},
  guardian:{vi:['Quản trị bán lẻ','Phân tích retail mix','Khảo sát khách hàng'],en:['Retail management','Retail mix analysis','Shopper surveys']},
  puppet:{vi:['Định vị thương hiệu','Kế hoạch IMC','Phân khúc khán giả'],en:['Brand positioning','IMC planning','Audience segmentation']},

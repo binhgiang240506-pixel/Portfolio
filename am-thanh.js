@@ -104,7 +104,7 @@
  // A sound card opened before the reader's own press stays stuck for seconds even after it, so that one is thrown away
  // and the press opens a new one. (A finger only counts as a press once it lifts.)
  let ran=false,born=false;const drop=()=>{ctx.onstatechange=null;ctx.close();ctx=null};
- const wake=()=>{const live=navigator.userActivation?.isActive??true;if(ctx&&!ran&&!born&&live)drop();if(!ctx){born=live;const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);ctx.onstatechange=()=>{if(ctx.state==='running')ran=true;tune();sync()}}if(ctx.state!=='running')ctx.resume();tune();return true};
+ const wake=()=>{const live=navigator.userActivation?.isActive??true;if(ctx&&!ran&&!born&&live)drop();if(!ctx){born=live;const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);ctx.onstatechange=()=>{if(ctx.state==='running')ran=true;tune();sync()}}if(ctx.state!=='running')ctx.resume()?.catch(()=>{});tune();return true};
  const buffer=(name,key='',arg)=>buffers[name+key]??=(()=>{const d=ready[name+key]||make[name](RATE,arg),b=ctx.createBuffer(1,d.length,RATE);b.copyToChannel(d,0);delete ready[name+key];return b})();
  // the finger coming down opens the sound card, so the tap that follows is already heard.
  // slept: this very press is what woke the sound, so a press on the loudspeaker must not switch it off again
@@ -141,8 +141,10 @@
   lift(){line?.g.gain.setTargetAtTime(0,ctx.currentTime,.03)},stop(){clearTimeout(rest);if(!line)return;root.chalk.lift();line.src.stop(ctx.currentTime+.3);line=null}};
  const ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="wave" d="M15.300 9a4.500 4.500 0 0 1 0 6M17.900 6.400a8 8 0 0 1 0 11.200"/><path class="mute" d="m16 9.500 5 5m0-5-5 5"/></svg>';
  const sync=()=>{document.querySelectorAll('[data-sound]').forEach(b=>{b.setAttribute('aria-pressed',on);b.classList.toggle('is-playing',!!bed&&on);b.classList.toggle('is-asleep',asleep());const vi=(document.documentElement.lang||'vi')==='vi',loud=on&&!asleep();b.title=vi?(loud?'Tắt nhạc và âm thanh':'Bật nhạc và âm thanh'):(loud?'Turn music and sound off':'Turn music and sound on');b.setAttribute('aria-label',vi?'Nhạc và âm thanh':'Music and sound')});
-  const p=document.querySelector('.lua-nhac');if(p){const [vi,en]=!on?['Đang tắt tiếng, bật lại ở chiếc loa góc bàn','Sound is off, the switch is in the corner']:asleep()?['Nhấn xuống bàn một cái là có tiếng phấn và nhạc','Press the table once to hear the chalk and the music']:['Tắt bật nhạc ở chiếc loa góc bàn','The music switch is in the corner'];p.dataset.vi=vi;p.dataset.en=en;p.textContent=(document.documentElement.lang||'vi')==='vi'?vi:en;p.classList.toggle('is-asleep',asleep())}};
+  const m=document.querySelector('.moi-nghe');if(m){const vi=(document.documentElement.lang||'vi')==='vi',loud=on&&!asleep();m.classList.toggle('is-loud',loud);m.removeAttribute('aria-label');m.lastElementChild.textContent=vi?(loud?'Đang có nhạc, nhấn để tắt':'Bật tiếng để trải nghiệm tốt nhất'):(loud?'Music is on, press to turn it off':'Turn the sound on for the best experience')}};
  root.soundButton=()=>{const b=document.createElement('button');b.type='button';b.className='sound';b.dataset.sound='';b.innerHTML=ICON;return b};root.syncSound=sync;
- document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;if(on&&slept){slept=false;wake();sync()}else root.setSound(!on);if(on)root.playSound('khuy',{note:2})});
- document.querySelector('#lua .lua-table').append(root.soundButton());sync();
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;if(on&&slept){slept=false;wake();sync()}else root.setSound(!on);
+  // whoever asks for sound by hand gets it even with an iPhone's side switch on silent
+  try{navigator.audioSession.type=on?'playback':'auto'}catch{}if(on)root.playSound('khuy',{note:2})});
+ document.querySelector('#lua .lua-table').append(root.soundButton());document.querySelector('.moi-nghe').insertAdjacentHTML('afterbegin',ICON);sync();
 })(typeof window!=='undefined'?window:globalThis);

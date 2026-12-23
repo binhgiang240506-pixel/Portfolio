@@ -371,7 +371,7 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
  .lua{--d:112px}.lua-title{top:57%}.lua-chalk{height:96vh}.lua-roll{width:84vw}.lua-rod{left:-22px;right:-22px}
  .lua-tie b{left:-62px;width:124px}.lua-ruler{left:-34vw;bottom:17vh}.lua-shears{right:-3vw;bottom:5vh;width:150px}.lua-spool{left:12vw;bottom:5vh}
 }
-@media(max-height:640px){.lua-title{top:61%}.lua-name{font-size:clamp(50px,13vh,84px)}.lua-line{margin-bottom:14px}.lua-tie u{width:32px;left:-16px}}
+@media(max-height:640px){.lua-title{top:61%}.lua-name{font-size:clamp(46px,min(13vh,17.5vw),84px)}.lua-line{margin-bottom:14px}.lua-tie u{width:32px;left:-16px}}
 .hero h1 .hero-tagline{margin-top:14px}
 .lua-title .cta{font-size:clamp(15px,1.15vw,20px)}
 .lua-line{text-wrap:balance}
@@ -462,9 +462,9 @@ header,.dialog-top{backdrop-filter:none}header{background:#17100c}
 /* A laptop with a low screen: the copy gets more width and less height, so the button always stays above the names */
 @media(min-width:901px) and (max-height:830px){
  .silk-gallery.is-pinned .silk-scene:not(.silk-overview){grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);padding-top:20px;padding-bottom:96px}
- .is-pinned .scene-copy{max-width:none}.is-pinned .scene-copy h3{font-size:clamp(36px,6.4vh,54px);margin-bottom:12px}
+ .is-pinned .scene-copy{max-width:none}.is-pinned .scene-copy h3{font-size:clamp(38px,min(7.6vh,4vw),68px);margin-bottom:12px}.is-pinned .scene-copy h3.in-script{font-size:clamp(46px,min(9.4vh,4.9vw),86px);line-height:1.2}
  .is-pinned .scene-chapter{margin-bottom:8px}.is-pinned .scene-poem{margin-bottom:12px}
- .is-pinned .scene-intro{font-size:15px;line-height:1.55;margin-bottom:14px}
- .is-pinned .skill-tags{margin-bottom:16px}.is-pinned .skill-tags b{display:none}.is-pinned .skill-tags li{font-size:13px;padding:3px 11px}
+ .is-pinned .scene-intro{font-size:clamp(15px,.95vw,18px);line-height:1.55;margin-bottom:14px}
+ .is-pinned .skill-tags{margin-bottom:16px}.is-pinned .skill-tags b{display:none}.is-pinned .skill-tags li{font-size:clamp(13px,.8vw,15px);padding:3px 11px}
  .is-pinned .hop-skill i+i,.is-pinned .hop-skill i:after{display:none}.is-pinned .hop-label{padding-right:34px}
 }

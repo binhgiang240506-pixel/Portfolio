@@ -83,7 +83,8 @@
 .lua-hint{margin:18px 0 0;font-size:15px;color:#e9dfc8;text-shadow:0 1px 8px #0b1917}@media(max-width:600px){.lua-hint{max-width:180px;margin-inline:auto;text-wrap:balance}}
 .ao-loose{display:inline-flex;align-items:center;gap:16px;min-height:60px;padding:8px 22px 8px 14px;border:1px solid #ffd48f;border-radius:32px;background:#2a1712;color:#fff1d5;font-size:17px;font-weight:700;touch-action:pan-y;box-shadow:0 10px 26px #0008}
 .ao-loose:hover{background:#3a2018}.ao-loose:focus-visible{outline:2px solid #ffe7b8;outline-offset:3px}
-.ao-loose .track{position:relative;flex:0 0 92px;height:40px}
+/* a real width: Safari leaves flex-basis out when it sizes the button to its contents */
+.ao-loose .track{position:relative;flex:none;width:92px;height:40px}
 .ao-loose img{position:absolute;top:0;height:40px;pointer-events:none;-webkit-user-drag:none}
 .ao-loose .loop{right:0;width:46px;object-fit:contain}
 .ao-loose .knot{left:0;width:34px;height:34px;top:3px;transform:translateX(var(--pull,0px));transition:transform .35s var(--ease)}
@@ -121,7 +122,7 @@
 .khuy-hop .khuy-nghia{font-size:18px;line-height:1.5;font-weight:600;color:#ffd48f;margin-bottom:8px}
 .ao-khuy.is-next circle{stroke:#ffd48f;stroke-width:10;stroke-dasharray:none;transform-box:fill-box;transform-origin:center;animation:khuy-cho 1.6s infinite ease-in-out}
 @keyframes khuy-cho{50%{transform:scale(1.45);stroke-opacity:.45}}
-@media(max-width:560px){.khuy-hop{grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:start;margin-inline:-6px;padding:26px 6px;background:#1b2f2bcc}.khuy-hop .ao{width:92px;margin-top:6px}.khuy-hop h3{font-size:32px}.ao-loose{gap:10px;padding-right:16px;font-size:15px;white-space:nowrap}.ao-loose .track{flex-basis:78px}}
+@media(max-width:560px){.khuy-hop{grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:start;margin-inline:-6px;padding:26px 6px;background:#1b2f2bcc}.khuy-hop .ao{width:92px;margin-top:6px}.khuy-hop h3{font-size:32px}.ao-loose{gap:10px;padding-right:16px;font-size:15px;white-space:nowrap}.ao-loose .track{width:78px}}
 @media(max-width:380px){.khuy-hop .khuy-loi>:is(.ao-loose,.cta){margin-left:-60px}}
 
 /* ---- The panel: what every button says, and the card ---- */
@@ -151,13 +152,18 @@
 .silk-stage:not(.is-seen) .hoa-roi :is(i,b){animation-play-state:paused}
 .hoa-mung i{height:100%}@media(prefers-reduced-motion:reduce){.hoa-roi{display:none}.ao-khuy.is-next circle{animation:none}}
 .sound.is-playing .wave{animation:loa-ngan 1.7s ease-in-out infinite}@keyframes loa-ngan{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.sound.is-playing .wave{animation:none}}
-.lua-nhac.lua-nhac{margin-top:4px;opacity:.82}
 #ao-panel h3,.khuy-hop h3{font-family:var(--title);font-weight:400;font-size-adjust:.5;text-wrap:balance}#ao-panel h3{font-size:30px;line-height:1.15}
 .lua-hint{text-wrap:balance}
 .ao-note{text-wrap:balance}
 /* the browser has not let the page sound yet: the loudspeaker says so instead of pretending to play */
 .sound.is-asleep[aria-pressed=true] .wave{display:none}.sound.is-asleep[aria-pressed=true] .mute{display:inline}
 .lua-table .sound.is-asleep{border-color:#ffd48f;animation:loa-moi 2.4s ease-out infinite}@keyframes loa-moi{0%{box-shadow:0 0 0 0 #ffd48f88}70%,100%{box-shadow:0 0 0 16px #ffd48f00}}
-.lua-nhac.is-asleep{color:#ffd48f}@media(prefers-reduced-motion:reduce){.lua-table .sound.is-asleep{animation:none}}
+@media(prefers-reduced-motion:reduce){.lua-table .sound.is-asleep{animation:none}}
 .ao-song{fill:none;stroke:#1a0705;stroke-opacity:.38;stroke-width:5}
 #ao-title,#ao-invite-title{text-wrap:balance}
+/* the invitation to turn the sound on: bright while the page is silent, a quiet line once it plays */
+.moi-nghe{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:calc(100vw - 48px);min-height:48px;margin:18px auto 0;padding:8px 22px 8px 18px;border:1px solid #ffd48f;border-radius:26px;background:#132a29;color:#ffe2b4;font:600 clamp(15px,1.05vw,20px)/1.35 var(--font);text-align:left;text-wrap:balance;cursor:pointer;animation:loa-moi 2.4s ease-out infinite}
+.moi-nghe .ic{flex:none;width:24px;height:24px;fill:none}.moi-nghe:hover{background:#1d3d3b;color:#fff1d5}.moi-nghe:focus-visible{outline:2px solid #ffe7b8;outline-offset:4px}
+.moi-nghe:not(.is-loud) .wave,.moi-nghe.is-loud .mute{display:none}.moi-nghe.is-loud{border-color:#f3e0bc40;color:#e9dfc8;font-weight:500;animation:none}
+@media(prefers-reduced-motion:reduce){.moi-nghe{animation:none}}
+@media(max-width:380px){.moi-nghe{gap:9px;padding:8px 16px 8px 13px}}
