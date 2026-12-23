@@ -368,3 +368,8 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .contact-sign{display:block;width:clamp(150px,14vw,230px);height:auto;margin:0 0 10px -8px}
 .contact-sign.is-hidden{clip-path:inset(0 100% 0 0)}.contact-sign.is-signed{clip-path:inset(0 -2% 0 0);transition:clip-path 1.5s cubic-bezier(.5,.1,.3,1)}
 @media(max-width:680px){.brand-sign{height:42px;margin:0}}
+
+/* ---- What Giang did in the project ---- */
+.case-role{margin:0 0 18px;font-size:15px;line-height:1.6;color:#fff4de}.case-role b{display:block;margin-bottom:2px;color:#f3cf92;font-size:13px}
+.case-actions{display:flex;flex-wrap:wrap;gap:10px}.case-actions .cta{margin:0}
+@media(max-width:680px){nav a{padding:13px 0}nav a:after{bottom:8px}.scroll-cue{font-size:11px}}

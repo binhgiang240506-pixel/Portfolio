@@ -24,16 +24,19 @@ Trang công khai: https://binhgiang240506-pixel.github.io/Portfolio/
 
 Bật một lần ở Settings → Pages → Deploy from a branch → `main` / `(root)`. Sau đó mỗi lần đẩy lên `main`, trang tự cập nhật.
 
+Trước khi đẩy lên, chạy `node phien-ban.mjs` để gắn mã phiên bản cho file CSS và JS. Bỏ bước này thì người xem cũ có thể gặp lỗi vì trình duyệt còn giữ file cũ.
+
 ## Cấu trúc
 
 | File | Vai trò |
 | --- | --- |
-| `index.html` | Khung trang. Chữ song ngữ nằm trong `data-en` / `data-vi` |
-| `data.js` | Nội dung 11 dự án, big idea (`messages`), slide chọn cho phần câu chuyện (`storySlides`), ảnh nơi chốn kèm nguồn (`places`) |
+| `index.html` | Khung trang, mặc định tiếng Việt. Chữ song ngữ nằm trong `data-en` / `data-vi` |
+| `data.js` | Nội dung 11 dự án, big idea (`messages`), slide chọn cho phần câu chuyện (`storySlides`), ảnh nơi chốn kèm nguồn (`places`), phần Giang làm (`roles`) |
 | `app.js` | Dựng danh sách dự án, trang dự án, trình xem slide, đổi ngôn ngữ |
 | `silk-motion.js` | Dải lụa cuộn theo tay người xem. Đi hết một lượt hoặc quay lại "Tất cả dự án" thì phần này thu về một màn hình, lướt tiếp là xuống phần dưới |
 | `lua.js` | Màn mở đầu: trải cuộn lụa trên bàn thợ may |
 | `hop.js` | Hiệu ứng mở hộp trang sức |
+| `phien-ban.mjs` | Gắn mã phiên bản, chống lỗi file cũ |
 | `style.css` | Bố cục gốc |
 | `heritage.css` | Khuy áo, hộp, dải lụa, trang big idea. Nạp sau `style.css` |
 | `assets/decks/<dự án>/` | 265 slide của 11 dự án |
