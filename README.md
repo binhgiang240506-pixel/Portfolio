@@ -36,6 +36,7 @@ Trước khi đẩy lên, chạy `node phien-ban.mjs` để gắn mã phiên b�
 | `silk-motion.js` | Dải lụa cuộn theo tay người xem. Đi hết một lượt hoặc quay lại "Tất cả dự án" thì phần này thu về một màn hình, lướt tiếp là xuống phần dưới |
 | `lua.js` | Màn mở đầu: trải cuộn lụa trên bàn thợ may |
 | `hop.js` | Hiệu ứng mở hộp trang sức |
+| `may-ao.js`, `may-ao.css` | Con trỏ phấn may và kim chỉ, nét phấn trên bàn may, tấm áo người xem tự may (mở hộp thì cài khuy) |
 | `phien-ban.mjs` | Gắn mã phiên bản, chống lỗi file cũ |
 | `style.css` | Bố cục gốc |
 | `heritage.css` | Khuy áo, hộp, dải lụa, trang big idea. Nạp sau `style.css` |
