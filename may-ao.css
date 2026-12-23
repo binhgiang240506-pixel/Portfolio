@@ -81,15 +81,14 @@
 /* ---- Drawing on the table, fastening a button by hand, and the finished áo ---- */
 .lua-table{touch-action:none}
 .lua-hint{margin:18px 0 0;font-size:15px;color:#e9dfc8;text-shadow:0 1px 8px #0b1917}@media(max-width:600px){.lua-hint{max-width:180px;margin-inline:auto;text-wrap:balance}}
-.ao-loose{position:fixed;z-index:20;top:92px;right:max(4.5vw,calc((100vw - 1320px)/2));display:flex;align-items:center;gap:14px;max-width:min(390px,calc(100vw - 28px));min-height:64px;padding:10px 18px 10px 14px;border:1px solid #ffd48f90;border-radius:34px;background:#2a1712;color:#f8ecd6;font-size:15px;line-height:1.4;text-align:left;box-shadow:0 14px 36px #000b;touch-action:pan-y;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
-.ao-loose.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.ao-loose b{color:#ffd48f}.ao-loose:focus-visible{outline:2px solid #ffe7b8;outline-offset:3px}
+.ao-loose{display:inline-flex;align-items:center;gap:16px;min-height:60px;padding:8px 22px 8px 14px;border:1px solid #ffd48f;border-radius:32px;background:#2a1712;color:#fff1d5;font-size:17px;font-weight:700;touch-action:pan-y;box-shadow:0 10px 26px #0008}
+.ao-loose:hover{background:#3a2018}.ao-loose:focus-visible{outline:2px solid #ffe7b8;outline-offset:3px}
 .ao-loose .track{position:relative;flex:0 0 92px;height:40px}
 .ao-loose img{position:absolute;top:0;height:40px;pointer-events:none;-webkit-user-drag:none}
 .ao-loose .loop{right:0;width:46px;object-fit:contain}
 .ao-loose .knot{left:0;width:34px;height:34px;top:3px;transform:translateX(var(--pull,0px));transition:transform .35s var(--ease)}
 .ao-loose:active .knot{transition:none}
-.ao-loose.is-on:not(.is-through) .knot{animation:khuy-goi 2.2s 1s 3 ease-in-out}.ao-loose:active .knot{animation:none!important}
+.ao-loose:not(.is-through) .knot{animation:khuy-goi 2.6s 1s infinite ease-in-out}.ao-loose:active .knot{animation:none!important}
 @keyframes khuy-goi{0%,60%,100%{translate:0 0}25%{translate:13px 0}40%{translate:0 0}50%{translate:6px 0}}
 .ao-loose.is-through .knot{transform:translateX(56px) rotate(90deg)}
 .ao-dock .ao-chip.is-waiting{border-color:#ffd48f;box-shadow:0 0 0 3px #ffd48f66}
@@ -107,10 +106,52 @@
 #ao-panel.is-playing .ao-figure{transform-origin:50% 4%;animation:ao-dua 5.92s ease-in-out infinite}
 @keyframes ao-dua{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 .ao-invite .cta{font-size:15px}
-@media(max-width:1000px){.ao-loose{top:auto;left:14px;right:14px;max-width:none;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateY(12px)}.ao-loose.is-on{transform:none}}
-@media(min-width:561px) and (max-width:1000px){.ao-loose{left:auto;max-width:390px}}
-@media(prefers-reduced-motion:reduce){.ao-loose,.ao-loose .knot{transition:none}.ao-loose .knot,.ao-khuy.is-plucked image,#ao-panel .ao-figure,#ao-panel .ao-figure .ao,#ao-panel .ao-words>*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.ao-loose .knot{transition:none}.ao-loose .knot,.ao-khuy.is-plucked image,#ao-panel .ao-figure,#ao-panel .ao-figure .ao,#ao-panel .ao-words>*{animation:none!important}}
 /* the chosen silk is held up against the pattern before a single button is in */
 .ao-uom{fill:var(--silk);opacity:.42;transition:fill .4s}
 #ao-panel .ao-close{position:absolute;z-index:2;right:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#e6d9c0;font-size:20px}#ao-panel .ao-close:hover{color:#ffd48f}
 #ao-panel .ao-end [data-go]{text-decoration:underline}
+
+/* ---- The button's own place in the project page ---- */
+.khuy-hop:empty{display:none}
+.khuy-hop{--left:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:860px;margin:clamp(36px,6vw,80px) auto;padding:clamp(24px,3.4vw,44px) clamp(20px,4vw,56px);border-block:1px solid #ffd48f59;background:linear-gradient(90deg,transparent,#1b2f2bcc 22%,#1b2f2bcc 78%,transparent)}
+.khuy-hop .ao{width:clamp(96px,15vw,168px)}
+.khuy-hop h3{margin:0 0 6px;font-size:clamp(33px,3.8vw,52px);line-height:1.12;color:#fff1d5}
+.khuy-hop p{margin:0 0 14px;max-width:46ch;font-size:16px;line-height:1.65;color:#f0e2c8;text-wrap:pretty}
+.khuy-hop .khuy-nghia{font-size:18px;line-height:1.5;font-weight:600;color:#ffd48f;margin-bottom:8px}
+.ao-khuy.is-next circle{stroke:#ffd48f;stroke-width:10;stroke-dasharray:none;transform-box:fill-box;transform-origin:center;animation:khuy-cho 1.6s infinite ease-in-out}
+@keyframes khuy-cho{50%{transform:scale(1.45);stroke-opacity:.45}}
+@media(max-width:560px){.khuy-hop{grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:start;margin-inline:-6px;padding:26px 6px;background:#1b2f2bcc}.khuy-hop .ao{width:92px;margin-top:6px}.khuy-hop h3{font-size:32px}.ao-loose{gap:10px;padding-right:16px;font-size:15px;white-space:nowrap}.ao-loose .track{flex-basis:78px}}
+@media(max-width:380px){.khuy-hop .khuy-loi>:is(.ao-loose,.cta){margin-left:-60px}}
+
+/* ---- The panel: what every button says, and the card ---- */
+.ao-list li{display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:0 11px;padding:9px 0}
+.ao-list li>img{grid-row:1/3;align-self:start;margin-top:3px}.ao-list b{grid-column:2}.ao-list li>:is(span,button){grid-column:3;grid-row:1/3;align-self:center;max-width:15ch;text-align:right}
+#ao-panel .ao-list p{grid-column:2;margin:0;font-size:14px;line-height:1.45;color:#dfd3ba}
+#ao-panel h3{margin:18px 0 6px;font-size:27px;color:#fff1d5}
+#ao-panel.is-done{width:min(820px,calc(100vw - 32px))}#ao-panel.is-done:popover-open{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+.thiep{display:block;width:100%;aspect-ratio:4/5;border-radius:3px;background:#f6ead0;box-shadow:0 16px 40px #000a;cursor:pointer;touch-action:manipulation}
+#ao-panel.is-done .ao-figure{position:sticky;top:0}
+.ao-ten{display:block;margin:0 0 4px;font-size:14px;font-weight:600;color:#ffe2b4}.ao-ten span{display:block;margin-bottom:5px}
+.ao-ten input{width:100%;min-height:48px;padding:0 14px;border:1px solid #d7b58a;border-radius:5px;background:#fff6e2;color:#3a1712;font:600 17px/1.2 "Be Vietnam Pro",sans-serif}.ao-ten input:focus-visible{outline:2px solid #ffe7b8;outline-offset:2px}
+#ao-panel .ao-link{min-height:44px;padding:0;border:0;background:none;color:#ffe2b4;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#ao-panel .ao-five{margin:10px 0 0;font-size:14px}
+@media(max-width:700px){#ao-panel.is-done:popover-open{grid-template-columns:1fr}#ao-panel.is-done .ao-figure{position:static;width:min(250px,66%)}#ao-panel.is-done .ao-words{text-align:left}#ao-panel h3{text-align:left}}
+.ao-invite.ao-invite{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px 18px;width:min(344px,calc(100vw - 28px))}@media(max-width:1000px){.ao-invite.ao-invite{width:min(430px,calc(100vw - 28px))}}.ao-invite .ao{width:78px;--left:62%}.ao-invite.ao-invite>div:not(.ao-chon){display:block}.ao-invite .ao-chon{grid-column:1/-1}.ao-invite p{margin:0}@media(max-width:560px){.ao-invite.ao-invite{grid-template-columns:62px minmax(0,1fr);gap:12px 16px;padding:16px 18px}.ao-invite .ao{width:62px}.ao-invite h2{font-size:28px}}
+.ao-invite .ao-khuy:nth-child(-n+2) image{opacity:1;transform:none}.ao-invite .ao-khuy:nth-child(-n+2) circle{opacity:0}
+
+/* ---- Petals: a few over the ribbon, a shower for the finished áo ---- */
+.hoa-roi,.hoa-mung{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hoa-roi{z-index:-1}
+.has-ribbon .hoa-roi{position:sticky;inset:auto;top:0;height:100vh;margin-bottom:-100vh}
+.hoa-roi i,.hoa-mung i{position:absolute;left:var(--x);top:-5%;height:112%;animation:hoa-xuong var(--d) var(--w) linear infinite}
+.hoa-mung{z-index:3}.hoa-mung i{animation-iteration-count:1;animation-fill-mode:both}
+.hoa-roi b,.hoa-mung b{display:block;width:calc(15px*var(--s));height:calc(15px*var(--s));border-radius:6% 82% 34% 82%;background:linear-gradient(135deg,#fff0e4,#f2b2a4 48%,#c4605f);box-shadow:0 5px 7px #0005;rotate:var(--r);animation:hoa-lat calc(var(--d)*.31) var(--w) ease-in-out infinite alternate}
+@keyframes hoa-xuong{from{transform:translateY(0)}to{transform:translateY(100%)}}
+@keyframes hoa-lat{from{transform:translateX(-22px) rotate3d(1,.4,.2,-50deg)}to{transform:translateX(26px) rotate3d(.6,1,.3,75deg)}}
+.silk-stage:not(.is-seen) .hoa-roi :is(i,b){animation-play-state:paused}
+.hoa-mung i{height:100%}@media(prefers-reduced-motion:reduce){.hoa-roi{display:none}.ao-khuy.is-next circle{animation:none}}
+.sound.is-playing .wave{animation:loa-ngan 1.7s ease-in-out infinite}@keyframes loa-ngan{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.sound.is-playing .wave{animation:none}}
+.lua-nhac.lua-nhac{margin-top:4px;opacity:.82}
+#ao-panel h3,.khuy-hop h3{font-family:var(--title);font-weight:400;font-size-adjust:.5;text-wrap:balance}#ao-panel h3{font-size:30px;line-height:1.15}
+.lua-hint{text-wrap:balance}
+.ao-note{text-wrap:balance}

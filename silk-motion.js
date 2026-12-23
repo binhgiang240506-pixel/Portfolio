@@ -70,6 +70,8 @@
  addEventListener('resize',layout,{passive:true});mq.addEventListener?.('change',layout);
  nav.addEventListener('click',e=>{const b=e.target.closest('[data-scene-index]');if(b)jump(Number(b.dataset.sceneIndex))});
  previous.addEventListener('click',()=>jump(selected-1));next.addEventListener('click',()=>jump(selected+1));
- new IntersectionObserver(e=>{visible=e[0].isIntersecting},{threshold:0}).observe(stage);
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting;stage.classList.toggle('is-seen',visible)},{threshold:0}).observe(stage);
+ // a few petals drift over the table; they rest whenever the ribbon is out of sight
+ if(!mq.matches)stage.querySelector('.hoa-roi').innerHTML=Array.from({length:12},(_,i)=>`<i style="--x:${(i*37+9)%100}%;--d:${11+(i*5)%8}s;--w:-${(i*47)%17}s;--s:${(.7+(i*31%7)/10).toFixed(2)};--r:${(i*83)%360}deg"><b></b></i>`).join('');
  window.syncSilkGallery=layout;layout();
 })();

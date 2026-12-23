@@ -406,3 +406,42 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .contact-ways a:hover{text-decoration-color:currentColor}
 /* A short key message has room to speak up */
 .scene-poem.is-short{font-size:clamp(24px,1.95vw,35px)}
+
+/* ---- What each box proves, in one woven label ---- */
+.hop-fact{font-style:normal;font-weight:700;color:#ffc96f}
+.hop-label .hop-fact{text-wrap:balance;margin-top:3px;font-size:14px;line-height:1.35}
+.scene-chapter .hop-fact{display:block;margin-top:5px;font-size:16px;letter-spacing:0;font-family:"Be Vietnam Pro",sans-serif}
+.has-ribbon .hop-label .hop-fact{font-size:14px}
+
+/* ---- Embroidery and tools around the boxes ---- */
+.do-nghe{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.do-nghe img{position:absolute;filter:drop-shadow(0 7px 7px #0009)}
+.do-nghe [class^=theu]{filter:drop-shadow(0 2px 2px #1b0505)}
+@media(min-width:901px){
+ .do-nghe .theu-nhanh{width:clamp(110px,10.500vw,200px);right:-1.200vw;top:37%;rotate:14deg}
+ .do-nghe .theu-buom{width:clamp(54px,5vw,92px);left:.800vw;top:56%;rotate:-24deg}
+ .do-nghe .theu-vang{width:clamp(66px,6.400vw,118px);left:86.500%;top:72%}
+ .do-nghe .theu-hong{width:clamp(60px,5.600vw,104px);left:3.600%;top:69%}
+ .do-nghe .theu-nga{width:clamp(48px,4.600vw,86px);left:92.500%;top:6%}
+ .do-nghe .thuoc{width:23vw;left:9%;top:45.500%;rotate:-2.500deg}
+ .do-nghe .chi{height:clamp(44px,8.200vh,76px);left:44%;top:41.500%;rotate:-9deg}
+ .do-nghe .keo{width:11vw;left:56%;top:40%;rotate:9deg}
+ .do-nghe .dong-xu{width:clamp(28px,2.700vw,46px);left:74.500%;top:43.500%;rotate:18deg}
+}
+@media(max-width:900px){
+ .do-nghe [class^=theu]{display:none}
+ .do-nghe img{translate:0 -50%;opacity:0;scale:.8;transition:opacity .6s,scale .8s var(--ease)}.do-nghe .is-laid{opacity:1;scale:1}
+ .do-nghe .thuoc{width:27vw;rotate:-64deg}.do-nghe .chi{height:62px;rotate:-10deg}.do-nghe .keo{width:29vw;rotate:58deg}.do-nghe .dong-xu{width:44px;rotate:14deg}
+}
+
+/* ---- The tape measure under the opening picture: four facts for a reader in a hurry ---- */
+.so-do{position:relative;padding:0 0 30px;background:#1a100d;color:#fff1d5}
+.so-do:before{content:"";display:block;height:34px;background:repeating-linear-gradient(90deg,#4a2a10 0 1.500px,transparent 1.500px 60px) 0 100%/100% 20px no-repeat,repeating-linear-gradient(90deg,#4a2a10aa 0 1px,transparent 1px 12px) 0 100%/100% 10px no-repeat,linear-gradient(#f3cf83,#d9a548 55%,#b98231);box-shadow:0 6px 12px #0008}
+.so-do h2{font-size:clamp(30px,2.700vw,42px);margin:24px 0 12px;color:#ffe2b4}
+.so-do ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px clamp(20px,3vw,48px)}
+.so-do a{display:block;color:inherit;text-decoration:none}
+.so-do b{display:block;font-size:clamp(19px,1.650vw,25px);line-height:1.25;color:#ffd48f;margin-bottom:4px;text-wrap:balance}
+.so-do span{display:block;font-size:15px;line-height:1.5;color:#eadfca;text-wrap:pretty}
+.so-do a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.so-do a:focus-visible{outline:2px solid #ffe7b8;outline-offset:6px}
+@media(max-width:1000px){.so-do ul{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.so-do ul{grid-template-columns:1fr;gap:14px}.so-do b{font-size:20px}}

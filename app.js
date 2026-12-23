@@ -23,8 +23,6 @@ const caseQuestions={
  nivea:{en:'What happens when a global brand takes its own idea of beauty for everyone’s?',vi:'Mỗi nơi đẹp một cách, sao lại bắt phải giống mình?'},
  cgv:{en:'What really brings Gen Z back to the cinema?',vi:'Phố có bao nhiêu rạp, sao chân cứ quen một lối?'}
 };
-const comfortDrive='https://drive.google.com/file/d/1WatJD0641uy4I_mofpZbV7ATXer5mva0';
-const comfortThumbnailPDF='https://drive.google.com/file/d/1wjpXnaJwSycIRUb7EExJvXcMg4c3SIiS/view';
 const keyMessage=p=>`<p class="hand luc-bat scene-poem${keyMessages[p.id][lang].every(l=>l.length<=32)?" is-short":""}">${keyMessages[p.id][lang].map(l=>`<span>${l}</span>`).join('')}</p>`;
 const poem=(p,cls='')=>`<p class="hand luc-bat ${cls}"><span>${poems[p.id][lang][0]}</span><span>${poems[p.id][lang][1]}</span></p>`;
 const mediaAsset=p=>p.photo?p.photo:p.id==='comfort'?(p.poster||'assets/comfort-thumbnail.webp'):deckSrc(p,p.cover);
@@ -34,11 +32,11 @@ const mediaFor=p=>p.id==='yobae'?'assets/yobae-intro.mp4':'assets/comfort-tvc.mp
 function imageForCase(p){return isVideoCase(p)||p.photo?mediaAsset(p):deckSrc(p,p.feature)}
 function videoLabel(p){return p.id==='yobae'?(lang==='vi'?'Phim mở đầu bài trình bày':'Original presentation intro'):(lang==='vi'?'Phim quảng cáo Hương xưa, tình mãi':'Original TVC')}
 // One tray in the row of jewellery boxes laid along the silk
-const boxCard=(p,attr)=>`<button class="hop-card" ${attr}="${p.id}" style="--accent:${p.tone}" aria-label="${t().view} ${p.name}: ${p[lang].title}"><span class="hop-tray"><img loading="lazy" src="${mediaAsset(p)}" alt="">${isVideoCase(p)?'<span class="hop-play">'+icon.play+'</span>':''}<span class="hop-tua" aria-hidden="true"></span></span><span class="hop-label"><b>${p.name}</b><span>${p[lang].title}</span></span></button>`;
+const boxCard=(p,attr)=>`<button class="hop-card" ${attr}="${p.id}" style="--accent:${p.tone}" aria-label="${t().view} ${p.name}: ${p[lang].title}. ${facts[p.id][lang]}"><span class="hop-tray"><img loading="lazy" src="${mediaAsset(p)}" alt="">${isVideoCase(p)?'<span class="hop-play">'+icon.play+'</span>':''}<span class="hop-tua" aria-hidden="true"></span></span><span class="hop-label"><b>${p.name}</b><span>${p[lang].title}</span><em class="hop-fact">${facts[p.id][lang]}</em></span></button>`;
 const credit=c=>`<a href="${c.url}" target="_blank" rel="noopener">${lang==='vi'?'Ảnh':'Photo'}: ${c.by}</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
 const ribbonBoard=(list,attr)=>`<div class="ribbon-board">${list.map(p=>boxCard(p,attr)).join('')}</div>`;
 function projectScene(p,i){return `<article class="silk-scene" data-scene="${p.id}" style="--accent:${p.tone}">
- <div class="scene-copy"><p class="scene-chapter">${p.name}</p><h3${p.id==='comfort'?' class="in-script"':''}>${p[lang].title}</h3>${keyMessage(p)}<p class="scene-intro">${p[lang].intro}</p><button class="scene-open cta" data-id="${p.id}">${lang==='vi'?'Mở hộp':'Open the box'}</button></div>
+ <div class="scene-copy"><p class="scene-chapter">${p.name}<em class="hop-fact">${facts[p.id][lang]}</em></p><h3${p.id==='comfort'?' class="in-script"':''}>${p[lang].title}</h3>${keyMessage(p)}<p class="scene-intro">${p[lang].intro}</p><button class="scene-open cta" data-id="${p.id}">${lang==='vi'?'Mở hộp':'Open the box'}</button></div>
  <button class="scene-art" data-id="${p.id}" aria-label="${t().view} ${p.name}"><div class="scene-photo"><img loading="lazy" src="${mediaAsset(p)}" alt="${p.name}">${isVideoCase(p)?'<span class="scene-play" aria-hidden="true">'+icon.play+'</span>':''}</div></button>
  </article>`}
 // A phone opens its own mail app; a computer often has none, so there the button writes the letter in Gmail
@@ -47,7 +45,7 @@ function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
  $('#lang').innerHTML=lang==='en'?'EN <span>/</span> VI':'VI <span>/</span> EN';
- $('#projects').innerHTML=`<div class="silk-scene silk-overview" data-scene="all">${ribbonBoard(portfolio,'data-id')}</div>`+portfolio.map(projectScene).join('');
+ $('#projects').innerHTML=`<div class="silk-scene silk-overview" data-scene="all"><div class="do-nghe" aria-hidden="true">${['theu-nhanh.webp','theu-buom.webp','theu-vang.webp','theu-hong.webp','theu-nga.webp','thuoc.svg','chi.svg','keo.svg','dong-xu.svg'].map(f=>`<img class="${f.split('.')[0]}" loading="lazy" src="assets/craft/${f}" alt="">`).join('')}</div>${ribbonBoard(portfolio,'data-id')}</div>`+portfolio.map(projectScene).join('');
  $('#silk-navigation').innerHTML=`<button class="silk-nav-button" data-scene-index="0">${lang==='vi'?'Tất cả':'All'}</button>`+portfolio.map((p,i)=>`<button class="silk-nav-button" data-scene-index="${i+1}">${p.name}</button>`).join('');
  if(active&&caseDialog.open)renderCase(active,false);
  window.syncSilkGallery?.();window.renderAo?.();window.syncSound?.();
@@ -57,7 +55,7 @@ function renderCase(p,reset=true){
  const d=p[lang],x=t();
  $('#case-label').textContent=p.name;$('#previous-project').setAttribute('aria-label',x.prevProject);$('#next-project').setAttribute('aria-label',x.nextProject);
  const video=p.id==='guardian'&&p.video?`<section class="case-video" id="prototype"><div class="video-copy"><h3>${lang==='vi'?'Prototype Guardian, xem chạy thật':'The Guardian prototype, running'}</h3><p>${lang==='vi'?'Lời giải chính của dự án là một trang bán hàng chạy được: trợ lý tư vấn theo loại da, xem hàng còn ở từng chi nhánh, đặt trên mạng rồi đến lấy, nhắc mua lại khi sắp hết. Dữ liệu tồn kho và thanh toán là mô phỏng':'The main solution is a store that runs: advice by skin type, stock in every branch, click and collect, and reminders before a product runs out. Stock and payment data are simulated'}</p><button class="cta" id="play-video">${x.watch}</button> <a class="cta outline" target="_blank" rel="noopener" href="https://github.com/phandat13/guardian-web">${x.code}</a> <a class="cta outline" target="_blank" rel="noopener" href="${p.video.url}">${x.platform}</a></div><div class="video-poster" id="video-poster"><img src="${deckSrc(p,p.video.page)}" alt="${p.name} video source slide" loading="lazy"><button class="play-icon" id="play-poster" aria-label="${x.watch}">${icon.play}</button></div></section>`:'';
- const primary=hasNativeVideo(p)?`<div class="case-primary-media"><video controls playsinline preload="metadata" poster="${mediaAsset(p)}" src="${mediaFor(p)}" aria-label="${videoLabel(p)}"></video><p>${videoLabel(p)}</p></div>`:p.id==='comfort'?`<div class="case-primary-media"><div class="comfort-screen" id="video-poster"><img src="${mediaAsset(p)}" alt="Comfort TVC"><button class="play-icon" id="play-poster" aria-label="${x.watch}">${icon.play}</button></div><div class="media-links"><button class="cta" id="play-video">${lang==='vi'?'Mở phim gốc':'Open original TVC'}</button><a class="cta outline" target="_blank" rel="noopener" href="${comfortDrive}/view">Google Drive</a><a class="cta outline" target="_blank" rel="noopener" href="${p.video.url}">Facebook</a><a href="${comfortThumbnailPDF}" target="_blank" rel="noopener">${lang==='vi'?'Thumbnail gốc (PDF)':'Original thumbnail (PDF)'}</a></div><p class="video-hint">${lang==='vi'?'Bản MOV trên Drive hiện chưa phát được. Có thể thử mở video qua Facebook.':'The original MOV is currently unavailable in the Drive player. Try the Facebook version.'}</p></div>`:places[p.id]?`<figure class="case-primary-media"><img class="case-cover-image" src="${imageForCase(p)}" alt="${p.name}"><figcaption>${lang==='vi'?'Hình minh họa ghép trên ảnh chụp':'Illustration drawn over a photograph'}. ${credit(places[p.id].cover)}</figcaption></figure>`:`<img class="case-cover-image" src="${imageForCase(p)}" alt="${p.name} featured original presentation slide">`;
+ const primary=hasNativeVideo(p)?`<div class="case-primary-media"><video controls playsinline preload="metadata" poster="${mediaAsset(p)}" src="${mediaFor(p)}" aria-label="${videoLabel(p)}"></video><p>${videoLabel(p)}</p></div>`:places[p.id]?`<figure class="case-primary-media"><img class="case-cover-image" src="${imageForCase(p)}" alt="${p.name}"><figcaption>${lang==='vi'?'Hình minh họa ghép trên ảnh chụp':'Illustration drawn over a photograph'}. ${credit(places[p.id].cover)}</figcaption></figure>`:`<img class="case-cover-image" src="${imageForCase(p)}" alt="${p.name} featured original presentation slide">`;
  const narrative=[[lang==='vi'?'Tìm hiểu':'Discover',d.research],[lang==='vi'?'Định hướng':'Shape the idea',d.idea],[lang==='vi'?'Thành hình':'Bring it to life',d.output]];
  const related=portfolio.filter(q=>q.id!==p.id),msg=messages[p.id],said=msg?.[lang],shown=storySlides[p.id];
  const message=said?`<section class="case-message${msg.face==='script'?' in-script':''}" aria-label="Big idea, key message"><h3>${said.line}</h3><div class="case-message-parts">${said.parts.map(m=>`<p><b>${m[0]}</b>${m[1]}</p>`).join('')}</div></section>`:'';
@@ -67,6 +65,7 @@ function renderCase(p,reset=true){
  <div class="case-content">
  ${video}
  <section class="case-summary story-summary"><div class="story-question"><p class="kicker">${x.problem}</p><h3>${caseQuestions[p.id][lang]}</h3><p>${d.problem}</p>${poem(p)}</div><div class="story-thread">${narrative.map((entry,i)=>`<article class="story-stage"><div class="story-stage-text"><div class="story-knot" aria-hidden="true"></div><h4>${entry[0]}</h4>${i===1&&said?`<p class="stage-message${msg.face==='script'?' in-script':''}">${said.line}</p>`:''}<p>${entry[1]}</p></div><button class="story-art" data-slide-target="${shown[i]}" aria-label="${x.show} ${shown[i]}"><img loading="lazy" src="${deckSrc(p,shown[i])}" alt="${p.name} ${x.slide} ${shown[i]}"></button></article>`).join('')}</div></section>
+ <section id="khuy-hop" class="khuy-hop" aria-live="polite"></section>
  ${places[p.id]?`<section class="case-places"><h3>${places[p.id][lang].title}</h3><div class="places-grid">${places[p.id].photos.map(f=>`<figure><img loading="lazy" src="${f.src}" alt="${f[lang]}"><figcaption>${f[lang]}<small>${credit(f)}</small></figcaption></figure>`).join('')}</div></section>`:''}
   <section class="selected-output"><h3>${x.selected}</h3><div class="selected-grid">${p.highlight.map(n=>`<button class="output-item" data-slide-target="${n}" aria-label="${x.show} ${n}"><img loading="lazy" src="${deckSrc(p,n)}" alt="${p.name} ${x.slide} ${n}"></button>`).join('')}</div></section>
  <section id="deck" class="deck"><div class="deck-header"><div><h3>${x.deck}</h3><p>${x.deckDesc}</p></div><button class="cta outline" id="expand">${x.expand}</button></div>
@@ -90,8 +89,8 @@ function renderCase(p,reset=true){
 function showVideo(p){
  if(!p.video)return;
  const frame=document.createElement('iframe');frame.title=p.name+' video';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.loading='lazy';
- if(p.id==='comfort'){frame.src=comfortDrive+'/preview'}else if(p.video.embed){frame.src=p.video.embed}else return;
- $('#video-poster').replaceChildren(frame);
+ if(!p.video.embed)return;frame.src=p.video.embed;
+ $('#video-poster').replaceChildren(frame);window.restMusic?.('film',true);
 }
 function setSlide(i,scroll=true){
  if(!active)return;
@@ -110,6 +109,7 @@ function setZoom(){const img=$('#zoom-img');img.src=deckSrc(active,slideIndex);i
 function openCase(id,button,update=true,boxed=false){let p=portfolio.find(x=>x.id===id);if(!p)return;if(button)opener=button;active=p;renderCase(p);$('#case-body').classList.remove('case-unfold');void $('#case-body').offsetWidth;if(!boxed)$('#case-body').classList.add('case-unfold');caseDialog.setAttribute('aria-labelledby','case-title');if(!caseDialog.open)caseDialog.showModal();caseDialog.scrollTop=0;document.body.style.overflow='hidden';if(update)history.replaceState(null,'','#project-'+id);window.sewButton?.(id,boxed);if(boxed)window.openHop?.({cover:mediaAsset(p),target:()=>$('#case-body .case-cover-image, #case-body .case-primary-media video')})}
 function navigateProject(n){if(!active)return;const idx=portfolio.findIndex(p=>p.id===active.id);openCase(portfolio[(idx+n+portfolio.length)%portfolio.length].id,null)}
 for(const el of [$('#projects'),$('#ngu-khuy')])el.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openCase(b.dataset.id,b,true,true)});
+document.querySelectorAll('[data-hop]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCase(a.dataset.hop,null,true,true)}));
 $('#lang').onclick=()=>{lang=lang==='en'?'vi':'en';localStorage.setItem('portfolio-lang',lang);render()};
 let toAll=false;$('#close').onclick=()=>{toAll=true;caseDialog.close()};$('#previous-project').onclick=()=>navigateProject(-1);$('#next-project').onclick=()=>navigateProject(1);
 caseDialog.addEventListener('close',()=>{const id=active?.id,story=!toAll&&opener?.closest('#ngu-khuy');toAll=false;active=null;$('#case-body').replaceChildren();document.body.style.overflow='';if(location.hash.startsWith('#project-'))history.replaceState(null,'',location.pathname+location.search);if(story)opener.focus({preventScroll:true});else{window.showAllProjects?.();$(`#projects .silk-overview [data-id="${id}"]`)?.focus({preventScroll:true})}opener=null;window.showSewn?.()});

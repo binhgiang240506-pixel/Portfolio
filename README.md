@@ -36,8 +36,9 @@ Trước khi đẩy lên, chạy `node phien-ban.mjs` để gắn mã phiên b�
 | `silk-motion.js` | Dải lụa cuộn theo tay người xem. Đi hết một lượt hoặc quay lại "Tất cả dự án" thì phần này thu về một màn hình, lướt tiếp là xuống phần dưới |
 | `lua.js` | Màn mở đầu: trải cuộn lụa trên bàn thợ may |
 | `hop.js` | Hiệu ứng mở hộp trang sức |
-| `am-thanh.js` | Tiếng phấn, trải lụa, mở hộp, cài khuy và khúc nhạc lúc áo thành. Trình duyệt tự tạo ra, không dùng file nhạc nào |
-| `may-ao.js`, `may-ao.css` | Con trỏ phấn may và kim chỉ, vẽ phấn lên bàn may, chọn màu lụa, tự tay cài khuy, lời cảm ơn khi đủ năm khuy |
+| `am-thanh.js` | Nhạc nền chạy từ lúc trải lụa, tiếng phấn, trải lụa, mở hộp, cài khuy và khúc nhạc lúc áo thành. Trình duyệt tự tạo ra, không dùng file nhạc nào |
+| `may-ao.js`, `may-ao.css` | Con trỏ phấn may và kim chỉ, vẽ phấn lên bàn may, chọn màu lụa, cài khuy trong từng dự án, năm điều tổng kết khi áo thành |
+| `thiep.js` | Vẽ tấm thiệp cảm ơn có tên người xem. Tên chỉ nằm trên máy họ, không gửi đi đâu |
 | `dai-lua.js` | Dải lụa liền mạch qua các hộp trên điện thoại, cuộn tới đâu lụa trải tới đó |
 | `phien-ban.mjs` | Gắn mã phiên bản, chống lỗi file cũ |
 | `style.css` | Bố cục gốc |

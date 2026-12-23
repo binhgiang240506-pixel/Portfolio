@@ -74,7 +74,23 @@ const kinds={cpro:'abroad',puppet:'course',guardian:'course',morning:'course',co
 const roles={
  comfort:{en:'Led the creative work: turned consumer research into the storyboard and directed the film',vi:'Phụ trách sáng tạo: từ nghiên cứu người mua dựng bản vẽ phân cảnh, rồi chỉ đạo làm phim'},
  cpro:{en:'Built the engagement framework, researched and screened companies on ESG, designed the collaboration formats',vi:'Lập khung kết nối, nghiên cứu và sàng lọc doanh nghiệp theo tiêu chí bền vững, thiết kế cách hợp tác'},
+ nivea:{en:'Individual work: the analysis, the framework and the proposal are my own',vi:'Bài làm cá nhân: tự phân tích, dựng khung lý thuyết và viết đề xuất'},
  loreal:{en:'Co-created the cap concept, surveyed 100 people and shaped the circular business model',vi:'Cùng lên ý tưởng nắp hương, khảo sát 100 người và dựng mô hình kinh doanh tuần hoàn'}
+};
+
+// One plain fact on every box, for a reader with a minute to spare: what was done, how much, for whom
+const facts={
+ comfort:{en:'45K views on Facebook',vi:'45 nghìn lượt xem'},
+ cpro:{en:'5 partner companies found',vi:'Chọn ra 5 doanh nghiệp'},
+ guardian:{en:'A store that really runs',vi:'Có trang chạy thật'},
+ puppet:{en:'3 shows, a 2028 IMC plan',vi:'3 chương trình diễn mới'},
+ loreal:{en:'100 people surveyed',vi:'Khảo sát 100 người'},
+ omo:{en:'Bản Lĩnh Marketer entry',vi:'Dự thi Bản Lĩnh Marketer'},
+ yobae:{en:'Channel and comment analysis',vi:'Đọc số liệu và lời bình'},
+ cgv:{en:'Survey, focus group, SPSS',vi:'Khảo sát, chạy SPSS'},
+ nivea:{en:'Individual work',vi:'Bài làm cá nhân'},
+ morning:{en:'A 5 billion VND plan',vi:'Kế hoạch 5 tỷ đồng'},
+ hotel:{en:'Two packages, fully priced',vi:'Gói tiệc hai bậc giá'}
 };
 
 // Photographs of the place itself, for projects whose slides are mostly text. Every picture carries its author and licence.
