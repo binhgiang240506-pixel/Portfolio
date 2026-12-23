@@ -18,9 +18,10 @@
   const body=new Path2D(shape.body),collar=new Path2D(shape.collar);x.save();x.translate(AO.x,AO.y-40);x.scale(.74,.86);
   x.save();x.shadowColor='#5a2a1059';x.shadowBlur=34;x.shadowOffsetY=20;x.fillStyle=silk;x.fill(body);x.restore();
   const g=x.createLinearGradient(-390,0,390,0);[[0,.72],[.28,1.12],[.42,.86],[.52,1.2],[.68,.88],[1,.7]].forEach(([p,k])=>g.addColorStop(p,shade(silk,k)));x.fillStyle=g;x.fill(body);
-  x.save();x.clip(body);x.lineCap='round';for(const [x0,x1,c,w] of [[-60,-120,'#fff',30],[14,-6,'#000',26],[60,96,'#fff',34],[-104,-170,'#000',22],[104,160,'#000',22]]){x.strokeStyle=c;x.globalAlpha=c==='#fff'?.13:.15;x.lineWidth=w;x.filter='blur(9px)';x.beginPath();x.moveTo(x0,520);x.quadraticCurveTo(x0+(x1-x0)*.3,760,x1,1040);x.stroke()}x.filter='none';x.globalAlpha=1;x.restore();
+  x.save();x.clip(body);x.lineCap='round';for(const [x0,x1,c,w] of [[-60,-120,'#fff',30],[22,30,'#000',22],[60,96,'#fff',34],[-104,-170,'#000',22],[104,160,'#000',22]]){x.strokeStyle=c;x.globalAlpha=c==='#fff'?.13:.15;x.lineWidth=w;x.filter='blur(9px)';x.beginPath();x.moveTo(x0,520);x.quadraticCurveTo(x0+(x1-x0)*.3,760,x1,1040);x.stroke()}x.filter='none';x.globalAlpha=1;x.restore();
   x.fillStyle=shade(silk,.82);x.fill(collar);x.strokeStyle='#e9c47c';x.lineWidth=5;x.lineJoin='round';x.stroke(body);x.stroke(collar);
-  x.beginPath();x.moveTo(0,103);x.bezierCurveTo(-4,160,-70,208,-122,272);x.stroke();
+  x.beginPath();x.moveTo(0,103);x.bezierCurveTo(-4,165,-72,216,-128,286);x.stroke();
+  x.save();x.strokeStyle=shade(silk,.55);x.lineWidth=4;x.beginPath();x.moveTo(0,112);x.lineTo(0,1018);x.stroke();x.restore();
   shape.spots.forEach(([a,b],i)=>{const k=i%2?jade:red;if(!k)return;x.strokeStyle='#e9c47c';x.lineWidth=7;x.beginPath();x.moveTo(a-34,b+5);x.lineTo(a+34,b-5);x.stroke();x.drawImage(k,a-27,b-24,54,47)});x.restore();
   if(spray){x.save();x.translate(968,650);x.rotate(.16);x.drawImage(spray,-170,-300,330,546);x.restore()}
   if(butterfly){x.save();x.translate(640,190);x.rotate(-.35);x.drawImage(butterfly,-62,-56,124,111);x.restore()}

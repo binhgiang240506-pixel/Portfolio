@@ -1,4 +1,4 @@
-/* Opening: a tailor's table. Every áo dài begins as a length of silk, so the reader unrolls one
+/* Opening: a tailor's table. Every áo ngũ thân begins as a length of silk, so the reader unrolls one
    and the page appears on it. Press the button, or pull the roll down by hand. */
 (()=>{
  const lua=document.querySelector('#lua'),q=s=>lua.querySelector(s),open=q('#lua-open'),table=q('.lua-table'),sheet=q('.lua-sheet'),roll=q('.lua-roll'),body=q('.lua-silk'),tie=q('.lua-tie');

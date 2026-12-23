@@ -4,9 +4,9 @@ Portfolio song ngữ (Việt / Anh) của Nguyễn Thị Bình Giang. Trang tĩn
 
 ## Ý tưởng: Thân áo thứ năm
 
-Sông sâu còn có kẻ dò, nào ai lấy thước mà đo lòng người. Áo dài xưa có năm thân, thân thứ năm may khuất bên trong là chính người mặc áo. Lòng người cũng có một phần khuất như vậy, và nghề Marketing bắt đầu từ việc lắng nghe phần ấy. Năm chiếc khuy (Nhân, Nghĩa, Lễ, Trí, Tín) giữ mười một dự án, và mỗi dự án nằm trong một chiếc hộp trang sức xưa.
+Sông sâu còn có kẻ dò, nào ai lấy thước mà đo lòng người. Áo ngũ thân có năm thân, thân thứ năm may khuất bên trong là chính người mặc áo. Lòng người cũng có một phần khuất như vậy, và nghề Marketing bắt đầu từ việc lắng nghe phần ấy. Năm chiếc khuy (Nhân, Nghĩa, Lễ, Trí, Tín) giữ mười một dự án, và mỗi dự án nằm trong một chiếc hộp trang sức xưa.
 
-Vào trang là đứng trước bàn thợ may: áo dài nào cũng bắt đầu từ một tấm lụa. Bấm "Trải lụa" hoặc kéo cuộn lụa xuống, trang hiện ra trên mặt lụa. Lụa chỉ trải khi người xem bấm hoặc kéo.
+Vào trang là đứng trước bàn thợ may: áo ngũ thân nào cũng bắt đầu từ một tấm lụa. Bấm "Trải lụa" hoặc kéo cuộn lụa xuống, trang hiện ra trên mặt lụa. Lụa chỉ trải khi người xem bấm hoặc kéo.
 
 Lời văn tiếng Việt dùng một giọng mộc mạc, dựa trên ca dao tục ngữ, tránh chen tiếng Anh ngoài tên riêng. Các câu chữ vàng là thơ lục bát (`poems` trong `data.js`).
 

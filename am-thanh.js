@@ -101,10 +101,17 @@
 
  const KEY='am-thanh',ready={},buffers={};let ctx,out,on=true;try{on=localStorage.getItem(KEY)!=='tat'}catch{}
  try{const w=new Worker(document.currentScript.src);w.onmessage=e=>{ready[e.data[0]]=e.data[1]};w.onerror=e=>e.preventDefault()}catch{}
- const wake=()=>{if(!ctx){const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume();tune();return true};
+ // A sound card opened before the reader's own press stays stuck for seconds even after it, so that one is thrown away
+ // and the press opens a new one. (A finger only counts as a press once it lifts.)
+ let ran=false,born=false;const drop=()=>{ctx.onstatechange=null;ctx.close();ctx=null};
+ const wake=()=>{const live=navigator.userActivation?.isActive??true;if(ctx&&!ran&&!born&&live)drop();if(!ctx){born=live;const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);ctx.onstatechange=()=>{if(ctx.state==='running')ran=true;tune();sync()}}if(ctx.state!=='running')ctx.resume();tune();return true};
  const buffer=(name,key='',arg)=>buffers[name+key]??=(()=>{const d=ready[name+key]||make[name](RATE,arg),b=ctx.createBuffer(1,d.length,RATE);b.copyToChannel(d,0);delete ready[name+key];return b})();
- // the finger coming down opens the sound card, so the tap that follows is already heard
- for(const type of ['pointerdown','touchend','keydown'])addEventListener(type,()=>{if(on)wake()},{capture:true,passive:true});
+ // the finger coming down opens the sound card, so the tap that follows is already heard.
+ // slept: this very press is what woke the sound, so a press on the loudspeaker must not switch it off again
+ let slept=false;const asleep=()=>on&&!ran;
+ for(const type of ['pointerdown','touchend','keydown'])addEventListener(type,()=>{if(type!=='touchend')slept=on&&ctx?.state!=='running';if(on)wake()},{capture:true,passive:true});
+ // a browser that already trusts this page lets it sound before any press; the others wait, and the page says so
+ addEventListener('load',()=>{if(on&&navigator.userActivation&&!ctx){wake();setTimeout(()=>{if(ctx&&!ran&&!born)drop();sync()},1200)}sync()});
  document.addEventListener('visibilitychange',()=>{if(ctx&&document.hidden)ctx.suspend();else if(ctx&&on)ctx.resume()});
  // returns a function that fades the sound out, for a reader who skips the animation
  root.playSound=(name,{note=0,all,from=0,ended}={})=>{if(!on||!wake())return()=>{};
@@ -113,26 +120,29 @@
   return(fade=.045)=>{g.gain.setTargetAtTime(0,ctx.currentTime,fade);src.stop(ctx.currentTime+fade*7)}};
  root.soundReady=()=>on&&ctx?.state==='running';
  root.soundOn=()=>on;
- root.setSound=yes=>{if(on===yes)return;on=yes;try{localStorage.setItem(KEY,on?'bat':'tat')}catch{}if(on)wake();else{root.chalk.stop();ctx?.suspend()}sync()};
+ // switched off, the card keeps running silently for a moment, so that switching it on again is instant
+ let nap=0;const level=v=>{if(ctx)out.gain.setTargetAtTime(v,ctx.currentTime,.03)};
+ root.setSound=yes=>{if(on===yes)return;on=yes;try{localStorage.setItem(KEY,on?'bat':'tat')}catch{}clearTimeout(nap);if(on){wake();level(.55)}else{root.chalk.stop();level(0);nap=setTimeout(()=>{if(!on)ctx?.suspend()},15000)}sync()};
  // Background music: it comes in softly with the first touch (no browser allows it sooner), loops, and steps aside
  // while a film plays or while the finished áo has its own piece. Each reason to be quiet is kept by name.
  const LEVEL=.27,LOOP=80.64,hushed=new Set();let bed=null,tape=null,asked=false;
  // fetched and decoded while the opening is still on the table; the file carries half a second extra at both ends, so the loop has no seam
  const fetchTape=()=>{if(asked||!on)return;asked=true;const O=root.OfflineAudioContext||root.webkitOfflineAudioContext;fetch('assets/nhac-nen.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>new O(1,1,RATE).decodeAudioData(b,ok,no))).then(b=>{tape=b;tune()}).catch(()=>{asked=false})};
  if(document.readyState==='complete')fetchTape();else addEventListener('load',fetchTape);
- function tune(){if(!on||!ctx||bed||hushed.size)return;if(!tape){fetchTape();return}const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=tape;src.loop=true;src.loopStart=.25;src.loopEnd=.25+LOOP;g.gain.value=0;src.connect(g).connect(out);src.start(0,.55+(tune.at||0));g.gain.setTargetAtTime(LEVEL,ctx.currentTime+.1,1.1);bed={src,g,t:ctx.currentTime-(tune.at||0)};sync()}
+ function tune(){if(!on||ctx?.state!=='running'||bed||hushed.size)return;if(!tape){fetchTape();return}const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=tape;src.loop=true;src.loopStart=.25;src.loopEnd=.25+LOOP;g.gain.value=0;src.connect(g).connect(out);src.start(0,.55+(tune.at||0));g.gain.setTargetAtTime(LEVEL,ctx.currentTime+.1,1.1);bed={src,g,t:ctx.currentTime-(tune.at||0)};sync()}
  root.restMusic=(why,yes)=>{if(yes)hushed.add(why);else hushed.delete(why);if(!yes){tune();return}if(!bed)return;const {src,g,t}=bed;tune.at=(ctx.currentTime-t)%LOOP;g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,.22);src.stop(ctx.currentTime+1.6);bed=null;sync()};
  for(const [type,yes] of [['play',true],['pause',false],['ended',false]])document.addEventListener(type,e=>{if(e.target.tagName==='VIDEO'&&!e.target.muted)root.restMusic('film',yes)},true);
  root.musicOn=()=>!!bed;
  // The chalk sounds only while it moves, louder and brighter the faster it goes. Browsers stay silent until the first press.
  let line=null,rest=0;
- root.chalk={press(){if(ctx?.state==='running')root.playSound('cham')},move(speed){if(!on||ctx?.state!=='running')return;
+ root.chalk={press(){root.playSound('cham')},move(speed){if(!on||ctx?.state!=='running')return;
    if(!line){const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer('phan');src.loop=true;g.gain.value=0;src.connect(g).connect(out);src.start();line={src,g}}
    const k=Math.min(1,speed/1.6),t=ctx.currentTime;line.g.gain.setTargetAtTime(.16+.62*k,t,.018);line.src.playbackRate.setTargetAtTime(.86+.34*k,t,.03);clearTimeout(rest);rest=setTimeout(root.chalk.lift,70)},
   lift(){line?.g.gain.setTargetAtTime(0,ctx.currentTime,.03)},stop(){clearTimeout(rest);if(!line)return;root.chalk.lift();line.src.stop(ctx.currentTime+.3);line=null}};
  const ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="wave" d="M15.300 9a4.500 4.500 0 0 1 0 6M17.900 6.400a8 8 0 0 1 0 11.200"/><path class="mute" d="m16 9.500 5 5m0-5-5 5"/></svg>';
- const sync=()=>document.querySelectorAll('[data-sound]').forEach(b=>{b.setAttribute('aria-pressed',on);b.classList.toggle('is-playing',!!bed&&on);const vi=(document.documentElement.lang||'vi')==='vi';b.title=vi?(on?'Tắt nhạc và âm thanh':'Bật nhạc và âm thanh'):(on?'Turn music and sound off':'Turn music and sound on');b.setAttribute('aria-label',vi?'Nhạc và âm thanh':'Music and sound')});
+ const sync=()=>{document.querySelectorAll('[data-sound]').forEach(b=>{b.setAttribute('aria-pressed',on);b.classList.toggle('is-playing',!!bed&&on);b.classList.toggle('is-asleep',asleep());const vi=(document.documentElement.lang||'vi')==='vi',loud=on&&!asleep();b.title=vi?(loud?'Tắt nhạc và âm thanh':'Bật nhạc và âm thanh'):(loud?'Turn music and sound off':'Turn music and sound on');b.setAttribute('aria-label',vi?'Nhạc và âm thanh':'Music and sound')});
+  const p=document.querySelector('.lua-nhac');if(p){const [vi,en]=!on?['Đang tắt tiếng, bật lại ở chiếc loa góc bàn','Sound is off, the switch is in the corner']:asleep()?['Nhấn xuống bàn một cái là có tiếng phấn và nhạc','Press the table once to hear the chalk and the music']:['Tắt bật nhạc ở chiếc loa góc bàn','The music switch is in the corner'];p.dataset.vi=vi;p.dataset.en=en;p.textContent=(document.documentElement.lang||'vi')==='vi'?vi:en;p.classList.toggle('is-asleep',asleep())}};
  root.soundButton=()=>{const b=document.createElement('button');b.type='button';b.className='sound';b.dataset.sound='';b.innerHTML=ICON;return b};root.syncSound=sync;
- document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;root.setSound(!on);if(on)root.playSound('khuy',{note:2})});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;if(on&&slept){slept=false;wake();sync()}else root.setSound(!on);if(on)root.playSound('khuy',{note:2})});
  document.querySelector('#lua .lua-table').append(root.soundButton());sync();
 })(typeof window!=='undefined'?window:globalThis);

@@ -155,3 +155,9 @@
 #ao-panel h3,.khuy-hop h3{font-family:var(--title);font-weight:400;font-size-adjust:.5;text-wrap:balance}#ao-panel h3{font-size:30px;line-height:1.15}
 .lua-hint{text-wrap:balance}
 .ao-note{text-wrap:balance}
+/* the browser has not let the page sound yet: the loudspeaker says so instead of pretending to play */
+.sound.is-asleep[aria-pressed=true] .wave{display:none}.sound.is-asleep[aria-pressed=true] .mute{display:inline}
+.lua-table .sound.is-asleep{border-color:#ffd48f;animation:loa-moi 2.4s ease-out infinite}@keyframes loa-moi{0%{box-shadow:0 0 0 0 #ffd48f88}70%,100%{box-shadow:0 0 0 16px #ffd48f00}}
+.lua-nhac.is-asleep{color:#ffd48f}@media(prefers-reduced-motion:reduce){.lua-table .sound.is-asleep{animation:none}}
+.ao-song{fill:none;stroke:#1a0705;stroke-opacity:.38;stroke-width:5}
+#ao-title,#ao-invite-title{text-wrap:balance}

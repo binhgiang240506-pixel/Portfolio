@@ -11,10 +11,11 @@
  const groups=[...document.querySelectorAll('#ngu-khuy li')].map(li=>({li,name:li.querySelector('h3'),ids:[...li.querySelectorAll('[data-id]')].map(b=>b.dataset.id)}));
  // loose: found in a box that has just been opened, not yet slipped through its loop
  let loose=[];const fastened=g=>!loose.includes(g)&&g.ids.some(id=>state.opened.includes(id)),count=()=>groups.filter(fastened).length;
- const spots=[[0,92],[-43,185],[-118,277],[-91,414],[-124,540]];
- const body='M-46 88L-92 112C-190 190-290 320-392 452L-344 494C-262 408-188 330-122 272C-120 330-100 372-88 418C-98 470-120 505-126 548C-146 700-168 850-196 1010Q0 1036 196 1010C168 850 146 700 126 548C120 505 98 470 88 418C100 372 120 330 122 272C188 330 262 408 344 494L392 452C290 320 190 190 92 112L46 88C20 108-20 108-46 88Z';
+ // the cut of an áo ngũ thân: no waist, opening like a bell to the hem, two front panels joined by a seam
+ const spots=[[0,92],[-45,188],[-122,284],[-130,414],[-140,540]];
+ const body='M-46 88L-92 112C-190 190-290 320-392 452L-344 494C-262 408-192 338-128 286C-132 340-132 390-136 440C-146 600-186 830-222 1000Q0 1040 222 1000C186 830 146 600 136 440C132 390 132 340 128 286C192 338 262 408 344 494L392 452C290 320 190 190 92 112L46 88C20 108-20 108-46 88Z';
  const collar='M-40 62C-34 22 34 22 40 62L46 88C20 108-20 108-46 88Z';
- const drawAo=big=>`<svg class="ao" viewBox="-410 20 820 1020" aria-hidden="true">${big?`<g class="ao-uom"><path d="${body}"/><path d="${collar}"/></g>`:''}<g class="ao-silk"><path d="${body}"/><path d="${collar}"/>${big?'<path class="ao-fold" d="M-60 560C-76 700-88 860-96 1016M10 540C8 700 4 860 0 1022M74 560C88 700 100 860 108 1014M-250 330C-226 306-196 280-166 244M250 330C226 306 196 280 166 244"/>':''}</g><g class="ao-chalk"><path d="${body}"/><path d="${collar}"/><path d="M0 103C-4 160-70 208-122 272"/></g>${big?spots.map(([x,y],i)=>`<g class="ao-khuy" data-khuy="${i}"><circle cx="${x}" cy="${y}" r="21"/><image href="assets/craft/khuy-${i%2?'ngoc':'do'}.svg" x="${x-28}" y="${y-28}" width="56" height="56"/></g>`).join(''):''}</svg>`;
+ const drawAo=big=>`<svg class="ao" viewBox="-410 20 820 1020" aria-hidden="true">${big?`<g class="ao-uom"><path d="${body}"/><path d="${collar}"/></g>`:''}<g class="ao-silk"><path d="${body}"/><path d="${collar}"/>${big?'<path class="ao-fold" d="M-70 520C-86 680-100 850-116 1012M76 520C90 680 106 850 122 1010M-250 330C-226 306-196 280-166 244M250 330C226 306 196 280 166 244"/><path class="ao-song" d="M0 112V1018"/>':''}</g><g class="ao-chalk"><path d="${body}"/><path d="${collar}"/><path d="M0 103C-4 165-72 216-128 286"/></g>${big?spots.map(([x,y],i)=>`<g class="ao-khuy" data-khuy="${i}"><circle cx="${x}" cy="${y}" r="21"/><image href="assets/craft/khuy-${i%2?'ngoc':'do'}.svg" x="${x-28}" y="${y-28}" width="56" height="56"/></g>`).join(''):''}</svg>`;
 
  const chip=document.createElement('button');chip.className='ao-chip';chip.type='button';chip.setAttribute('popovertarget','ao-panel');chip.innerHTML=drawAo(false)+'<em></em><span></span>';
  const dock=document.createElement('div');dock.className='ao-dock';if(window.soundButton)dock.append(soundButton());dock.append(chip);
@@ -51,13 +52,13 @@
    <ul class="ao-list">${groups.map((g,i)=>{const id=g.ids.find(id=>state.opened.includes(id));return `<li class="is-on"><img src="assets/craft/khuy-${i%2?'ngoc':'do'}.svg" alt=""><b>${g.name.dataset[lang]}</b><p>${why(g,id)}</p>${btn(`data-open="${id}"`,named(id))}</li>`}).join('')}</ul>
    ${silkRow}<div class="ao-end">${again}</div></div>`
   :`${close}<div class="ao-figure">${drawAo(true)}</div><div class="ao-words">
-   <h2 id="ao-title">${say('Cùng may một tấm áo','Sew an áo with me')}</h2>
-   <p>${n?say(`Áo đã có ${n} khuy, còn ${5-n} khuy nữa là thành. Khi ấy bạn có một tấm thiệp viết tên mình đem về.`,`${n} of 5 buttons are in. When the áo is done, you get a card with your name on it.`):say('Áo ngũ thân cài năm khuy, mỗi khuy là một điều tôi giữ khi làm nghề. Xem một dự án là có một khuy. Đủ năm khuy, áo thành và bạn có một tấm thiệp viết tên mình đem về.','An áo ngũ thân closes with five buttons, each for something I hold to in my work. One project gives one button. With all five the áo is done, and you get a card with your name on it.')}</p>
+   <h2 id="ao-title">${say('Cùng may áo ngũ thân','Sew an áo ngũ thân with me')}</h2>
+   <p>${n?say(`Áo đã có ${n} khuy, còn ${5-n} khuy nữa là thành. Khi ấy bạn có một tấm thiệp viết tên mình đem về.`,`${n} of 5 buttons are in. When the áo is done, you get a card with your name on it.`):say('Áo cài năm khuy, mỗi khuy là một điều tôi giữ khi làm nghề. Xem một dự án là có một khuy. Đủ năm khuy, áo thành và bạn có một tấm thiệp viết tên mình đem về.','It closes with five buttons, each for something I hold to in my work. One project gives one button. With all five the áo is done, and you get a card with your name on it.')}</p>
    ${n?'':silkRow}
    <ul class="ao-list">${groups.map((g,i)=>{const on=fastened(g),id=on?g.ids.find(id=>state.opened.includes(id)):g.ids.find(id=>!state.opened.includes(id))||g.ids[0];return `<li class="${on?'is-on':''}"><img src="assets/craft/khuy-${i%2?'ngoc':'do'}.svg" alt=""><b>${g.name.dataset[lang]}</b><p>${why(g,id)}</p>${on?`<span>${say('Đã cài','Fastened')}</span>`:loose.includes(g)?btn('data-fasten',say('Cài khuy này','Fasten it')):btn(`data-open="${id}"`,`${say('Mở','Open')} ${named(id)}`)}</li>`}).join('')}</ul>
    ${n?silkRow:`<div class="ao-end"><a class="cta" href="#work" data-boxes>${say('Xem các hộp','See the boxes')}</a></div>`}</div>`;
   if(done){const field=panel.querySelector('input');field.value=guest;field.addEventListener('input',()=>{guest=field.value;card()});card()}
-  invite.innerHTML=`${drawAo(true)}<div><h2 id="ao-invite-title">${say('Mời cùng may tấm áo','Come sew an áo with me')}</h2><p>${say('Xem mỗi dự án, bạn có một chiếc khuy. Đủ năm khuy là áo thành, kèm một tấm thiệp viết tên bạn.','Every project you open gives you one button. Five buttons finish the áo, and a card with your name comes with it.')}</p></div><div class="ao-chon"><button type="button" class="cta" data-start>${say('Chọn màu lụa','Choose the silk')}</button><button type="button">${say('Để sau','Later')}</button></div>`;
+  invite.innerHTML=`${drawAo(true)}<div><h2 id="ao-invite-title">${say('Mời cùng may áo ngũ thân','Come sew an áo ngũ thân')}</h2><p>${say('Xem mỗi dự án, bạn có một chiếc khuy. Đủ năm khuy là áo thành, kèm một tấm thiệp viết tên bạn.','Every project you open gives you one button. Five buttons finish the áo, and a card with your name comes with it.')}</p></div><div class="ao-chon"><button type="button" class="cta" data-start>${say('Chọn màu lụa','Choose the silk')}</button><button type="button">${say('Để sau','Later')}</button></div>`;
   seatKhuy();if(!room.querySelector('iframe')&&![...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted))window.restMusic?.('film',false);
   paint();musicLabel()};
  const card=()=>{const cv=panel.querySelector('canvas');if(cv)window.drawThiep?.(cv,{name:guest.trim(),silk:(silks.find(s=>s[0]===state.silk)||silks[0])[1],shape:{body,collar,spots},words:{to:n=>n?say('Gửi ','For ')+n:say('Gửi người bạn quý','For a dear guest'),
@@ -73,7 +74,7 @@
   s.querySelectorAll('.ao-khuy').forEach((k,i)=>{k.classList.toggle('is-on',fastened(groups[i]));k.classList.toggle('is-next',have&&groups[i]===g)})}
  panel.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.music!==undefined){if(music)music();else{window.setSound?.(true);play()}}
-  else if(b.dataset.save!==undefined)window.saveThiep(panel.querySelector('canvas'),say('Tấm áo ngũ thân','An áo ngũ thân'));
+  else if(b.dataset.save!==undefined)window.saveThiep(panel.querySelector('canvas'),say('Tấm áo ngũ thân','My áo ngũ thân'));
   else if(b.dataset.boxes!==undefined)panel.hidePopover();
   else if(b.dataset.fasten!==undefined)fasten();
   else if(b.dataset.open){panel.hidePopover();openCase(b.dataset.open,room.open?null:chip,true,true)}
