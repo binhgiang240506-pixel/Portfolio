@@ -22,11 +22,7 @@ npx serve .
 
 Trang công khai: https://binhgiang240506-pixel.github.io/Portfolio/
 
-Trang chạy từ nhánh `gh-pages`. Sau khi sửa trên `main`, đẩy cả hai nhánh:
-
-```
-git push origin main main:gh-pages
-```
+Bật một lần ở Settings → Pages → Deploy from a branch → `main` / `(root)`. Sau đó mỗi lần đẩy lên `main`, trang tự cập nhật.
 
 ## Cấu trúc
 
