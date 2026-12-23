@@ -236,31 +236,9 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .scene-poem{margin:0 0 16px}
 .hop-label>span{text-wrap:balance}
 
-/* ---- Opening: the front of an áo dài ---- */
-.ao-on{overflow:hidden}
-.ao{position:fixed;inset:0;z-index:100;overflow:hidden}.ao[hidden]{display:none}
-.ao-under,.ao-flap{position:absolute;inset:0;will-change:transform}
-.ao-under{transform-origin:0 100%;filter:drop-shadow(12px 0 22px #0009)}.ao-flap{transform-origin:100% 0;filter:drop-shadow(-9px 5px 13px #06100fb0)}
-.ao-lining{position:absolute;inset:0;background:linear-gradient(90deg,#2a07098c,#5c0f1530 45%,#2a07098c),url("assets/silk.webp") center/cover}
-.ao-side{position:absolute;inset:0;background:linear-gradient(90deg,#081716b0,#0c201d59 34%,transparent 42%),url("assets/craft/ao-gam.webp") center/cover}
-.ao-cloth{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 58% 45%,transparent,#0716148f),url("assets/craft/ao-gam.webp") 40% 60%/cover}
-.ao-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
-.ao-neck{fill:#1b0c0a}.ao-collar{stroke:#2f625e}.ao-collar-pipe,.ao-pipe{stroke:#f0d29a;stroke-width:4.500}.ao-stitch{stroke:#e9d7ae90;stroke-width:1.500;stroke-dasharray:9 7}
-.ao-point{position:absolute;width:0;height:0}.ao-khuy .ao-point,.ao-khuyet .ao-point{transform:rotate(var(--turn,0))}
-.ao-point i{position:absolute;display:block}
-.ao-khuy i,.ao-khuyet em{position:absolute;width:38px;height:38px;left:-34px;top:-19px;background:url("assets/craft/khuy-do.svg") center/contain no-repeat;filter:drop-shadow(0 4px 4px #0008)}
-.ao-khuyet i{width:84px;height:46px;left:-44px;top:-23px;background:url("assets/craft/khuyet-vang.svg") center/contain no-repeat;transform:scaleX(-1);filter:drop-shadow(0 3px 3px #0007)}
-.ao-point b{position:absolute;right:78px;top:-24px;font:700 32px/1.5 var(--hand);color:#ffe3ab;opacity:0;white-space:nowrap;text-shadow:0 2px 8px #0a0404;transform:rotate(calc(-1*var(--turn,0deg)));transform-origin:100% 50%}
-.ao-point:first-child b{display:none}
-.ao-title{position:absolute;left:50%;top:57%;width:min(80vw,620px);transform:translate(-46%,-50%);text-align:center;color:#fff3da}
-.ao-name{font:700 clamp(50px,6.6vw,108px)/1.1 var(--serif);letter-spacing:-.02em;margin:0;text-shadow:0 3px 20px #06161499}
-.ao-sub{margin:8px 0 30px;font-size:clamp(15px,1.200vw,18px);font-weight:600;color:#f3e6c7}
-.ao-title .cta:focus-visible{outline:2px solid #ffe7b8;outline-offset:5px}
-
 @media(max-width:900px){
  #ngu-khuy li{padding:2px 0 0 72px}.ngu-khuy #ngu-khuy .khuy-line{min-height:0;margin-bottom:12px}#ngu-khuy button{padding:12px 0}
  #ngu-khuy li:is(:hover,:focus-within) .khuy-knot{transform:rotate(90deg)}
- .ao-point b{display:none}.ao-title{width:76vw;transform:translate(-42%,-50%)}.ao-khuy i,.ao-khuyet em{width:32px;height:32px;left:-29px;top:-16px}.ao-khuyet i{width:70px;height:38px;left:-37px;top:-19px}
  .hero h1 .hero-tagline{font-size:clamp(20px,3.100vw,30px)}
 }
 @media(max-width:900px) and (max-aspect-ratio:4/5){.hero h1 .hero-tagline{font-size:clamp(20px,5.300vw,38px)}}
@@ -276,9 +254,6 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 @media(max-width:680px){:is(.luc-bat,.story-question>p.luc-bat:last-child,.thread-intro .thread-hand,.craft-hand,.contact-hand){font-size:clamp(15px,5.100vw,26px)}.ca-dao{font-size:clamp(16px,5vw,24px)}.contact h2{font-size:42px}}
 @media(min-width:681px) and (max-width:1100px){.thread-intro .thread-hand,.craft-hand{font-size:clamp(20px,2.500vw,27px)}.ca-dao{font-size:clamp(17px,2.200vw,24px)}}
 
-/* ---- Bona Nova: a softer, pen-drawn serif for headings, close to the brush hand used for verse ---- */
-h1,h2,h3,.case-h{letter-spacing:-.012em}
-.hero h1{letter-spacing:-.015em}
 
 /* Lục bát: the two lines are centred on each other wherever they appear */
 :is(.hero h1 .hero-tagline,.luc-bat,.scene-poem,.thread-intro .thread-hand,.craft-hand,.contact-hand,.ca-dao){width:max-content;max-width:100%;text-align:center;align-items:center}
@@ -334,3 +309,47 @@ h1,h2,h3,.case-h{letter-spacing:-.012em}
 }
 .silk-band{-webkit-mask:linear-gradient(transparent,#000 14%,#000 78%,transparent);mask:linear-gradient(transparent,#000 14%,#000 78%,transparent)}
 .case-theme[style*="nen-morning"]:before{background:linear-gradient(#10200a66,#10200a80),var(--mat) center/cover}
+
+/* ---- Playfair Display, italic only: the browser has no upright cut to fall back on, so every heading flows ---- */
+:is(h1,h2,h3,h4,.hero h1,.scene-copy h3,.case-message h3,.story-stage-text .stage-message,.story-stage-text h4,.case-content h3,.band-heading h3,.silk-swatch h3,#ngu-khuy h3,#ngu-khuy b,.case-message-parts b){letter-spacing:0}
+.hero h1>span:first-child{letter-spacing:-.01em}
+
+/* ---- Opening: a roll of silk on the tailor's table ---- */
+.lua-on{overflow:hidden}
+.lua{position:fixed;inset:0;z-index:100;overflow:hidden;--d:clamp(118px,19vh,190px)}.lua[hidden]{display:none}
+.lua-table{position:absolute;inset:0;background:url("assets/craft/ban-may.webp") center/cover #13231f}
+.lua-chalk{position:absolute;left:50%;top:calc(var(--d)*.7);height:112vh;transform:translateX(-50%);fill:none;stroke:#f3ead6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.3}
+.lua-chalk g:first-child path{stroke-dasharray:1;animation:lua-draw 2.2s cubic-bezier(.5,0,.2,1) both}.lua-marks{stroke-width:1.6;stroke-dasharray:7 9;opacity:.8}
+@keyframes lua-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lua-tool{position:absolute;background:center/contain no-repeat;filter:drop-shadow(0 12px 10px #0009)}
+.lua-ruler{background-image:url("assets/craft/thuoc.svg");width:clamp(300px,37vw,700px);aspect-ratio:702/62;left:-3vw;bottom:19vh;transform:rotate(-58deg)}
+.lua-shears{background-image:url("assets/craft/keo.svg");width:clamp(170px,23vw,430px);aspect-ratio:480/190;right:4vw;bottom:17vh;transform:rotate(-128deg)}
+.lua-spool{background-image:url("assets/craft/chi.svg");width:clamp(54px,5.6vw,104px);aspect-ratio:120/144;left:24vw;bottom:7vh;transform:rotate(9deg)}
+.lua-title{position:absolute;left:50%;top:59%;width:min(88vw,820px);transform:translate(-50%,-50%);text-align:center;color:#fff3da}
+.lua-name{font:600 clamp(58px,8.2vw,140px)/1.12 var(--serif);margin:0;text-shadow:0 3px 22px #0b1917}
+.lua-thread{display:block;width:min(66vw,460px);margin:-4px auto 6px;overflow:visible}
+.lua-stitch{fill:none;stroke:#f2c678;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:lua-draw 1.7s .5s cubic-bezier(.4,0,.2,1) both}
+.lua-needle path{fill:#eef1ec;stroke:#66706c;stroke-width:1}.lua-needle{animation:lua-needle .5s 1.8s ease-out both}
+@keyframes lua-needle{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.lua-line{margin:0 0 26px;font-size:clamp(23px,2.2vw,36px);line-height:1.4;color:#ffd48f;text-shadow:0 2px 12px #0b1917}
+.lua .cta:focus-visible{outline:2px solid #ffe7b8;outline-offset:5px}
+.lua-sheet{position:absolute;left:0;top:0;width:100%;height:70vh;opacity:0;pointer-events:none;background:linear-gradient(97deg,#2a0608a8,#ffb98a1f 22%,#2a060866 41%,#ffc79a26 63%,#2a060880 82%,#ffb98a14),url("assets/craft/gam-do.webp");-webkit-mask:linear-gradient(transparent,#0008 45%,#000 86%);mask:linear-gradient(transparent,#0008 45%,#000 86%)}
+.lua-roll{position:absolute;left:50%;top:0;width:82vw;height:var(--d);cursor:grab;touch-action:none;will-change:transform}.lua-roll:active{cursor:grabbing}
+.lua-roll:after{content:"";position:absolute;z-index:-1;left:-1%;right:-1%;top:62%;height:66%;border-radius:40%;background:#000a;filter:blur(16px)}
+.lua-silk{position:absolute;inset:0;border-radius:7px/50%;background:url("assets/craft/gam-do.webp") 50% 0;overflow:hidden}
+.lua-silk:after{content:"";position:absolute;inset:0;background:linear-gradient(#1a0204e0,#48090e80 14%,#ffd2a333 33%,#ffe3c04d 41%,#ffd2a31a 52%,#3a060b99 78%,#120103eb),linear-gradient(90deg,#1a0204b3,transparent 3% 97%,#1a0204b3)}
+.lua-rod{position:absolute;left:-54px;right:-54px;top:36%;height:28%;border-radius:12px;background:linear-gradient(#4a2410,#d29a5a 34%,#8a4f22 62%,#2c1206)}
+.lua-tie{position:absolute;left:50%;top:0;width:0;height:100%;transform-origin:0 60%}
+.lua-tie i{position:absolute;left:-13px;top:0;width:26px;height:100%;background:linear-gradient(#5d350fcc,#ffe7a84d 36%,transparent 52%,#4a270acc),repeating-linear-gradient(90deg,#b67a2c 0 4px,#ecbd68 4px 8px);box-shadow:0 0 9px #0009}
+.lua-tie b{position:absolute;left:-88px;top:44%;width:176px;aspect-ratio:216/134;background:url("assets/craft/no.svg") center/contain no-repeat;filter:drop-shadow(0 6px 5px #0008)}
+.lua-tie u{position:absolute;left:-23px;top:80%;width:46px;aspect-ratio:40/142;background:url("assets/craft/tua.svg") center/contain no-repeat;transform-origin:50% 0;animation:lua-sway 5s ease-in-out infinite alternate}
+@keyframes lua-sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media(max-width:760px){
+ .lua{--d:112px}.lua-title{top:57%}.lua-chalk{height:96vh}.lua-roll{width:84vw}.lua-rod{left:-22px;right:-22px}
+ .lua-tie b{left:-62px;width:124px}.lua-ruler{left:-34vw;bottom:17vh}.lua-shears{right:-3vw;bottom:5vh;width:150px}.lua-spool{left:12vw;bottom:5vh}
+}
+@media(max-height:640px){.lua-title{top:61%}.lua-name{font-size:clamp(50px,13vh,84px)}.lua-line{margin-bottom:14px}.lua-tie u{width:32px;left:-16px}}
+.hero h1 .hero-tagline{margin-top:14px}
+.lua-title .cta{font-size:clamp(15px,1.15vw,20px)}
+.lua-line{text-wrap:balance}
+@media(min-width:1001px){.case-head h2{font-size:clamp(38px,3.95vw,68px)}}

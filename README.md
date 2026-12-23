@@ -6,7 +6,7 @@ Portfolio song ngữ (Việt / Anh) của Nguyễn Thị Bình Giang. Trang tĩn
 
 Sông sâu còn có kẻ dò, nào ai lấy thước mà đo lòng người. Áo dài xưa có năm thân, thân thứ năm may khuất bên trong là chính người mặc áo. Lòng người cũng có một phần khuất như vậy, và nghề Marketing bắt đầu từ việc lắng nghe phần ấy. Năm chiếc khuy (Nhân, Nghĩa, Lễ, Trí, Tín) giữ mười một dự án, và mỗi dự án nằm trong một chiếc hộp trang sức xưa.
 
-Vào trang là mở khuy áo: tà ngoài lật ra, lộ lớp trong màu đỏ, rồi mới tới nội dung. Áo chỉ mở khi người xem bấm.
+Vào trang là đứng trước bàn thợ may: áo dài nào cũng bắt đầu từ một tấm lụa. Bấm "Trải lụa" hoặc kéo cuộn lụa xuống, trang hiện ra trên mặt lụa. Lụa chỉ trải khi người xem bấm hoặc kéo.
 
 Lời văn tiếng Việt dùng một giọng mộc mạc, dựa trên ca dao tục ngữ, tránh chen tiếng Anh ngoài tên riêng. Các câu chữ vàng là thơ lục bát (`poems` trong `data.js`).
 
@@ -29,8 +29,8 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`.
 | `index.html` | Khung trang. Chữ song ngữ nằm trong `data-en` / `data-vi` |
 | `data.js` | Nội dung 11 dự án, big idea (`messages`), slide chọn cho phần câu chuyện (`storySlides`), ảnh nơi chốn kèm nguồn (`places`) |
 | `app.js` | Dựng danh sách dự án, trang dự án, trình xem slide, đổi ngôn ngữ |
-| `silk-motion.js` | Dải lụa cuộn theo tay người xem |
-| `ao.js` | Màn mở đầu: mở năm chiếc khuy áo dài |
+| `silk-motion.js` | Dải lụa cuộn theo tay người xem. Đi hết một lượt hoặc quay lại "Tất cả dự án" thì phần này thu về một màn hình, lướt tiếp là xuống phần dưới |
+| `lua.js` | Màn mở đầu: trải cuộn lụa trên bàn thợ may |
 | `hop.js` | Hiệu ứng mở hộp trang sức |
 | `style.css` | Bố cục gốc |
 | `heritage.css` | Khuy áo, hộp, dải lụa, trang big idea. Nạp sau `style.css` |

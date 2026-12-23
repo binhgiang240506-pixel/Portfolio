@@ -5,9 +5,9 @@
  if(!gallery||!stage||!track)return;
  const mq=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const portrait=$('.thread-portrait'),craft=$('.craft-feature'),meter=$('#silk-meter-fill'),nav=$('#silk-navigation'),previous=$('#silk-prev'),next=$('#silk-next');
- let scenes=[],pinned=false,step=320,top=76,height=0,pos=0,target=0,selected=-1,visible=false,raf=0,snapTimer=0,heading=null;
+ let scenes=[],pinned=false,step=320,top=76,height=0,pos=0,target=0,selected=-1,visible=false,raf=0,snapTimer=0,heading=null,once=false,seen=false;
  function setSelected(i){
-  i=clamp(i,0,scenes.length-1);if(i===selected)return;selected=i;
+  i=clamp(i,0,scenes.length-1);if(i===selected)return;selected=i;if(i)seen=true;
   nav.querySelectorAll('[data-scene-index]').forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
   previous.disabled=i===0;next.disabled=i===scenes.length-1;
   if(pinned)scenes.forEach((s,k)=>{s.inert=k!==i});
@@ -19,13 +19,13 @@
   top=$('header').getBoundingClientRect().height;
   stage.style.top=pinned?top+'px':'';gallery.classList.toggle('is-pinned',pinned);
   height=stage.clientHeight;step=clamp(height*.42,280,380);
-  gallery.style.height=pinned?(height+step*(scenes.length-1))+'px':'auto';
+  gallery.style.height=pinned?(once?height:height+step*(scenes.length-1))+'px':'auto';
   selected=-1;
-  if(pinned){updateTarget();pos=target;setSelected(Math.round(pos));applyTrack()}
+  if(pinned){updateTarget();target=clamp(target,0,scenes.length-1);pos=target;setSelected(Math.round(pos));applyTrack()}
   else{track.style.transform='none';scenes.forEach((s,i)=>{s.inert=i>0;s.style.removeProperty('--scene-alpha')})}
   request();
  }
- function updateTarget(){if(pinned)target=clamp((top-gallery.getBoundingClientRect().top)/step,0,scenes.length-1)}
+ function updateTarget(){if(pinned&&!once)target=clamp((top-gallery.getBoundingClientRect().top)/step,0,scenes.length-1)}
  function applyTrack(){
   const base=Math.floor(pos),soft=clamp((pos-base-.12)/.76,0,1),display=base+soft*soft*(3-2*soft);
   // in % of the track itself, so a scrollbar that comes or goes can never push the scenes off centre
@@ -40,11 +40,25 @@
   if(mq.matches)return;
   for(const [el,name,range] of [[portrait,'--portrait-y',6],[craft,'--craft-y',8]]){if(!el)continue;const p=el.getBoundingClientRect();if(p.top<innerHeight&&p.bottom>0)el.style.setProperty(name,clamp((innerHeight/2-(p.top+p.height/2))/innerHeight*range,-range/2,range/2)+'%')}
  }
- function frame(){raf=0;otherMotion();if(!pinned)return;pos+=(target-pos)*.17;if(Math.abs(target-pos)<.001)pos=target;applyTrack();if(pos!==target)request()}
+ function frame(){raf=0;otherMotion();if(!pinned)return;pos+=(target-pos)*.17;if(Math.abs(target-pos)<.001)pos=target;applyTrack();if(!once&&seen&&target<.02&&pos<.1)release();else if(pos!==target)request()}
  function request(){if(!raf)raf=requestAnimationFrame(frame)}
- function jump(i){i=clamp(i,0,scenes.length-1);clearTimeout(snapTimer);heading=i;window.scrollTo({top:scrollY+gallery.getBoundingClientRect().top-top+i*step,behavior:'smooth'})}
+ /* The reader walks the whole ribbon once. After that, back at "all projects", the section folds down to a
+    single screen: scrolling goes straight on, and the names and arrows move the ribbon instead. */
+ function release(){
+  if(!pinned||once)return;once=true;clearTimeout(snapTimer);heading=null;
+  const root=document.documentElement,after=gallery.nextElementSibling||gallery.parentElement.nextElementSibling,past=gallery.getBoundingClientRect().bottom<=top+1,at=after.getBoundingClientRect().top;
+  root.style.overflowAnchor='none';target=0;layout();
+  if(past)window.scrollBy({top:after.getBoundingClientRect().top-at,behavior:'instant'});
+  requestAnimationFrame(()=>{root.style.overflowAnchor=''});
+ }
+ const align=behavior=>window.scrollTo({top:scrollY+gallery.getBoundingClientRect().top-top,behavior});
+ window.showAllProjects=()=>{if(pinned){release();target=pos=0;applyTrack()}else{const r=gallery.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>top)return}align('instant')};
+ function jump(i){i=clamp(i,0,scenes.length-1);clearTimeout(snapTimer);if(once){target=i;request();if(Math.abs(gallery.getBoundingClientRect().top-top)>2)align('smooth');return}
+  heading=i;window.scrollTo({top:scrollY+gallery.getBoundingClientRect().top-top+i*step,behavior:'smooth'})}
  function settle(){
-  if(!pinned||!visible||heading!==null||$('#case').open)return;
+  if(!pinned||once||heading!==null||$('#case').open)return;
+  if(gallery.getBoundingClientRect().bottom<=top){release();return}
+  if(!visible)return;
   const r=gallery.getBoundingClientRect();if(r.top>top||r.bottom<top+height)return;
   const i=Math.round(target);if(Math.abs(target-i)>.06)jump(i);
  }
