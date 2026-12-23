@@ -373,3 +373,13 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .case-role{margin:0 0 18px;font-size:15px;line-height:1.6;color:#fff4de}.case-role b{display:block;margin-bottom:2px;color:#f3cf92;font-size:13px}
 .case-actions{display:flex;flex-wrap:wrap;gap:10px}.case-actions .cta{margin:0}
 @media(max-width:680px){nav a{padding:13px 0}nav a:after{bottom:8px}.scroll-cue{font-size:11px}}
+
+/* Address and Zalo number, readable without clicking */
+.contact-ways{margin:0 0 20px;display:grid;gap:2px;font-size:17px}
+.contact-ways div{display:flex;align-items:center;gap:14px}
+.contact-ways dt{flex:0 0 48px;color:#d9c5a3}
+.contact-ways dd{margin:0;min-width:0}
+.contact-ways a{display:inline-flex;align-items:center;min-height:44px;color:#ffd48f;font-weight:600;text-decoration:underline;text-decoration-color:#ffd48f66;text-underline-offset:5px;overflow-wrap:anywhere}
+.contact-ways a:hover{text-decoration-color:currentColor}
+/* A short key message has room to speak up */
+.scene-poem.is-short{font-size:clamp(24px,1.95vw,35px)}

@@ -39,6 +39,20 @@ const messages={
  morning:{vi:{line:'Từ cao nguyên xanh đến bữa sáng lành',parts:[['Sữa ngon truyền đời','Dòng sữa cao nguyên mà nhiều thế hệ đã tin dùng'],['Bữa sáng thảnh thơi','Sữa và ngũ cốc trong một chai, đỡ đần buổi sớm bận rộn']]},en:{line:'From green highlands to a wholesome morning',parts:[['Good milk, passed down','Highland milk that generations have trusted'],['An unhurried breakfast','Milk and granola in one bottle for busy mornings']]}}
 };
 
+// The line each plan is built on, quoted from its own slides, shown on the silk
+const keyMessages={
+ cpro:{vi:['Cùng doanh nghiệp','dựng nên những mối hợp tác'],en:['Shaping collaborations','with companies']},
+ puppet:{vi:['Ngàn năm rối nổi mặt ao','Chuyện làng kể mãi, giờ trao chuyện mình'],en:['A thousand years of puppets on the pond','the village tales told on, now the story is ours']},
+ yobae:{vi:['Đừng chỉ kể chuyện ồn ào','Hãy cho người xem điều đáng nghĩ'],en:['Don’t just spill the tea','Give them food for thought']},
+ cgv:{vi:['Từ “Hardware” đến “Heartware”','Khách trung thành vì lòng, không vì tiền'],en:['From “Hardware” to “Heartware”','Loyalty is psychological, not financial']},
+ nivea:{vi:['Translocal Glow','Từ khai thác sang cùng kiến tạo'],en:['Translocal Glow','From extraction to co-creation']},
+ morning:{vi:['Sữa ngon truyền đời','Bữa sáng thảnh thơi'],en:['Good milk, passed down','An unhurried breakfast']},
+ omo:{vi:['Cú thả chuẩn bài','Trọn vẹn cuộc chơi'],en:['The perfect drop','A game well finished']},
+ loreal:{vi:['Người ta không thay chai nước hoa','Họ thay cách mình gắn bó với nó'],en:['People don’t replace the bottle','They replace how they relate to it']},
+ comfort:{vi:['Có những mùi hương không chỉ lưu trên áo','mà còn lưu trong tim'],en:['Some scents stay not only on a shirt','but in the heart']},
+ guardian:{vi:['Cài Cam 30 giây, deal xinh liền tay','Cam lo tất, thanh toán 5 giây','Đong Cam nhận quà'],en:['Get the app in 30 seconds, deals in hand','Cam handles it all, pay in 5 seconds','Share Cam, receive gifts']},
+ hotel:{vi:['Không lời tạm biệt, không giờ giới nghiêm','chỉ thong thả đi từ lễ sang tiệc vui'],en:['No goodbyes, no curfews','a gentle drift from ceremony to celebration']}
+};
 // One lục bát couplet per project, with a plain English reading
 const poems={
  cpro:{vi:['Một nan chẳng nổi gió lên','Năm nan xòe quạt mát thêm phố phường'],en:['One rib alone will stir no breeze','five ribs open, and the streets grow cool']},

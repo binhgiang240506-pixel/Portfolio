@@ -25,6 +25,7 @@ const caseQuestions={
 };
 const comfortDrive='https://drive.google.com/file/d/1WatJD0641uy4I_mofpZbV7ATXer5mva0';
 const comfortThumbnailPDF='https://drive.google.com/file/d/1wjpXnaJwSycIRUb7EExJvXcMg4c3SIiS/view';
+const keyMessage=p=>`<p class="hand luc-bat scene-poem${keyMessages[p.id][lang].every(l=>l.length<=32)?" is-short":""}">${keyMessages[p.id][lang].map(l=>`<span>${l}</span>`).join('')}</p>`;
 const poem=(p,cls='')=>`<p class="hand luc-bat ${cls}"><span>${poems[p.id][lang][0]}</span><span>${poems[p.id][lang][1]}</span></p>`;
 const mediaAsset=p=>p.photo?p.photo:p.id==='comfort'?(p.poster||'assets/comfort-thumbnail.webp'):deckSrc(p,p.cover);
 const hasNativeVideo=p=>p.id==='yobae'||p.id==='comfort';
@@ -37,9 +38,11 @@ const boxCard=(p,attr)=>`<button class="hop-card" ${attr}="${p.id}" style="--acc
 const credit=c=>`<a href="${c.url}" target="_blank" rel="noopener">${lang==='vi'?'Ảnh':'Photo'}: ${c.by}</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
 const ribbonBoard=(list,attr)=>`<div class="ribbon-board">${list.map(p=>boxCard(p,attr)).join('')}</div>`;
 function projectScene(p,i){return `<article class="silk-scene" data-scene="${p.id}" style="--accent:${p.tone}">
- <div class="scene-copy"><p class="scene-chapter">${p.name}</p><h3${p.id==='comfort'?' class="in-script"':''}>${p[lang].title}</h3>${poem(p,"scene-poem")}<p class="scene-intro">${p[lang].intro}</p><button class="scene-open cta" data-id="${p.id}">${lang==='vi'?'Mở hộp':'Open the box'}</button></div>
+ <div class="scene-copy"><p class="scene-chapter">${p.name}</p><h3${p.id==='comfort'?' class="in-script"':''}>${p[lang].title}</h3>${keyMessage(p)}<p class="scene-intro">${p[lang].intro}</p><button class="scene-open cta" data-id="${p.id}">${lang==='vi'?'Mở hộp':'Open the box'}</button></div>
  <button class="scene-art" data-id="${p.id}" aria-label="${t().view} ${p.name}"><div class="scene-photo"><img loading="lazy" src="${mediaAsset(p)}" alt="${p.name}">${isVideoCase(p)?'<span class="scene-play" aria-hidden="true">'+icon.play+'</span>':''}</div></button>
  </article>`}
+// A phone opens its own mail app; a computer often has none, so there the button writes the letter in Gmail
+if(matchMedia('(hover:none) and (pointer:coarse)').matches)document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+a.dataset.mail;a.removeAttribute('target')});
 function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);
