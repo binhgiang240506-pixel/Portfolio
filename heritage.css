@@ -46,7 +46,7 @@ html{scrollbar-color:#a8793f #1c1310}
 
 /* ---- The fifth panel ---- */
 .thread-intro .thread-layout{padding:100px 0 60px;min-height:0}
-.thread-intro .thread-copy h2{font-size:clamp(48px,6vw,92px);margin:0 0 26px}
+.thread-intro .thread-copy h2{font-size:clamp(40px,4.9vw,76px);margin:0 0 26px}
 .thread-intro .thread-copy>p:not(.thread-hand){max-width:600px;font-size:clamp(16px,1.25vw,18px);line-height:1.8;margin-bottom:16px;color:#efe7d3}
 .thread-intro .thread-hand{color:#f3c884;margin-top:26px}
 .ngu-khuy{padding:18px 0 100px;position:relative}
@@ -171,3 +171,9 @@ html{scrollbar-color:#a8793f #1c1310}
  .silk-scene:not(.silk-overview){padding-bottom:76px}
 }
 .journey article{grid-template-columns:112px 1fr}@media(max-width:680px){.journey article{grid-template-columns:100px 1fr}}
+/* Folk verse that the story answers, and the note under each proverb */
+.ca-dao{margin:0 0 24px;padding:0;font-family:var(--serif);font-size:clamp(20px,1.75vw,27px);line-height:1.5;color:#f3c884}
+.ca-dao span{display:block}.ca-dao span+span{padding-left:1.4em}
+.ngu-khuy .khuy-line{font-family:var(--serif);font-size:clamp(18px,1.35vw,21px);line-height:1.4;color:#fff0d2;margin-bottom:8px;text-wrap:balance}
+.khuy-why{font-size:15px;line-height:1.55;color:#e0d8c3;margin-bottom:16px;padding-right:6px}
+@media(max-width:900px){#ngu-khuy button:is(:hover,:focus-visible) .khuy-knot{transform:rotate(90deg)}.khuy-why{margin-bottom:9px}}

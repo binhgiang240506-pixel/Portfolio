@@ -4,7 +4,9 @@ Portfolio song ngữ (Việt / Anh) của Nguyễn Thị Bình Giang. Trang tĩn
 
 ## Ý tưởng: Thân thứ năm
 
-Áo dài ngũ thân có năm thân vải. Bốn thân ngoài ai cũng thấy, thân thứ năm nằm khuất bên trong, sát người mặc nhất. Portfolio coi insight là thân thứ năm ấy. Năm chiếc khuy (Nhân, Nghĩa, Lễ, Trí, Tín) mở ra năm dự án, và mỗi dự án nằm trong một chiếc hộp trang sức xưa.
+Sông sâu còn có kẻ dò, nào ai lấy thước mà đo lòng người. Áo dài xưa có năm thân, thân thứ năm may khuất bên trong là chính người mặc áo. Lòng người cũng có một phần khuất như vậy, và nghề Marketing bắt đầu từ việc lắng nghe phần ấy. Năm chiếc khuy (Nhân, Nghĩa, Lễ, Trí, Tín) mở ra năm dự án, mỗi dự án nằm trong một chiếc hộp trang sức xưa.
+
+Lời văn tiếng Việt dùng một giọng mộc mạc, dựa trên ca dao tục ngữ, tránh chen tiếng Anh ngoài tên riêng.
 
 ## Xem thử trên máy
 
