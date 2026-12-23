@@ -56,6 +56,8 @@
  function jump(i){i=clamp(i,0,scenes.length-1);clearTimeout(snapTimer);if(once){target=i;request();if(Math.abs(gallery.getBoundingClientRect().top-top)>2)align('smooth');return}
   heading=i;window.scrollTo({top:scrollY+gallery.getBoundingClientRect().top-top+i*step,behavior:'smooth'})}
  function settle(){
+  // back at the very top the visit starts over, so the ribbon opens to its full length again (it is far below the screen here)
+  if(pinned&&once&&scrollY<innerHeight*.4&&gallery.getBoundingClientRect().top>innerHeight){once=seen=false;layout();return}
   if(!pinned||once||heading!==null||$('#case').open)return;
   if(gallery.getBoundingClientRect().bottom<=top){release();return}
   if(!visible)return;

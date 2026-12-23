@@ -31,5 +31,7 @@
  open.onclick=unroll;
  document.addEventListener('keydown',e=>{if(lua.hidden)return;if(e.key==='Escape')unroll();else if(e.key==='Tab'){e.preventDefault();open.focus()}});
  addEventListener('resize',()=>{if(!lua.hidden&&!busy)measure()});
+ // a reload is a fresh visit: the silk always unrolls onto the top of the page
+ if(!location.hash.startsWith('#project-')&&performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'instant'})}
  if(still||location.hash.startsWith('#project-'))lua.hidden=true;else window.showOpening();
 })();

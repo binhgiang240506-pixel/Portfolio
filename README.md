@@ -20,7 +20,13 @@ npx serve .
 
 ## Đưa lên GitHub Pages
 
-Settings → Pages → Deploy from a branch → `main` / `(root)`.
+Trang công khai: https://binhgiang240506-pixel.github.io/Portfolio/
+
+Trang chạy từ nhánh `gh-pages`. Sau khi sửa trên `main`, đẩy cả hai nhánh:
+
+```
+git push origin main main:gh-pages
+```
 
 ## Cấu trúc
 
