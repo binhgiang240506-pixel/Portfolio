@@ -293,6 +293,29 @@ h2,.thread-copy h2,.silk-heading h2,.about-copy h2,.contact h2,.craft-copy h2{le
 .places-grid figure:first-child img{aspect-ratio:21/9}.places-grid{grid-template-columns:1fr 1fr}
 .places-grid figcaption{padding:12px 4px 0;font-size:16px;font-weight:600;color:#fff1d8}.places-grid small{display:block;font-weight:400}
 
+/* On a phone every box is a stop on one long ribbon (dai-lua.js draws the silk) */
+.dai-lua{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
+@media(max-width:900px){
+ .has-ribbon .silk-overview:before{display:none}
+ .silk-gallery.has-ribbon .silk-overview.silk-scene{padding:54px 5vw 150px}
+ .has-ribbon .silk-stage.silk-stage{background:none}.has-ribbon .silk-backdrop{-webkit-mask:linear-gradient(transparent,#000 260px);mask:linear-gradient(transparent,#000 260px)}
+ .silk-heading{position:relative;z-index:1}
+ .has-ribbon .ribbon-board{display:block}
+ .has-ribbon .hop-card{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);align-items:center;margin:0 0 58px;opacity:.3;transform:translateY(26px) scale(.93);transition:opacity .5s,transform .8s var(--ease)}
+ .has-ribbon .hop-card:nth-child(even){grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+ .has-ribbon .hop-card:nth-child(even) .hop-tray{order:2}.has-ribbon .hop-card:nth-child(even) .hop-label{text-align:right;padding:0 14px 0 0}
+ .has-ribbon .hop-card:nth-child(even) .hop-tua{right:auto;left:8px}
+ .has-ribbon .hop-label{padding:0 0 0 14px;gap:4px;text-shadow:0 1px 2px #1b0505,0 0 10px #1b0505,0 0 18px #1b0505}
+ .has-ribbon .hop-label>span{font-size:15px}.has-ribbon .hop-label b{font-size:18px}
+ .has-ribbon .hop-card:is(.is-laid,:focus-visible){opacity:1;transform:none}
+ .has-ribbon .hop-card.is-laid:active{transform:scale(.97);transition-duration:.15s}
+ .has-ribbon .hop-card.is-laid .hop-tua{animation:tua-dua 1.9s ease-in-out}
+ .has-ribbon .hop-card:nth-child(even).is-opened:after{right:auto;left:calc(43% - 9px)}.has-ribbon .hop-card:nth-child(odd).is-opened:after{right:calc(43% - 9px)}
+}
+@media(min-width:600px) and (max-width:900px){.silk-gallery.has-ribbon .silk-overview.silk-scene{padding-top:96px}.has-ribbon .hop-card{margin-bottom:80px}.has-ribbon .hop-label b{font-size:26px}.has-ribbon .hop-label>span{font-size:19px}.has-ribbon .hop-label{padding-left:26px}.has-ribbon .hop-card:nth-child(even) .hop-label{padding-right:26px}}
+@keyframes tua-dua{0%{transform:rotate(0)}22%{transform:rotate(15deg)}48%{transform:rotate(-10deg)}74%{transform:rotate(5deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.has-ribbon .hop-card{opacity:1;transform:none;transition:none}.has-ribbon .hop-card.is-laid .hop-tua{animation:none}}
+
 /* Eleven boxes: six on the upper fold of the ribbon, five centred on the lower one */
 @media(min-width:901px){
  .silk-overview .ribbon-board{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(8px,.95vw,18px);max-width:1680px}

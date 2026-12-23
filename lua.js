@@ -3,7 +3,7 @@
 (()=>{
  const lua=document.querySelector('#lua'),q=s=>lua.querySelector(s),open=q('#lua-open'),table=q('.lua-table'),sheet=q('.lua-sheet'),roll=q('.lua-roll'),body=q('.lua-silk'),tie=q('.lua-tie');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
- let H=0,D=0,S=0,y0=0,end=0,y=0,busy=false,raf=0,untied=null,grab=null;
+ let H=0,D=0,S=0,y0=0,end=0,y=0,busy=false,raf=0,untied=null,grab=null,hush=null;
  function measure(){H=lua.clientHeight;D=roll.offsetHeight;S=sheet.offsetHeight;y0=D*.36;end=H+S;draw(y0)}
  // y is the axis of the roll. Everything above it is already page, everything below it is still table.
  function draw(v){
@@ -20,12 +20,12 @@
  function done(){cancelAnimationFrame(raf);untied?.cancel();untied=null;lua.hidden=true;busy=false;document.documentElement.classList.remove('lua-on')}
  const inOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out=k=>1-Math.pow(1-k,2.4);
  function unroll(){
-  if(busy||lua.hidden)return;busy=true;const started=y>y0+4;untie();window.playSound?.('lua',{from:started?.95:0});
+  if(busy||lua.hidden)return;busy=true;const started=y>y0+4;untie();window.chalk?.stop();hush?.(.1);hush=null;window.playSound?.('lua',{from:started?.95:0});
   setTimeout(()=>run(end,started?1500:2300,started?out:inOut,()=>{done();window.afterOpening?.()}),started?0:260);
  }
  roll.addEventListener('pointerdown',e=>{if(busy||e.button)return;grab={at:e.clientY,moved:0};roll.setPointerCapture(e.pointerId);cancelAnimationFrame(raf)});
- roll.addEventListener('pointermove',e=>{if(!grab)return;grab.moved=Math.max(0,e.clientY-grab.at);if(grab.moved>4)untie();draw(y0+grab.moved)});
- const release=()=>{if(!grab)return;const {moved}=grab;grab=null;if(moved<5||moved>H*.16)unroll();else run(y0,360,out,()=>{untied?.cancel();untied=null})};
+ roll.addEventListener('pointermove',e=>{if(!grab)return;grab.moved=Math.max(0,e.clientY-grab.at);if(grab.moved>4&&!untied){untie();if(window.soundReady?.())hush=window.playSound('lua')}draw(y0+grab.moved)});
+ const release=()=>{if(!grab)return;const {moved}=grab;grab=null;if(moved<5||moved>H*.16)unroll();else{hush?.(.1);hush=null;run(y0,360,out,()=>{untied?.cancel();untied=null})}};
  roll.addEventListener('pointerup',release);roll.addEventListener('pointercancel',release);
  window.showOpening=()=>{if(still)return;done();lua.hidden=false;document.documentElement.classList.add('lua-on');measure();open.focus({preventScroll:true})};
  open.onclick=unroll;

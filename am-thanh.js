@@ -1,5 +1,7 @@
-/* The sounds of the workshop, made in the browser instead of downloaded: silk coming off its roll, a jewellery box
-   being unlatched and opened, and a đàn tranh string for every button fastened. Each recipe returns plain samples. */
+/* The sounds of the workshop, made in the browser instead of downloaded: chalk on the table, silk coming off its roll,
+   a jewellery box being unlatched and opened, a đàn tranh string for every button fastened, and a short piece of music
+   for the finished áo. Each recipe returns plain samples. The same file runs as a worker, which prepares every sound
+   while the page is still being looked at, so nothing has to be worked out at the moment of a tap. */
 (root=>{
  const TAU=Math.PI*2,env=(t,a,b)=>t<a||t>b?0:Math.sin(Math.PI*(t-a)/(b-a));
  const noise=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2147483648-1};
@@ -10,6 +12,13 @@
  // a struck piece of wood or metal: a few fading partials
  const strike=(o,sr,at,parts,gain)=>{const s=Math.floor(at*sr);for(const [f,d,g] of parts)for(let i=0;s+i<o.length&&i<sr*d*7;i++)o[s+i]+=gain*g*Math.sin(TAU*f*i/sr)*Math.exp(-i/sr/d)*Math.min(1,i/24)};
  const puff=(o,sr,at,len,f,gain,seed)=>{const n=noise(seed),b=band(sr,1.2),s=Math.floor(at*sr);for(let i=0;i<len*sr&&s+i<o.length;i++)o[s+i]+=gain*b(n(),f)*Math.exp(-i/sr/(len/5))};
+
+ // a plucked steel string (Karplus-Strong) bent slightly after the pluck, as the left hand does on a đàn tranh
+ const pluck=(o,sr,at,f,gain,fade,seed)=>{const s=Math.floor(at*sr),size=Math.ceil(sr/f*1.1)+2,line=new Float32Array(size),n=noise(seed),P=sr/f,end=Math.min(o.length-s,sr*6/fade|0);let last=0,soft=0,w=Math.floor(P);
+  for(let i=0;i<P;i++){soft+=.55*(n()-soft);line[i]=soft*Math.sin(Math.PI*i/P)*gain}
+  for(let i=0;i<end;i++){const t=i/sr,bend=1+.0045*Math.sin(TAU*5.2*t)*Math.min(1,Math.max(0,(t-.16)*4))*Math.exp(-t*1.3);
+   const pos=w-P/bend+size*4,a=Math.floor(pos),q=pos-a,x=line[a%size]*(1-q)+line[(a+1)%size]*q,y=.9968*(.72*x+.28*last);last=x;line[w%size]=y;w++;if(w>=size*2)w-=size;
+   o[s+i]+=x*Math.exp(-t*fade)}};
 
  const make={
   // cloth: hiss that opens up as the roll gathers speed, broken by folds that slap down more and more quickly
@@ -22,37 +31,77 @@
   // latch, hinge, lid coming to rest, velvet
   hop(sr){const T=1.75,o=new Float32Array(T*sr);
    const brass=[[1870,.030,1],[2930,.024,.7],[4410,.016,.55],[6120,.010,.35]];
-   puff(o,sr,.10,.03,3200,.5,3);strike(o,sr,.10,brass,.20);strike(o,sr,.165,brass.map(([f,d,g])=>[f*.84,d*1.3,g]),.30);strike(o,sr,.165,[[240,.030,1],[410,.018,.6]],.35);puff(o,sr,.165,.04,1500,.6,5);
+   puff(o,sr,.012,.03,3200,.5,3);strike(o,sr,.012,brass,.20);strike(o,sr,.09,brass.map(([f,d,g])=>[f*.84,d*1.3,g]),.30);strike(o,sr,.09,[[240,.030,1],[410,.018,.6]],.35);puff(o,sr,.09,.04,1500,.6,5);
    // an old hinge sticks and slips: single ticks, speeding up, heard through the wood of the box
    const r=noise(23);let at=.40;while(at<.98){const k=(at-.40)/.58,g=Math.sin(Math.PI*k)*(.7+.3*r());strike(o,sr,at,[[430+230*k,.010,1],[905+330*k,.007,.75],[1720+300*k,.004,.35]],.105*g);at+=(.030-.017*Math.sin(Math.PI*k*.9))*(1+.16*r())}
    const n=noise(61),v=band(sr,.9);for(let i=0;i<o.length;i++){const t=i/sr;o[i]+=v(n(),2600+500*Math.sin(t*9))*env(t,.62,1.62)*.085}
    strike(o,sr,1.13,[[118,.060,1],[196,.045,.8],[327,.028,.45],[590,.014,.25]],.5);puff(o,sr,1.13,.06,520,.55,17);
    return finish(o,.55)},
-  // đàn tranh: a plucked steel string (Karplus-Strong) bent slightly after the pluck, as the left hand does
-  khuy(sr,notes=[392]){const step=.115,T=1.7+step*(notes.length-1),o=new Float32Array(T*sr);
-   notes.forEach((f,j)=>{const s=Math.floor(j*step*sr),size=Math.ceil(sr/f*1.1)+2,line=new Float32Array(size),n=noise(11+j*7);let w=0,last=0,soft=0;const P=sr/f;
-    for(let i=0;i<P;i++){soft+=.55*(n()-soft);line[i]=soft*Math.sin(Math.PI*i/P)}w=Math.floor(P);
-    for(let i=0;s+i<o.length;i++){const t=i/sr,bend=1+.0045*Math.sin(TAU*5.2*t)*Math.min(1,Math.max(0,(t-.16)*4))*Math.exp(-t*1.3);
-     const pos=w-P/bend+size*4,a=Math.floor(pos),q=pos-a,x=line[a%size]*(1-q)+line[(a+1)%size]*q,y=.9968*(.72*x+.28*last);last=x;line[w%size]=y;w++;if(w>=size*2)w-=size;
-     o[s+i]+=x*Math.exp(-t*1.5)}});
-   const floor=low(sr,130);for(let i=0;i<o.length;i++)o[i]-=floor(o[i]);
-   return finish(o,.42)}
+  // đàn tranh: one string for a button, all five in a run for the finished áo
+  khuy(sr,notes=[392]){const step=.115,o=new Float32Array((1.7+step*(notes.length-1))*sr);notes.forEach((f,j)=>pluck(o,sr,j*step,f,1,1.5,11+j*7));
+   const floor=low(sr,130);for(let i=0;i<o.length;i++)o[i]-=floor(o[i]);return finish(o,.42)},
+  // chalk dragged over cloth on a wooden table: a dry, grainy hiss that loops without a seam
+  phan(sr){const T=1.5,N=T*sr|0,F=.12*sr|0,raw=new Float32Array(N+F),n=noise(37),m=noise(71),hi=band(sr,1.5),mid=band(sr,2.2),slow=low(sr,14);let next=0,g=0;
+   for(let i=0;i<raw.length;i++){if(i>=next){g=.45+.55*Math.abs(m());next=i+sr*(.004+.009*Math.abs(m()))}g*=1-26/sr;const x=n(),w=.75+Math.max(-.4,Math.min(.4,slow(m())*7));
+    raw[i]=(hi(x,3900)*.9+mid(x,1750)*.55)*(.3+g)*w}
+   const o=raw.slice(0,N);for(let i=0;i<F;i++){const k=i/F;o[i]=raw[i]*Math.sqrt(k)+raw[N+i]*Math.sqrt(1-k)}
+   let p=0;for(const v of o)p=Math.max(p,Math.abs(v));return o.map(v=>v*.5/p)},
+  cham(sr){const o=new Float32Array(.16*sr);strike(o,sr,.002,[[310,.012,1],[720,.008,.6],[1650,.004,.4]],.5);puff(o,sr,.002,.05,3000,.5,9);return finish(o,.4)},
+  // Music for the finished áo, written for this page on the same five notes: a đàn tranh, joined by a bamboo flute
+  nhac(sr){const B=.74,G=392,A=440,C=523.25,D=587.33,E=659.25,o=new Float32Array((26*B+3.4)*sr),flute=new Float32Array(o.length);
+   const tune=[[0,G,.5],[.5,A,.5],[1,C,1],[2,D,.5],[2.5,C,.5],[3,A,1],[4,C,.5],[4.5,D,.5],[5,E,1],[6,G*2,.5],[6.5,E,.5],[7,D,1],
+    [8,E,1.5],[9.5,G*2,.5],[10,A*2,1],[11,G*2,1],[12,E,.5],[12.5,D,.5],[13,C,1],[14,D,.5],[14.5,E,.5],[15,A,1],
+    [16,C,.5],[16.5,A,.5],[17,G,1],[18,A,.5],[18.5,C,.5],[19,D,1],[20,E,.5],[20.5,D,.5],[21,C,.5],[21.5,A,.5],[22,G,2]];
+   tune.forEach(([t,f,d],j)=>{const late=(j%3)*.006;pluck(o,sr,t*B+late,f,t>=8&&t<16?.55:.9,d>=1?1.15:1.9,31+j*5);if(d>=1&&t<22)pluck(o,sr,(t+d/2)*B+late,f/2,.34,1.6,97+j*3)});
+   [[0,G/2],[2,D/2],[4,C/2],[6,G/2],[8,C/2],[10,A/2],[12,C/2],[14,A/2],[16,A/2],[18,D/2],[20,C/2],[22,G/2]].forEach(([t,f],j)=>pluck(o,sr,t*B,f/ (f>240?2:1),.6,.95,211+j*3));
+   // the closing sweep across the strings, then the last chord
+   [G/2,A/2,C/2,D/2,E/2,G,A,C,D,E,G*2,A*2,C*2,D*2].forEach((f,j)=>pluck(o,sr,(23.1*B)+j*.052,f,.34+j*.02,1.2,311+j));
+   [G/2,D/2*2,G,G*2].forEach((f,j)=>pluck(o,sr,24.4*B+j*.03,f,.7,.75,401+j));
+   const breath=noise(5),air=band(sr,1.4);let ph=0,f0=E,amp=0;
+   const song=tune.filter(([t])=>t>=8&&t<16||t>=20);
+   for(let i=0;i<flute.length;i++){const t=i/sr/B,now=song.find(([s,,d])=>t>=s&&t<s+d*.97),lead=now?(t-now[0])*B:0;
+    if(now)f0+=(now[1]-f0)*(1-Math.exp(-1/(sr*.022)));amp+=((now?1:0)-amp)*(1-Math.exp(-1/(sr*(now?.05:.09))));
+    const f=f0*(1+.007*Math.sin(TAU*5.1*i/sr)*Math.min(1,lead*1.6));ph+=TAU*f/sr;
+    if(amp>.001)flute[i]=amp*(Math.sin(ph)+.32*Math.sin(2*ph)+.12*Math.sin(3*ph)+.05*Math.sin(4*ph)+air(breath(),f*2)*.22)*(.92+.08*Math.sin(TAU*5.1*i/sr))}
+   for(let i=0;i<o.length;i++)o[i]+=flute[i]*.115;
+   for(let b=2;b<24;b+=4)strike(o,sr,b*B,[[1180,.018,1],[1930,.011,.6],[2870,.006,.4]],.10);
+   for(let b=4;b<24;b+=4)strike(o,sr,b*B,[[92,.11,1],[151,.06,.4]],.20);
+   // the room: four echoes that feed themselves and two that blur them
+   const wet=new Float32Array(o.length);for(const [d,g] of [[.0297,.80],[.0371,.78],[.0411,.76],[.0437,.75]]){const L=d*sr|0,l=new Float32Array(L);let dull=0;for(let i=0;i<o.length;i++){const y=l[i%L];dull+=.45*(y-dull);l[i%L]=o[i]+dull*g;wet[i]+=y*.25}}
+   for(const [d,g] of [[.005,.7],[.0017,.7]]){const L=d*sr|0,l=new Float32Array(L);for(let i=0;i<wet.length;i++){const y=l[i%L],x=wet[i];l[i%L]=x+y*g;wet[i]=y-g*x}}
+   const floor=low(sr,70);for(let i=0;i<o.length;i++){const v=o[i]+wet[i]*.30;o[i]=v-floor(v)}
+   const tail=sr*2.2|0;for(let i=0;i<tail;i++)o[o.length-1-i]*=Math.min(1,i/tail);return finish(o,.5)}
  };
  // Sol La Đô Rê Mi: the five notes of the pentatonic scale, one for each of the five buttons
  make.scale=[392,440,523.25,587.33,659.25];
+ const list=[['cham'],['phan'],['lua'],['hop'],...make.scale.map((f,i)=>['khuy',i,[f]]),['khuy','all',make.scale],['nhac']],RATE=44100;
  if(typeof module!=='undefined'){module.exports=make;return}
+ if(typeof document==='undefined'){for(const [name,key='',arg] of list){const d=make[name](RATE,arg);root.postMessage([name+key,d],[d.buffer])}root.close();return}
 
- const KEY='am-thanh',buffers={};let ctx,out,on=true;try{on=localStorage.getItem(KEY)!=='tat'}catch{}
- const wake=()=>{if(!ctx){const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A();out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return true};
- const buffer=(name,key,arg)=>buffers[key]??=(()=>{const d=make[name](ctx.sampleRate,arg),b=ctx.createBuffer(1,d.length,ctx.sampleRate);b.copyToChannel(d,0);return b})();
+ const KEY='am-thanh',ready={},buffers={};let ctx,out,on=true;try{on=localStorage.getItem(KEY)!=='tat'}catch{}
+ try{const w=new Worker(document.currentScript.src);w.onmessage=e=>{ready[e.data[0]]=e.data[1]};w.onerror=e=>e.preventDefault()}catch{}
+ const wake=()=>{if(!ctx){const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume();return true};
+ const buffer=(name,key='',arg)=>buffers[name+key]??=(()=>{const d=ready[name+key]||make[name](RATE,arg),b=ctx.createBuffer(1,d.length,RATE);b.copyToChannel(d,0);delete ready[name+key];return b})();
+ // the finger coming down opens the sound card, so the tap that follows is already heard
+ for(const type of ['pointerdown','touchend','keydown'])addEventListener(type,()=>{if(on)wake()},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(ctx&&document.hidden)ctx.suspend();else if(ctx&&on)ctx.resume()});
  // returns a function that fades the sound out, for a reader who skips the animation
- root.playSound=(name,{note,all,from=0}={})=>{if(!on||!wake())return()=>{};
-  const notes=all?make.scale:[make.scale[note||0]],src=ctx.createBufferSource(),g=ctx.createGain();
-  src.buffer=buffer(name,name==='khuy'?'khuy'+(all?'all':note||0):name,notes);src.connect(g).connect(out);src.start(0,from);
-  return()=>{g.gain.setTargetAtTime(0,ctx.currentTime,.045);src.stop(ctx.currentTime+.3)}};
+ root.playSound=(name,{note=0,all,from=0,ended}={})=>{if(!on||!wake())return()=>{};
+  const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=name==='khuy'?buffer(name,all?'all':note,all?make.scale:[make.scale[note]]):buffer(name);
+  src.connect(g).connect(out);src.onended=()=>ended?.();src.start(0,from);
+  return(fade=.045)=>{g.gain.setTargetAtTime(0,ctx.currentTime,fade);src.stop(ctx.currentTime+fade*7)}};
+ root.soundReady=()=>on&&ctx?.state==='running';
+ root.soundOn=()=>on;
+ root.setSound=yes=>{if(on===yes)return;on=yes;try{localStorage.setItem(KEY,on?'bat':'tat')}catch{}if(on)wake();else{root.chalk.stop();ctx?.suspend()}sync()};
+ // The chalk sounds only while it moves, louder and brighter the faster it goes. Browsers stay silent until the first press.
+ let line=null,rest=0;
+ root.chalk={press(){if(ctx?.state==='running')root.playSound('cham')},move(speed){if(!on||ctx?.state!=='running')return;
+   if(!line){const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer('phan');src.loop=true;g.gain.value=0;src.connect(g).connect(out);src.start();line={src,g}}
+   const k=Math.min(1,speed/1.6),t=ctx.currentTime;line.g.gain.setTargetAtTime(.16+.62*k,t,.018);line.src.playbackRate.setTargetAtTime(.86+.34*k,t,.03);clearTimeout(rest);rest=setTimeout(root.chalk.lift,70)},
+  lift(){line?.g.gain.setTargetAtTime(0,ctx.currentTime,.03)},stop(){clearTimeout(rest);if(!line)return;root.chalk.lift();line.src.stop(ctx.currentTime+.3);line=null}};
  const ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="wave" d="M15.300 9a4.500 4.500 0 0 1 0 6M17.900 6.400a8 8 0 0 1 0 11.200"/><path class="mute" d="m16 9.500 5 5m0-5-5 5"/></svg>';
  const sync=()=>document.querySelectorAll('[data-sound]').forEach(b=>{b.setAttribute('aria-pressed',on);const vi=(document.documentElement.lang||'vi')==='vi';b.title=vi?(on?'Tắt âm thanh':'Bật âm thanh'):(on?'Sound off':'Sound on');b.setAttribute('aria-label',vi?'Âm thanh':'Sound')});
  root.soundButton=()=>{const b=document.createElement('button');b.type='button';b.className='sound';b.dataset.sound='';b.innerHTML=ICON;return b};root.syncSound=sync;
- document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;on=!on;try{localStorage.setItem(KEY,on?'bat':'tat')}catch{}if(on)root.playSound('khuy',{note:2});else ctx?.suspend();sync()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;root.setSound(!on);if(on)root.playSound('khuy',{note:2})});
  document.querySelector('#lua .lua-table').append(root.soundButton());sync();
 })(typeof window!=='undefined'?window:globalThis);

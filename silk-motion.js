@@ -23,7 +23,7 @@
   selected=-1;
   if(pinned){updateTarget();target=clamp(target,0,scenes.length-1);pos=target;setSelected(Math.round(pos));applyTrack()}
   else{track.style.transform='none';scenes.forEach((s,i)=>{s.inert=i>0;s.style.removeProperty('--scene-alpha')})}
-  request();
+  window.layRibbon?.(!pinned);request();
  }
  function updateTarget(){if(pinned&&!once)target=clamp((top-gallery.getBoundingClientRect().top)/step,0,scenes.length-1)}
  function applyTrack(){

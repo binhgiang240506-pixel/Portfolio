@@ -70,10 +70,47 @@
 .ao-invite.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .ao-invite h2{margin:0 0 4px;font-size:33px;color:#fff1d5}.ao-invite p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#f0e2c8}
 .ao-invite div{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
-.ao-invite button{min-height:44px;padding:0 4px;border:0;background:none;color:#e6d9c0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.ao-invite button:not(.cta){min-height:44px;padding:0 4px;border:0;background:none;color:#e6d9c0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.ao-invite{top:auto;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.ao-chip.is-calling{animation:none}.ao-invite{transition:none}}
 @media(max-width:1000px){
  .ao-dock{position:fixed;z-index:15;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
  .ao-dock .sound.sound{width:52px;height:52px;box-shadow:0 8px 22px #000a}.ao-dock .ao-chip.ao-chip{min-height:52px;border-color:#ffd48f88;box-shadow:0 8px 22px #000a}
 }
+
+/* ---- Drawing on the table, fastening a button by hand, and the finished áo ---- */
+.lua-table{touch-action:none}
+.lua-hint{margin:18px 0 0;font-size:15px;color:#e9dfc8;text-shadow:0 1px 8px #0b1917}@media(max-width:600px){.lua-hint{max-width:180px;margin-inline:auto;text-wrap:balance}}
+.ao-loose{position:fixed;z-index:20;top:92px;right:max(4.5vw,calc((100vw - 1320px)/2));display:flex;align-items:center;gap:14px;max-width:min(390px,calc(100vw - 28px));min-height:64px;padding:10px 18px 10px 14px;border:1px solid #ffd48f90;border-radius:34px;background:#2a1712;color:#f8ecd6;font-size:15px;line-height:1.4;text-align:left;box-shadow:0 14px 36px #000b;touch-action:pan-y;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .5s var(--ease),visibility 0s .5s}
+.ao-loose.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ao-loose b{color:#ffd48f}.ao-loose:focus-visible{outline:2px solid #ffe7b8;outline-offset:3px}
+.ao-loose .track{position:relative;flex:0 0 92px;height:40px}
+.ao-loose img{position:absolute;top:0;height:40px;pointer-events:none;-webkit-user-drag:none}
+.ao-loose .loop{right:0;width:46px;object-fit:contain}
+.ao-loose .knot{left:0;width:34px;height:34px;top:3px;transform:translateX(var(--pull,0px));transition:transform .35s var(--ease)}
+.ao-loose:active .knot{transition:none}
+.ao-loose.is-on:not(.is-through) .knot{animation:khuy-goi 2.2s 1s 3 ease-in-out}.ao-loose:active .knot{animation:none!important}
+@keyframes khuy-goi{0%,60%,100%{translate:0 0}25%{translate:13px 0}40%{translate:0 0}50%{translate:6px 0}}
+.ao-loose.is-through .knot{transform:translateX(56px) rotate(90deg)}
+.ao-dock .ao-chip.is-waiting{border-color:#ffd48f;box-shadow:0 0 0 3px #ffd48f66}
+.ao-silks b{color:#fff1d5}
+#ao-panel .ao-end [data-go]{display:inline-flex;align-items:center;min-height:44px;color:#ffe2b4;text-underline-offset:4px}
+#ao-panel .ao-end button.cta{font-size:15px}
+#ao-panel.is-done .ao-khuy{cursor:pointer}
+.ao-khuy.is-plucked image{animation:khuy-gay .5s ease-out}
+@keyframes khuy-gay{0%{transform:none}25%{transform:scale(1.4) translateX(4px)}50%{transform:translateX(-4px)}75%{transform:translateX(2px)}100%{transform:none}}
+#ao-panel.is-born .ao-figure .ao{animation:ao-born 1.5s var(--ease) both}
+@keyframes ao-born{from{transform:translateY(24px) scale(.86);opacity:.2}to{transform:none;opacity:1}}
+#ao-panel.is-born .ao-words>*{animation:ao-line .8s var(--ease) both}
+#ao-panel.is-born .ao-words>:nth-child(2){animation-delay:.25s}#ao-panel.is-born .ao-words>:nth-child(n+3){animation-delay:.5s}
+@keyframes ao-line{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#ao-panel.is-playing .ao-figure{transform-origin:50% 4%;animation:ao-dua 5.92s ease-in-out infinite}
+@keyframes ao-dua{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.ao-invite .cta{font-size:15px}
+@media(max-width:1000px){.ao-loose{top:auto;left:14px;right:14px;max-width:none;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateY(12px)}.ao-loose.is-on{transform:none}}
+@media(min-width:561px) and (max-width:1000px){.ao-loose{left:auto;max-width:390px}}
+@media(prefers-reduced-motion:reduce){.ao-loose,.ao-loose .knot{transition:none}.ao-loose .knot,.ao-khuy.is-plucked image,#ao-panel .ao-figure,#ao-panel .ao-figure .ao,#ao-panel .ao-words>*{animation:none!important}}
+/* the chosen silk is held up against the pattern before a single button is in */
+.ao-uom{fill:var(--silk);opacity:.42;transition:fill .4s}
+#ao-panel .ao-close{position:absolute;z-index:2;right:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#e6d9c0;font-size:20px}#ao-panel .ao-close:hover{color:#ffd48f}
+#ao-panel .ao-end [data-go]{text-decoration:underline}

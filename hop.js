@@ -17,9 +17,8 @@
  window.openHop=async({cover:src,target})=>{
   if(reduce.matches||!box.animate)return;
   stop();const run=playing,live=()=>run===playing;
-  cover.src=fly.src=src;box.showModal();
+  cover.src=fly.src=src;box.showModal();hush=window.playSound?.('hop');
   await Promise.race([cover.decode().catch(()=>{}),new Promise(r=>setTimeout(r,500))]);if(!live())return;
-  hush=window.playSound?.('hop');
   const h=body.offsetHeight,go=(el,frames,duration,delay=0,easing=out)=>el.animate(frames,{duration,delay,easing,fill:'both'});
   go(stage,[{opacity:0,transform:'translateY(34px) scale(.94)'},{opacity:1,transform:'none'}],420);
   go(body,[{transform:'rotateX(-27deg) rotateY(-27deg)'},{transform:'rotateX(-24deg) rotateY(0deg)'}],1150,120,swing);
