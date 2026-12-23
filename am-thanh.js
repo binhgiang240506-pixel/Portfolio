@@ -75,6 +75,7 @@
    const tail=sr*2.2|0;for(let i=0;i<tail;i++)o[o.length-1-i]*=Math.min(1,i/tail);return finish(o,.5)},
   // Music to browse by, eighty seconds that close into a circle: whatever still rings at the end is laid over the beginning.
   // The same five notes again, so a button plucked at any moment is always in tune with it
+  // (too long to work out on a phone: assets/nhac-nen.mp3 is this very recipe, rendered once at 22050 Hz)
   nen(sr){const B=.84,BARS=24,L=Math.round(BARS*4*B*sr),TAIL=7*sr|0,o=new Float32Array(L+TAIL),fl=new Float32Array(L+TAIL),n=[196,220,261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];
    // a slow broken chord per bar: which open strings, never the same order twice in a row
    const roots=[[0,3,5],[2,4,7],[1,4,6],[0,3,5],[2,5,7],[3,6,8],[1,4,6],[0,5,7]],ways=[[0,1,2,1],[0,2,1,2],[0,1,2,2],[0,2,2,1]],r=noise(1009);
@@ -94,14 +95,14 @@
  };
  // Sol La Đô Rê Mi: the five notes of the pentatonic scale, one for each of the five buttons
  make.scale=[392,440,523.25,587.33,659.25];
- const list=[['cham'],['phan'],['lua'],['hop'],...make.scale.map((f,i)=>['khuy',i,[f]]),['khuy','all',make.scale],['nen'],['nhac']],RATE=44100,rate=name=>name==='nen'?RATE/2:RATE;
+ const list=[['cham'],['phan'],['lua'],['hop'],...make.scale.map((f,i)=>['khuy',i,[f]]),['khuy','all',make.scale],['nhac']],RATE=44100;
  if(typeof module!=='undefined'){module.exports=make;return}
- if(typeof document==='undefined'){for(const [name,key='',arg] of list){const d=make[name](rate(name),arg);root.postMessage([name+key,d],[d.buffer])}root.close();return}
+ if(typeof document==='undefined'){for(const [name,key='',arg] of list){const d=make[name](RATE,arg);root.postMessage([name+key,d],[d.buffer])}root.close();return}
 
  const KEY='am-thanh',ready={},buffers={};let ctx,out,on=true;try{on=localStorage.getItem(KEY)!=='tat'}catch{}
- try{const w=new Worker(document.currentScript.src);w.onmessage=e=>{ready[e.data[0]]=e.data[1];if(e.data[0]==='nen')tune()};w.onerror=e=>e.preventDefault()}catch{}
+ try{const w=new Worker(document.currentScript.src);w.onmessage=e=>{ready[e.data[0]]=e.data[1]};w.onerror=e=>e.preventDefault()}catch{}
  const wake=()=>{if(!ctx){const A=root.AudioContext||root.webkitAudioContext;if(!A)return false;ctx=new A({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume();tune();return true};
- const buffer=(name,key='',arg)=>buffers[name+key]??=(()=>{const d=ready[name+key]||make[name](rate(name),arg),b=ctx.createBuffer(1,d.length,rate(name));b.copyToChannel(d,0);delete ready[name+key];return b})();
+ const buffer=(name,key='',arg)=>buffers[name+key]??=(()=>{const d=ready[name+key]||make[name](RATE,arg),b=ctx.createBuffer(1,d.length,RATE);b.copyToChannel(d,0);delete ready[name+key];return b})();
  // the finger coming down opens the sound card, so the tap that follows is already heard
  for(const type of ['pointerdown','touchend','keydown'])addEventListener(type,()=>{if(on)wake()},{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(ctx&&document.hidden)ctx.suspend();else if(ctx&&on)ctx.resume()});
@@ -115,9 +116,12 @@
  root.setSound=yes=>{if(on===yes)return;on=yes;try{localStorage.setItem(KEY,on?'bat':'tat')}catch{}if(on)wake();else{root.chalk.stop();ctx?.suspend()}sync()};
  // Background music: it comes in softly with the first touch (no browser allows it sooner), loops, and steps aside
  // while a film plays or while the finished áo has its own piece. Each reason to be quiet is kept by name.
- const LEVEL=.42,hushed=new Set();let bed=null;
- function tune(){if(!on||!ctx||bed||hushed.size||!(ready.nen||buffers.nen))return;const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buffer('nen');src.loop=true;g.gain.value=0;src.connect(g).connect(out);src.start(0,tune.at||0);g.gain.setTargetAtTime(LEVEL,ctx.currentTime+.1,1.1);bed={src,g,t:ctx.currentTime-(tune.at||0)};sync()}
- root.restMusic=(why,yes)=>{if(yes)hushed.add(why);else hushed.delete(why);if(!yes){tune();return}if(!bed)return;const {src,g,t}=bed;tune.at=(ctx.currentTime-t)%src.buffer.duration;g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,.22);src.stop(ctx.currentTime+1.6);bed=null;sync()};
+ const LEVEL=.27,LOOP=80.64,hushed=new Set();let bed=null,tape=null,asked=false;
+ // fetched and decoded while the opening is still on the table; the file carries half a second extra at both ends, so the loop has no seam
+ const fetchTape=()=>{if(asked||!on)return;asked=true;const O=root.OfflineAudioContext||root.webkitOfflineAudioContext;fetch('assets/nhac-nen.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>new O(1,1,RATE).decodeAudioData(b,ok,no))).then(b=>{tape=b;tune()}).catch(()=>{asked=false})};
+ if(document.readyState==='complete')fetchTape();else addEventListener('load',fetchTape);
+ function tune(){if(!on||!ctx||bed||hushed.size)return;if(!tape){fetchTape();return}const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=tape;src.loop=true;src.loopStart=.25;src.loopEnd=.25+LOOP;g.gain.value=0;src.connect(g).connect(out);src.start(0,.55+(tune.at||0));g.gain.setTargetAtTime(LEVEL,ctx.currentTime+.1,1.1);bed={src,g,t:ctx.currentTime-(tune.at||0)};sync()}
+ root.restMusic=(why,yes)=>{if(yes)hushed.add(why);else hushed.delete(why);if(!yes){tune();return}if(!bed)return;const {src,g,t}=bed;tune.at=(ctx.currentTime-t)%LOOP;g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,.22);src.stop(ctx.currentTime+1.6);bed=null;sync()};
  for(const [type,yes] of [['play',true],['pause',false],['ended',false]])document.addEventListener(type,e=>{if(e.target.tagName==='VIDEO'&&!e.target.muted)root.restMusic('film',yes)},true);
  root.musicOn=()=>!!bed;
  // The chalk sounds only while it moves, louder and brighter the faster it goes. Browsers stay silent until the first press.
