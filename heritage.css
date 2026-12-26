@@ -468,3 +468,6 @@ header,.dialog-top{backdrop-filter:none}header{background:#17100c}
  .is-pinned .skill-tags{margin-bottom:16px}.is-pinned .skill-tags b{display:none}.is-pinned .skill-tags li{font-size:clamp(13px,.8vw,15px);padding:3px 11px}
  .is-pinned .hop-skill i+i,.is-pinned .hop-skill i:after{display:none}.is-pinned .hop-label{padding-right:34px}
 }
+
+/* Keep the availability line from breaking inside a word */
+.hero-role{text-wrap:balance}
