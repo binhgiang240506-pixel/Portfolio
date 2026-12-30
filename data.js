@@ -80,7 +80,13 @@ const roles={
  comfort:{en:'Led the creative work: turned consumer research into the script and storyboard, then directed the film',vi:'Phụ trách sáng tạo: từ nghiên cứu người mua viết kịch bản, dựng bản vẽ phân cảnh, rồi chỉ đạo làm phim'},
  cpro:{en:'Built the engagement framework, researched and screened companies on ESG, designed the collaboration formats',vi:'Lập khung kết nối, nghiên cứu và sàng lọc doanh nghiệp theo tiêu chí bền vững, thiết kế cách hợp tác'},
  nivea:{en:'Individual work: the analysis, the framework and the proposal are my own',vi:'Bài làm cá nhân: tự phân tích, dựng khung lý thuyết và viết đề xuất'},
- loreal:{en:'Co-created the cap concept, surveyed 100 people and shaped the circular business model',vi:'Cùng lên ý tưởng nắp hương, khảo sát 100 người và dựng mô hình kinh doanh tuần hoàn'}
+ loreal:{en:'Team leader. Co-created the cap concept, surveyed 100 people and shaped the circular business model',vi:'Trưởng nhóm. Cùng lên ý tưởng nắp hương, khảo sát 100 người và dựng mô hình kinh doanh tuần hoàn'},
+ guardian:{en:'Team leader',vi:'Trưởng nhóm'},
+ puppet:{en:'Team leader',vi:'Trưởng nhóm'},
+ yobae:{en:'Team leader',vi:'Trưởng nhóm'},
+ omo:{en:'Team leader',vi:'Trưởng nhóm'},
+ cgv:{en:'Team leader',vi:'Trưởng nhóm'},
+ morning:{en:'Team leader',vi:'Trưởng nhóm'}
 };
 
 // The skills each project called for, the strongest first. Boxes show the first two, the project itself shows all of them
